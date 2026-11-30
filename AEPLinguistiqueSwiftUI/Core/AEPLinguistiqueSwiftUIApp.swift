@@ -13,5 +13,6 @@ struct AEPLinguistiqueSwiftUIApp: App {
         WindowGroup {
             ContentView()
         }
+        
     }
 }

@@ -8,25 +8,27 @@
 import SwiftUI
 
 struct SynonymesView: View {
-//    @Environment(SynonymGameViewModel.self) internal var model
+/*
+ load from environment cf state when integrated into tab bar
+ @Environment(SynonymGameViewModel.self) internal var model
+*/
     @State var sgvm: SynonymGameViewModel = SynonymGameViewModel()
     
     let dataForRound: SynonymGameDataForOneRound
     var body: some View {
         
         NavigationStack{
-            SynonymsInfoBarView(currentScore: $sgvm.currentScore, currentStreak: $sgvm.currentStreak)
-            
+            SynonymsInfoBarView()
             ForEach(dataForRound.preparedSyns){prepSyn in
-                SynGameMainButtonView(prepSyn: prepSyn, sgvm: $sgvm)
-                    
+                SynGameMainButtonView(prepSyn: prepSyn)
             }
             .navigationTitle("Chercher l'intrus")
             .navigationBarTitleDisplayMode(.inline)
+        }.environment(sgvm)
+        .onAppear {
+            sgvm.runTimer()
         }
     }
-
-
 }
 
 #Preview {
@@ -35,9 +37,3 @@ struct SynonymesView: View {
     let dataForRound = SynonymGameViewModel.prepareSynonyms(synList: synList, intrus: intrus)
     SynonymesView(dataForRound: dataForRound)
 }
-
-
-
-
-
-

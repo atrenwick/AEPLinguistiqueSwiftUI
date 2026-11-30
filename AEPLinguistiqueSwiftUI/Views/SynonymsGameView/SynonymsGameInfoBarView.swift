@@ -7,22 +7,24 @@
 
 import SwiftUI
 struct SynonymsInfoBarView: View {
-    @Binding var currentScore: Int
-    @Binding var currentStreak : Int
+    @Environment(SynonymGameViewModel.self) internal var sgvm
     var body: some View{
+        /// afficher le score
         HStack{
             VStack{
-                Text(String(currentScore))
+                Text(String(sgvm.currentScore))
                 Text("Score")
             }
             Spacer()
+            /// afficher le nombre de réponss correctes consecutives
             VStack{
-                Text(String(currentStreak))
+                Text(String(sgvm.currentStreak))
                 Text("Streak")
             }
             Spacer()
             VStack{
-                Text("0:06s")
+                // afficher le temps qui reste
+                Text(sgvm.timeRemainingString)
                 Text("Time")
             }
         }.padding(10)
