@@ -7,6 +7,8 @@
 
 import Foundation
 
-enum GenreEnum{
-    case feminin, masculin, epicene
+enum GenreEnum: String, CaseIterable {
+    case feminin = "féminin"
+    case masculin
+    case epicene = "épicène"
 }

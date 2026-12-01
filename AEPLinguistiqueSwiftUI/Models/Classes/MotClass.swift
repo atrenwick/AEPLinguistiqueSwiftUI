@@ -7,38 +7,67 @@
 
 import Foundation
 
-// TODO: Classes filles pour verbes, adverbes, pronoms, déterminants, coordonnants et subordonnants
-
-
 // MARK: - Classe mère
 
 class MotClass {
+
+    // Forme ditionnaire = mot de base
     var formeDico: String
-    var racineMorph: RacineMorphClass
-    var racineMot: MotClass
-    var prefixe: [String]
-    var suffixe: [String]
+
+    // Racine si pas un mot français (colorer -> color-)
+    var racineMorph: RacineMorphClass? = nil
+
+    // Racine si mot français (coloriage -> colorier)
+    var racineMot: MotClass? = nil
+
+    // Array pour les préfixes
+    var prefixe: [AffixeClass] = []
+
+    // Array pour les suffixes
+    var suffixe: [AffixeClass] = []
+
+    // Partie du discours / "catégorie grammaticale" - nom, verbe, adjectif etc.
     var partieDiscours: PartieDiscoursEnum
+
+    // Définition, dans le cas où plusieurs définitions
     var definition: [String]
-    var motsApparantesFR: [MotClass]
-    var motsApparantesWO: [String]
 
-    var note: String
+    // Array pour les mots apparantés français
+    var motsApparantesFR: [MotClass] = []
 
+    // Array pour les synonymes
+    var synonymes: [MotClass] = []
+
+    // Array pour les antonymes
+    var antonymes: [MotClass] = []
+
+    // Array pour les mots apparantés étrangés
+    var motsApparantesWO: [String] = []
+
+    // Note pour infos qui rentrent pas dans les variables au-dessus
+    var note: String = ""
+
+    // Array pour exemples
+    var exemples: [String] = []
+
+    // Bool pour intégrer à la liste d'apprentissage de l'user
     var isLearned: Bool = false
 
     init(
         formeDico: String,
-        racineMorph: RacineMorphClass,
-        racineMot: MotClass,
-        prefixe: [String],
-        suffixe: [String],
+        racineMorph: RacineMorphClass? = nil,
+        racineMot: MotClass? = nil,
+        prefixe: [AffixeClass] = [],
+        suffixe: [AffixeClass] = [],
         partieDiscours: PartieDiscoursEnum,
         definition: [String],
-        motsApparantesFR: [MotClass],
-        motsApparantesWO: [String],
-        note: String,
-        isLearned: Bool
+        motsApparantesFR: [MotClass] = [],
+        synonymes: [MotClass] = [],
+        antonymes: [MotClass] = [],
+        motsApparantesWO: [String] = [],
+        note: String = "",
+        exemples: [String] = [],
+        isLearned: Bool = false
     ) {
         self.formeDico = formeDico
         self.racineMorph = racineMorph
@@ -48,8 +77,11 @@ class MotClass {
         self.partieDiscours = partieDiscours
         self.definition = definition
         self.motsApparantesFR = motsApparantesFR
+        self.synonymes = synonymes
+        self.antonymes = antonymes
         self.motsApparantesWO = motsApparantesWO
         self.note = note
+        self.exemples = exemples
         self.isLearned = isLearned
     }
 }
@@ -60,24 +92,30 @@ protocol Pluriel: AnyObject {
     var formePlu: String { get set }
 }
 
-// MARK: - Classes filles
+// MARK: - Classes filles (nom / adjectif)
 
 class NomClass: MotClass, Pluriel {
+
+    // Genre du nom : féminin, masculin ou épicène (= peut être les deux, comme "enfant")
     var genre: GenreEnum
+
+    // Forme plurielle du mot pour afficher dans le dictionnaire
     var formePlu: String
 
     init(
         formeDico: String,
-        racineMorph: RacineMorphClass,
-        racineMot: MotClass,
-        prefixe: [String],
-        suffixe: [String],
-        partieDiscours: PartieDiscoursEnum,
+        racineMorph: RacineMorphClass? = nil,
+        racineMot: MotClass? = nil,
+        prefixe: [AffixeClass] = [],
+        suffixe: [AffixeClass] = [],
         definition: [String],
-        motsApparantesFR: [MotClass],
-        motsApparantesWO: [String],
-        note: String,
-        isLearned: Bool,
+        motsApparantesFR: [MotClass] = [],
+        synonymes: [MotClass] = [],
+        antonymes: [MotClass] = [],
+        motsApparantesWO: [String] = [],
+        note: String = "",
+        exemples: [String] = [],
+        isLearned: Bool = false,
         genre: GenreEnum,
         formePluriel: String
     ) {
@@ -92,30 +130,37 @@ class NomClass: MotClass, Pluriel {
             partieDiscours: .nom,
             definition: definition,
             motsApparantesFR: motsApparantesFR,
+            synonymes: synonymes,
+            antonymes: antonymes,
             motsApparantesWO: motsApparantesWO,
             note: note,
+            exemples: exemples,
             isLearned: isLearned
         )
     }
 }
 
 class AdjectifClass: MotClass, Pluriel {
+
+    // Formes du mots à afficher dans le dictionnaire, peut-être dans des jeux
     var formePlu: String
     var formeFem: String
     var formeFemPlu: String
 
     init(
         formeDico: String,
-        racineMorph: RacineMorphClass,
-        racineMot: MotClass,
-        prefixe: [String],
-        suffixe: [String],
-        partieDiscours: PartieDiscoursEnum,
+        racineMorph: RacineMorphClass? = nil,
+        racineMot: MotClass? = nil,
+        prefixe: [AffixeClass] = [],
+        suffixe: [AffixeClass] = [],
         definition: [String],
-        motsApparantesFR: [MotClass],
-        motsApparantesWO: [String],
-        note: String,
-        isLearned: Bool,
+        motsApparantesFR: [MotClass] = [],
+        synonymes: [MotClass] = [],
+        antonymes: [MotClass] = [],
+        motsApparantesWO: [String] = [],
+        note: String = "",
+        exemples: [String] = [],
+        isLearned: Bool = false,
         formePlu: String,
         formeFem: String,
         formeFemPlu: String
@@ -132,10 +177,12 @@ class AdjectifClass: MotClass, Pluriel {
             partieDiscours: .adjectif,
             definition: definition,
             motsApparantesFR: motsApparantesFR,
+            synonymes: synonymes,
+            antonymes: antonymes,
             motsApparantesWO: motsApparantesWO,
             note: note,
+            exemples: exemples,
             isLearned: isLearned
         )
     }
 }
-
