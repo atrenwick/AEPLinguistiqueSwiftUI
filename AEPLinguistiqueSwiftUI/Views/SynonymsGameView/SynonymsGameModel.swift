@@ -18,6 +18,40 @@ struct PreparedSynonym:  Identifiable, Hashable{
     let word: String
     let isIntrus: Bool
 }
+struct SynonymPair {
+    let form: String
+    let syn: SynonymTarget
+}
+enum SynonymTarget: String, Identifiable, CaseIterable {
+    var id: Self { self }
+    case house = "Maison"
+    case hat = "Chapeau"
+    case shoe = "Chaussure"
+    case fruit = "Fruit"
+    case crocodylidae = "Crocodylidae"
+}
+
+let testDataArray = [
+    SynonymPair(form: "Maison", syn: .house),
+    SynonymPair(form: "Appartement", syn: .house),
+    SynonymPair(form: "Hôtel", syn: .house),
+
+    SynonymPair(form: "Képi", syn: .hat),
+    SynonymPair(form: "Casquette", syn: .hat),
+    SynonymPair(form: "Haut de forme", syn: .hat),
+
+    SynonymPair(form: "Chaussure", syn: .shoe),
+    SynonymPair(form: "Mule", syn: .shoe),
+    SynonymPair(form: "Botte", syn: .shoe),
+
+    SynonymPair(form: "Banane", syn: .fruit),
+    SynonymPair(form: "Melon", syn: .fruit),
+    SynonymPair(form: "Fraise", syn: .fruit),
+
+    SynonymPair(form: "Alligator", syn: .crocodylidae),
+    SynonymPair(form: "Caïman", syn: .crocodylidae),
+    SynonymPair(form: "Crocodile", syn: .crocodylidae)
+]
 
 /// sysnonym game view model : instance methods pour le jeu + static methods pour la préparation des données au préalable d'un tour
 @Observable
@@ -29,7 +63,10 @@ class SynonymGameViewModel{
     var currentStreak: Int
     var timeRemaining: TimeInterval
     var timeExpired: Bool
-    
+    var timeRemainingString: String {
+        Duration.seconds(timeRemaining).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1)))
+    }
+
     init(
         showCorrectLabel: Bool? = nil,
         showIncorrectChoice: Bool? = nil,
@@ -94,7 +131,20 @@ class SynonymGameViewModel{
             intrusID: intrusID
         )
     }
-    var timeRemainingString: String {
-        Duration.seconds(timeRemaining).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1)))
+    static func prepareOneSynGameRound() -> [SynonymGameDataForOneRound] {
+        //var newIntrus: String = ""
+        print("line136")
+        guard let randomPick = SynonymTarget.allCases.randomElement()
+        else { return []}
+        let synList = testDataArray
+            .filter {$0.syn == randomPick}
+            .map {$0.form}
+        print("line142")
+        guard let newIntrus = testDataArray.filter( {$0.syn != randomPick} ).randomElement()?.form
+        else { return []}
+        let dataForRound = SynonymGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
+        return [dataForRound]
+        print("line136")
     }
+    
 }
