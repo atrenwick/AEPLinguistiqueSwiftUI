@@ -9,6 +9,7 @@ import SwiftUI
 struct SynGameMainButtonView: View{
     @Environment(SynonymGameViewModel.self) internal var sgvm
     let prepSyn: PreparedSynonym
+    @State var message: String?
 
     var body: some View{
         Button {
@@ -19,13 +20,13 @@ struct SynGameMainButtonView: View{
                     sgvm.showCorrectLabel = true
                 } else {
                     print("Fail")
-                    if selectedItem == prepSyn {
+                    if selectedItem.id == prepSyn.id {
                         sgvm.showIncorrectChoice = true
                     }
                     sgvm.showCorrectLabel = true
                 }
             }
-            sgvm.itemSelected()
+            message = sgvm.itemSelected()
         } label: {
             Text(prepSyn.word)
                 .fontWeight(.bold)
