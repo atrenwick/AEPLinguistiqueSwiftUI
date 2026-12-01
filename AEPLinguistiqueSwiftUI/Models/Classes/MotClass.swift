@@ -22,16 +22,16 @@ class MotClass: Identifiable {
     var racineMot: MotClass? = nil
 
     // Array pour les préfixes
-    var prefixe: [AffixeClass] = []
+    var prefixes: [AffixeClass] = []
 
     // Array pour les suffixes
-    var suffixe: [AffixeClass] = []
+    var suffixes: [AffixeClass] = []
 
     // Partie du discours / "catégorie grammaticale" - nom, verbe, adjectif etc.
     var partieDiscours: PartieDiscoursEnum
 
     // Définition, dans le cas où plusieurs définitions
-    var definition: [String]
+    var definitions: [String]
 
     // Array pour les mots apparantés français
     var motsApparantesFR: [MotClass] = []
@@ -58,10 +58,10 @@ class MotClass: Identifiable {
         formeDico: String,
         racineMorph: RacineMorphClass? = nil,
         racineMot: MotClass? = nil,
-        prefixe: [AffixeClass] = [],
-        suffixe: [AffixeClass] = [],
+        prefixes: [AffixeClass] = [],
+        suffixes: [AffixeClass] = [],
         partieDiscours: PartieDiscoursEnum,
-        definition: [String],
+        definitions: [String],
         motsApparantesFR: [MotClass] = [],
         synonymes: [MotClass] = [],
         antonymes: [MotClass] = [],
@@ -73,10 +73,10 @@ class MotClass: Identifiable {
         self.formeDico = formeDico
         self.racineMorph = racineMorph
         self.racineMot = racineMot
-        self.prefixe = prefixe
-        self.suffixe = suffixe
+        self.prefixes = prefixes
+        self.suffixes = suffixes
         self.partieDiscours = partieDiscours
-        self.definition = definition
+        self.definitions = definitions
         self.motsApparantesFR = motsApparantesFR
         self.synonymes = synonymes
         self.antonymes = antonymes
@@ -107,9 +107,9 @@ class NomClass: MotClass, Pluriel {
         formeDico: String,
         racineMorph: RacineMorphClass? = nil,
         racineMot: MotClass? = nil,
-        prefixe: [AffixeClass] = [],
-        suffixe: [AffixeClass] = [],
-        definition: [String],
+        prefixes: [AffixeClass] = [],
+        suffixes: [AffixeClass] = [],
+        definitions: [String],
         motsApparantesFR: [MotClass] = [],
         synonymes: [MotClass] = [],
         antonymes: [MotClass] = [],
@@ -126,10 +126,10 @@ class NomClass: MotClass, Pluriel {
             formeDico: formeDico,
             racineMorph: racineMorph,
             racineMot: racineMot,
-            prefixe: prefixe,
-            suffixe: suffixe,
+            prefixes: prefixes,
+            suffixes: suffixes,
             partieDiscours: .nom,
-            definition: definition,
+            definitions: definitions,
             motsApparantesFR: motsApparantesFR,
             synonymes: synonymes,
             antonymes: antonymes,
@@ -152,9 +152,9 @@ class AdjectifClass: MotClass, Pluriel {
         formeDico: String,
         racineMorph: RacineMorphClass? = nil,
         racineMot: MotClass? = nil,
-        prefixe: [AffixeClass] = [],
-        suffixe: [AffixeClass] = [],
-        definition: [String],
+        prefixes: [AffixeClass] = [],
+        suffixes: [AffixeClass] = [],
+        definitions: [String],
         motsApparantesFR: [MotClass] = [],
         synonymes: [MotClass] = [],
         antonymes: [MotClass] = [],
@@ -173,10 +173,10 @@ class AdjectifClass: MotClass, Pluriel {
             formeDico: formeDico,
             racineMorph: racineMorph,
             racineMot: racineMot,
-            prefixe: prefixe,
-            suffixe: suffixe,
+            prefixes: prefixes,
+            suffixes: suffixes,
             partieDiscours: .adjectif,
-            definition: definition,
+            definitions: definitions,
             motsApparantesFR: motsApparantesFR,
             synonymes: synonymes,
             antonymes: antonymes,
