@@ -7,29 +7,26 @@
 import SwiftUI
 
 struct SynGameMainButtonView: View{
+    @Environment(SynonymGameViewModel.self) internal var sgvm
     let prepSyn: PreparedSynonym
-    @Binding var sgvm: SynonymGameViewModel
-        @State var timeRemaining: Int = 10
-        @State var selectedItem: PreparedSynonym?
-        @State var showCorrectLabel: Bool = false
-        @State var showIncorrectChoice: Bool = false
+    @State var message: String?
 
     var body: some View{
         Button {
-            selectedItem = prepSyn
-            if let selectedItem {
+            sgvm.selectedItem = prepSyn
+            if let selectedItem = sgvm.selectedItem {
                 if selectedItem.isIntrus{
                     print("Success")
-                    showCorrectLabel = true
+                    sgvm.showCorrectLabel = true
                 } else {
                     print("Fail")
-                    if selectedItem == prepSyn {
-                        showIncorrectChoice = true
+                    if selectedItem.id == prepSyn.id {
+                        sgvm.showIncorrectChoice = true
                     }
-                    showCorrectLabel = true
+                    sgvm.showCorrectLabel = true
                 }
             }
-            sgvm.itemSelected()
+            message = sgvm.itemSelected()
         } label: {
             Text(prepSyn.word)
                 .fontWeight(.bold)
@@ -42,13 +39,13 @@ struct SynGameMainButtonView: View{
         
         // overlay to show incorrect selection
         .overlay(alignment: .topTrailing) {
-            if  showIncorrectChoice && !prepSyn.isIntrus  {
+            if  sgvm.showIncorrectChoice && !prepSyn.isIntrus  {
                 SynonymLabelOverlayView(isCorrect: false)
             }
         }
         // overlay to show correct answer
             .overlay(alignment: .topTrailing) {
-                if showCorrectLabel && prepSyn.isIntrus {
+                if sgvm.showCorrectLabel && prepSyn.isIntrus {
                     SynonymLabelOverlayView(isCorrect: true)
                 }
             }
