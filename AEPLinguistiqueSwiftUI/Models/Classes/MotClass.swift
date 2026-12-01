@@ -9,7 +9,8 @@ import Foundation
 
 // MARK: - Classe mère
 
-class MotClass {
+class MotClass: Identifiable {
+    let id = UUID()
 
     // Forme ditionnaire = mot de base
     var formeDico: String

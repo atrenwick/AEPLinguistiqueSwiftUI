@@ -21,9 +21,22 @@ struct DictionnaireView: View {
                 Color.fauxBlanc100.ignoresSafeArea()
 
                 VStack {
-                    DictionnairePickerView(pickerValue: $pickerValue, isToggleSelected: $isToggleSelected)
+                    DictionnairePickerView(
+                        pickerValue: $pickerValue,
+                        isToggleSelected: $isToggleSelected
+                    )
                     .padding()
-
+                    
+                    ScrollView{
+                        LazyVStack{
+                            ForEach(SampleData.allMots) { mot in
+                                DictionnaireMotCardView(mot: mot)
+                            }
+                        }
+                    }
+                    .padding(.horizontal)
+                    
+                    
                     Spacer()
 
                 }
@@ -35,5 +48,11 @@ struct DictionnaireView: View {
 }
 
 #Preview {
-    DictionnaireView()
+    TabView {
+        Tab("Recherche", systemImage: "magnifyingglass") {
+            NavigationStack {
+                DictionnaireView()
+            }
+        }
+    }
 }
