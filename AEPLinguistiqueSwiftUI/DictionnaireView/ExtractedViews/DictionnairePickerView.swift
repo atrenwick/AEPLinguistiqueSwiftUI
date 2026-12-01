@@ -16,14 +16,13 @@ struct DictionnairePickerView: View {
 
         VStack {
             HStack {
-                Text("Mots / racineMorphs")
+                Text("Mots / Racines")
                 Spacer()
                 Picker("", selection: $pickerValue) {
                     Text("Totalité").tag(0)
                     Text("Mots").tag(1)
-                    Text("racineMorphs").tag(2)
+                    Text("Racines").tag(2)
                 }
-                .tint(.jade100)
             }
 
             Divider()
