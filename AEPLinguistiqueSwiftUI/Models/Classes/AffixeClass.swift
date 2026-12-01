@@ -1,5 +1,5 @@
 //
-//  AffixeClasse.swift
+//  AffixeClass.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Apprenant 26 on 01/12/2026.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-class AffixeClasse {
+class AffixeClass {
 
     // Forme de base de l'affixe
     var core: String
@@ -21,11 +21,21 @@ class AffixeClasse {
     // Sens de l'affixe (array au cas où plusieurs)
     var sens: [String]
 
-    init(core: String, variations: [String], type: AffixeEnum, sens: [String]) {
+    // Origine de l'affixe
+    var origine: String
+
+    init(
+        core: String,
+        variations: [String],
+        type: AffixeEnum,
+        sens: [String],
+        origine: String
+    ) {
         self.core = core
         self.variations = variations
         self.type = type
         self.sens = sens
+        self.origine = origine
     }
 
 }
