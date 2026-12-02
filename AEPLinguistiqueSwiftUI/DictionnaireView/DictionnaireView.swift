@@ -30,13 +30,18 @@ struct DictionnaireView: View {
 
                     if dvm.isSearchEmpty {
                         DictionnaireUnavailableView(searchState: .noSearch)
-                    } else if dvm.filteredMots.isEmpty {
+                    } else if dvm.searchResults.isEmpty {
                         DictionnaireUnavailableView(searchState: .noMatch)
                     } else {
                         ScrollView {
                             LazyVStack {
-                                ForEach(dvm.filteredMots) { mot in
-                                    DictionnaireMotCardView(mot: mot)
+                                ForEach(dvm.searchResults) { result in
+                                    switch result {
+                                    case .mot(let mot):
+                                        DictionnaireMotCardView(mot: mot)
+                                    case .racine(let racine):
+                                        DictionnaireRacineCardView(racine: racine)
+                                    }
                                 }
                             }
                         }
