@@ -9,11 +9,12 @@ import SwiftUI
 
 struct DictionnaireView: View {
 
-    @State private var pickerValue: Int = 0
-    @State private var isToggleSelected: Bool = false
-    @State private var searchedString: String = ""
+    @Environment(DictionnaireViewModel.self) var dvm
 
     var body: some View {
+
+        @Bindable var dvm = dvm
+
         NavigationStack {
 
             // TODO: Enlever Zstack + couleur après installation TabView
@@ -22,26 +23,31 @@ struct DictionnaireView: View {
 
                 VStack {
                     DictionnairePickerView(
-                        pickerValue: $pickerValue,
-                        isToggleSelected: $isToggleSelected
+                        pickerValue: $dvm.pickerValue,
+                        isToggleSelected: $dvm.isToggleSelected
                     )
-                    .padding()
-                    
-                    ScrollView{
-                        LazyVStack{
-                            ForEach(SampleData.allMots) { mot in
-                                DictionnaireMotCardView(mot: mot)
+                    .padding(.vertical)
+
+                    if dvm.isSearchEmpty {
+                        DictionnaireUnavailableView(searchState: .noSearch)
+                    } else if dvm.filteredMots.isEmpty {
+                        DictionnaireUnavailableView(searchState: .noMatch)
+                    } else {
+                        ScrollView {
+                            LazyVStack {
+                                ForEach(dvm.filteredMots) { mot in
+                                    DictionnaireMotCardView(mot: mot)
+                                }
                             }
                         }
                     }
-                    .padding(.horizontal)
-                    
-                    
+
                     Spacer()
 
                 }
+                .padding(.horizontal)
                 .navigationTitle("Recherche")
-                .searchable(text: $searchedString)
+                .searchable(text: $dvm.searchedString)
             }
         }
     }
@@ -52,6 +58,7 @@ struct DictionnaireView: View {
         Tab("Recherche", systemImage: "magnifyingglass") {
             NavigationStack {
                 DictionnaireView()
+                    .environment(DictionnaireViewModel())
             }
         }
     }
