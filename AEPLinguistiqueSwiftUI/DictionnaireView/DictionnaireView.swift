@@ -38,9 +38,15 @@ struct DictionnaireView: View {
                                 ForEach(dvm.searchResults) { result in
                                     switch result {
                                     case .mot(let mot):
-                                        DictionnaireMotCardView(mot: mot)
+                                        NavigationLink {
+                                            MotDetailView(mot: mot)
+                                        } label: {
+                                            DictionnaireMotCardView(mot: mot)
+                                        }
                                     case .racine(let racine):
-                                        DictionnaireRacineCardView(racine: racine)
+                                        DictionnaireRacineCardView(
+                                            racine: racine
+                                        )
                                     }
                                 }
                             }
