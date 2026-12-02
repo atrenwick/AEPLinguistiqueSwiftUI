@@ -10,8 +10,12 @@ import SwiftUI
 struct SynGameMainButtonTextView: View{
     let prepSyn: PreparedSynonym
     var body: some View {
-        Text(prepSyn.word)
+#if DEBUG
         Text("->\(prepSyn.isIntrus)")
+            .fontWeight(.bold)
+            .font(.system(size: 24))
+#endif
+        Text(prepSyn.word)
             .fontWeight(.bold)
             .font(.system(size: 24))
             .padding(.horizontal, 20)

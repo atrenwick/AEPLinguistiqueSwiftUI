@@ -23,6 +23,14 @@ struct PreparedSynonym:  Identifiable {
 struct SynonymPair {
     let form: String
     let syn: SynonymTarget
+    
+//    var asPersistentSP: PersistedSynonymPair{
+//        
+//        return PersistedSynonymPair(
+//            form: form,
+//            targetRawValue: syn.rawValue
+//        )
+//    }
 }
 enum SynonymTarget: String, Identifiable, CaseIterable {
     var id: Self { self }
@@ -240,4 +248,15 @@ class SynonymGameViewModel{
         self.showExplanation = true
         self.showIncorrectOverlay = true
     }
+
+    let bootstrapData = prepareSynonyms(synList:
+            [
+                SynonymPair(form: "Képi", syn: .hat),
+                SynonymPair(form: "Casquette", syn: .hat),
+                SynonymPair(form: "Haut de forme", syn: .hat)
+            ]
+        , intrus: SynonymPair(form: "Botte", syn: .shoe)
+    )
+    
+    
 }

@@ -21,6 +21,7 @@ struct SynGameMainButtonView: View{
         }.buttonStyle(.borderedProminent)
             .padding(20)
             .disabled(sgvm.timeExpired)
+        //TODO: not full discolour on disable
 
             // overlay to show incorrect selection
             .overlay(alignment: .topTrailing) {
