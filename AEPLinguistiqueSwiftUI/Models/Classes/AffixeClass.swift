@@ -7,7 +7,9 @@
 
 import Foundation
 
-class AffixeClass {
+class AffixeClass: Identifiable {
+    
+    var id: UUID = UUID()
 
     // Forme de base de l'affixe
     var core: String

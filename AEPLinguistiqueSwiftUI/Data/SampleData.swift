@@ -92,7 +92,9 @@ struct SampleData {
         core: "-eux",
         variations: ["-eux", "-euse"],
         type: .suffixe,
-        sens: ["Qui possède la qualité ou l'abondance de ce que désigne la base"],
+        sens: [
+            "Qui possède la qualité ou l'abondance de ce que désigne la base"
+        ],
         origine: "Latin (-osus)"
     )
 
@@ -100,9 +102,11 @@ struct SampleData {
     static let colorer = MotClass(
         formeDico: "colorer",
         racineMorph: racineColor,
-        suffixe: [suffixeEr],
+        suffixes: [suffixeEr],
         partieDiscours: .verbe,
-        definition: ["Revêtir d'une couleur, donner de la couleur à quelque chose."],
+        definitions: [
+            "Revêtir d'une couleur, donner de la couleur à quelque chose."
+        ],
         motsApparantesWO: ["Color [EN]", "Colorear [ES]", "Colorare [IT]"],
         note: "Verbe du 1er groupe.",
         exemples: [
@@ -114,9 +118,9 @@ struct SampleData {
         formeDico: "colorier",
         racineMorph: racineColor,
         racineMot: colorer,
-        suffixe: [suffixeEr],
+        suffixes: [suffixeEr],
         partieDiscours: .verbe,
-        definition: ["Appliquer de la couleur sur un dessin, une gravure."],
+        definitions: ["Appliquer de la couleur sur un dessin, une gravure."],
         motsApparantesFR: [colorer],
         motsApparantesWO: ["Color [EN]", "Colorear [ES]"],
         note: "Dérivé de colorer avec valeur fréquentative.",
@@ -128,7 +132,9 @@ struct SampleData {
     static let couleur = NomClass(
         formeDico: "couleur",
         racineMorph: racineColor,
-        definition: ["Impression produite sur l'œil par la lumière réfléchie par un objet."],
+        definitions: [
+            "Impression produite sur l'œil par la lumière réfléchie par un objet."
+        ],
         motsApparantesFR: [colorer, colorier],
         motsApparantesWO: ["Color [EN]", "Colore [IT]", "Cor [PT]"],
         note: "Nom féminin issu du latin colorem.",
@@ -143,11 +149,11 @@ struct SampleData {
         formeDico: "coloriage",
         racineMorph: racineColor,
         racineMot: colorier,
-        suffixe: [suffixeAge],
-        definition: [
+        suffixes: [suffixeAge],
+        definitions: [
             "Action de colorier.",
             "Résultat de cette action.",
-            "Dessin destiné à être colorié."
+            "Dessin destiné à être colorié.",
         ],
         motsApparantesFR: [couleur, colorer, colorier],
         motsApparantesWO: ["Coloring [EN]"],
@@ -164,7 +170,7 @@ struct SampleData {
     static let content = AdjectifClass(
         formeDico: "content",
         racineMorph: racineContent,
-        definition: ["Qui éprouve de la satisfaction, de la joie."],
+        definitions: ["Qui éprouve de la satisfaction, de la joie."],
         motsApparantesWO: ["Content [EN]", "Contento [ES/IT]"],
         note: "La préfixation ne change pas la catégorie grammaticale.",
         exemples: [
@@ -179,8 +185,8 @@ struct SampleData {
         formeDico: "mécontent",
         racineMorph: racineContent,
         racineMot: content,
-        prefixe: [prefixeMe],
-        definition: ["Qui n'est pas satisfait, qui éprouve du déplaisir."],
+        prefixes: [prefixeMe],
+        definitions: ["Qui n'est pas satisfait, qui éprouve du déplaisir."],
         motsApparantesFR: [content],
         antonymes: [content],
         motsApparantesWO: ["Discontent [EN]"],
@@ -196,8 +202,8 @@ struct SampleData {
     static let emerveille = AdjectifClass(
         formeDico: "émerveillé",
         racineMorph: racineMerveille,
-        prefixe: [prefixeE],
-        definition: ["Qui ressent une vive admiration ou un vif étonnement."],
+        prefixes: [prefixeE],
+        definitions: ["Qui ressent une vive admiration ou un vif étonnement."],
         motsApparantesWO: ["Amazed [EN]", "Maravillado [ES]"],
         note: "Participe passé employé comme adjectif.",
         exemples: [
@@ -212,14 +218,17 @@ struct SampleData {
     static let ecrire = MotClass(
         formeDico: "écrire",
         racineMorph: racineScript,
-        suffixe: [suffixeEr],
+        suffixes: [suffixeEr],
         partieDiscours: .verbe,
-        definition: ["Tracer des signes graphiques représentant des mots ou des idées."],
+        definitions: [
+            "Tracer des signes graphiques représentant des mots ou des idées."
+        ],
         motsApparantesWO: ["Write [EN]", "Escribir [ES]", "Scrivere [IT]"],
-        note: "Verbe irrégulier du 3e groupe malgré la proximité morphologique avec script-.",
+        note:
+            "Verbe irrégulier du 3e groupe malgré la proximité morphologique avec script-.",
         exemples: [
             "Elle aime écrire des nouvelles le matin.",
-            "Peux-tu écrire ton prénom ici ?"
+            "Peux-tu écrire ton prénom ici ?",
         ]
     )
 
@@ -227,11 +236,11 @@ struct SampleData {
         formeDico: "réécriture",
         racineMorph: racineScript,
         racineMot: ecrire,
-        prefixe: [prefixeRe],
-        suffixe: [suffixeIon],
-        definition: [
+        prefixes: [prefixeRe],
+        suffixes: [suffixeIon],
+        definitions: [
             "Action de réécrire un texte.",
-            "Version remaniée d'une œuvre."
+            "Version remaniée d'une œuvre.",
         ],
         motsApparantesFR: [ecrire],
         motsApparantesWO: ["Rewrite [EN]", "Reescritura [ES]"],
@@ -247,11 +256,12 @@ struct SampleData {
     static let clarifier = MotClass(
         formeDico: "clarifier",
         racineMorph: racineClar,
-        suffixe: [suffixeEr],
+        suffixes: [suffixeEr],
         partieDiscours: .verbe,
-        definition: ["Rendre plus clair, plus compréhensible."],
+        definitions: ["Rendre plus clair, plus compréhensible."],
         motsApparantesWO: ["Clarify [EN]", "Clarificar [ES]"],
-        note: "Employé aussi bien au sens propre (liquide) qu'au sens figuré (idée, situation).",
+        note:
+            "Employé aussi bien au sens propre (liquide) qu'au sens figuré (idée, situation).",
         exemples: [
             "Il a pris cinq minutes pour clarifier les règles du jeu."
         ]
@@ -260,16 +270,16 @@ struct SampleData {
     static let lumineux = AdjectifClass(
         formeDico: "lumineux",
         racineMorph: racineLumen,
-        suffixe: [suffixeEux],
-        definition: [
+        suffixes: [suffixeEux],
+        definitions: [
             "Qui émet de la lumière ou qui est baigné de lumière.",
-            "Très clair, limpide ou brillant (sens figuré)."
+            "Très clair, limpide ou brillant (sens figuré).",
         ],
         motsApparantesWO: ["Luminous [EN]", "Luminoso [ES/PT]"],
         note: "Alternance -eux / -euse au féminin.",
         exemples: [
             "L'atelier est très lumineux grâce aux grandes fenêtres.",
-            "C'était une idée lumineuse."
+            "C'était une idée lumineuse.",
         ],
         formePlu: "lumineux",
         formeFem: "lumineuse",
@@ -288,6 +298,15 @@ struct SampleData {
         ecrire,
         reecriture,
         clarifier,
-        lumineux
+        lumineux,
+    ]
+
+    static let allRacines: [RacineMorphClass] = [
+        racineColor,
+        racineClar,
+        racineLumen,
+        racineScript,
+        racineContent,
+        racineMerveille,
     ]
 }
