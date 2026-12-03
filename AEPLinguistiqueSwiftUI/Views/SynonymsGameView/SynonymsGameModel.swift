@@ -104,20 +104,16 @@ class SynonymGameViewModel{
         )
     }
     static func prepareOneSynGameRound() -> [SynonymGameDataForOneRound] {
-        //var newIntrus: String = ""
-//        print("line136")
         guard let randomPick = SynonymTarget.allCases.randomElement()
         else { return []}
         /// filter array to getSYNPairs for the random pick
         let synList = testDataArray
             .filter {$0.syn == randomPick}
-//            .map {$0.form}
-//        print("line142")
+
         /// get an intrus from the test array
         guard let newIntrus = testDataArray.filter( {$0.syn != randomPick} ).randomElement() //.form
         else { return []}
         let dataForRound = SynonymGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
-//        print("line136")
         return [dataForRound]
     }
     func bold(_ inputStr: String) -> AttributedString {
@@ -139,7 +135,6 @@ class SynonymGameViewModel{
         return result
     }
 
-
     func explainSynonyms(dataForRound: SynonymGameDataForOneRound)-> AttributedString {
         guard dataForRound.preparedSyns.count >= 3 else { return "Oops, there was an error"}
         let groupItems = dataForRound.preparedSyns.filter {!$0.isIntrus}
@@ -156,7 +151,6 @@ class SynonymGameViewModel{
         sentence += bold(intrus.synPair.form)
         sentence += AttributedString(" est un type de ")
         sentence += bold(intrus.synPair.syn.rawValue)
-
         return sentence
     }
     

@@ -1,0 +1,12 @@
+//
+//  SynGameTODO.swift
+
+// need func - on timeout -> display change, show explanation
+//"^[\(items.count) \category.id)](inflect: true)"
+//TODO : 1 opacity/color on expiry
+//TODO : show explanation on expiry
+//TODO : allow only 1 update of score per round
+
+TODO: move  load from environment cf state when integrated into tab bar with  @Environment(SynonymGameViewModel.self) internal var model
+
+

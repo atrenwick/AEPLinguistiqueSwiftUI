@@ -23,14 +23,12 @@ struct SynGameMainButtonView: View{
             .padding(20)
             .opacity(!sgvm.timeExpired ? 1.0 : 0.6)
 
-            // overlay to show incorrect selection
             .overlay(alignment: .topTrailing) {
+                // overlay to show incorrect selection
                 if  sgvm.showCorrectOverlay && prepSyn.isIntrus {
                     SynonymLabelOverlayView(isCorrect: true)
                 }
-            }
-            // overlay to show correct answer
-            .overlay(alignment: .topTrailing) {
+                // overlay to show correct answer
                 if sgvm.showIncorrectOverlay && !prepSyn.isIntrus {
                     SynonymLabelOverlayView(isCorrect: false)
                 }

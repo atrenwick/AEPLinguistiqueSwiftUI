@@ -5,10 +5,6 @@
 //  Created by Adam on 2026-11-30.
 //
 
-//TODO : 1 opacity/color on expiry
-//TODO : show explanation on expiry
-//TODO : allow only 1 update of score per round
-
 import SwiftUI
 import SwiftData
 struct SynonymesView: View {
@@ -37,7 +33,7 @@ struct SynonymesView: View {
             .navigationBarTitleDisplayMode(.inline)
             
             .toolbar{
-                // montrer/\ un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
+                // montrer un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
                 if !dbFound {
                     ToolbarItem(placement: .topBarLeading){
                         NavigationLink{
@@ -52,7 +48,7 @@ struct SynonymesView: View {
                 //MARK: bouton pour Next round
                 ToolbarItem(placement: .topBarTrailing){
                     Button {
-                        prepareNextRound()
+                        dataForRound = prepareNextRound()
                     } label: {
                         Text("Next")
                     }
@@ -89,7 +85,6 @@ extension SynonymesView{
 
     }
 }
-// need func - on timeout -> display change, show explanation
 
 #Preview {
     // preview avec des données hard-codées, sans exploitation de SwiftData
@@ -103,9 +98,3 @@ extension SynonymesView{
     let dataForRound = SynonymGameViewModel.prepareSynonyms(synList: synList, intrus: intrus)
     SynonymesView(dataForRound: dataForRound)
 }
-
-
-
-//"^[\(items.count) \category.id)](inflect: true)"
-
-
