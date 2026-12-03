@@ -11,7 +11,7 @@ struct SynGameMainButtonView: View{
     let prepSyn: PreparedSynonym
     @State var message: String = ""
     
-    
+    // if selected and correct, stop clock
     var body: some View{
         Button {
             message = sgvm.synGameMainButtonOnPress(prepSyn: prepSyn)
@@ -21,6 +21,8 @@ struct SynGameMainButtonView: View{
         }.buttonStyle(.borderedProminent)
             .padding(20)
             .disabled(sgvm.timeExpired)
+            .tint(!sgvm.timeExpired ? .accent : .red)
+            .opacity(sgvm.timeExpired ? 1.0 : 1.0)
         //TODO: not full discolour on disable
 
             // overlay to show incorrect selection

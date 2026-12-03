@@ -24,13 +24,12 @@ struct SynonymPair {
     let form: String
     let syn: SynonymTarget
     
-//    var asPersistentSP: PersistedSynonymPair{
-//        
-//        return PersistedSynonymPair(
-//            form: form,
-//            targetRawValue: syn.rawValue
-//        )
-//    }
+    var asPersistentSP: PersistedSynonymPair{
+        return PersistedSynonymPair(
+            form: form,
+            targetRawValue: syn.rawValue
+        )
+    }
 }
 enum SynonymTarget: String, Identifiable, CaseIterable {
     var id: Self { self }
@@ -76,6 +75,7 @@ class SynonymGameViewModel{
     var showExplanation: Bool
     var showCorrectOverlay: Bool
     var showIncorrectOverlay: Bool
+    var isPaused: Bool
     var timeRemainingString: String {
         Duration.seconds(timeRemaining).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1)))
     }
@@ -90,6 +90,7 @@ class SynonymGameViewModel{
         showCorrectOverlay: Bool? = nil,
         showIncorrectOverlay: Bool? = nil,
         timeRemaining: Int? = nil,
+        isPaused: Bool? = nil,
         timeExpired: Bool? = nil
     ) {
         self.showCorrectLabel = false
@@ -102,6 +103,7 @@ class SynonymGameViewModel{
         self.showIncorrectOverlay = false
         self.timeExpired = false
         self.showExplanation = false
+        self.isPaused = false
     }
     
     /// update scores, streaks and show labels based on selected item
@@ -122,30 +124,45 @@ class SynonymGameViewModel{
 //            return "Faux"
 //        }
 //    }
+    private var timerTask: Task<Void, Never>?
 
     func runTimer(){
-        Task{
-            self.timeRemaining = 5
-            self.timeExpired = false
+        print("pressed")
+        timerTask?.cancel() // stop a timer task if there is one
+        timerTask = Task{
             defer { self.timeExpired = true }
+            print("starting new")
+            self.timeRemaining = 5
+            self.isPaused = false
+            self.timeExpired = false
             while self.timeRemaining > 0 {
+                if Task.isCancelled { return }
+                
+                if !isPaused {
                     self.timeRemaining -= 1
+                    print("\(self.timeRemaining)")
+                } else {
+                    try? await Task.sleep(for: .seconds(0.1))
+                    continue
+                }
                 try? await Task.sleep(for: .seconds(1.0))
+                print("wait 1")
+
             }
         }
     }
+    func togglePauseTimer(){
+        isPaused.toggle()
+    }
     
+    func stopTimer(){
+        print("Killing timer task")
+        timerTask?.cancel()
+
+    }
     static func prepareSynonyms(synList: [SynonymPair], intrus: SynonymPair)-> SynonymGameDataForOneRound{
-        // version explicite de la création de l'array PreparedSynonyms
-        //        var preparedSyns: [PreparedSynonym] = []
-        //        for syn in synList{
-        //            preparedSyns.append(
-        //                PreparedSynonym(word: syn, isIntrus: false)
-        //            )
-        //        }
-        // create same list with trailing closure syntax
+        // create array with trailing closure syntax
         var preparedSyns: [PreparedSynonym] = synList.map { PreparedSynonym(word: $0.form, isIntrus: false, synPair: $0) }
-    
         
         let intrusPrepared = PreparedSynonym(word: intrus.form, isIntrus: true, synPair: intrus)
         let intrusID = intrusPrepared.id
@@ -217,6 +234,7 @@ class SynonymGameViewModel{
         /// nice simple names
         let selectedItem: PreparedSynonym = prepSyn
         let messageToReturn: String
+        self.isPaused = true
         // if time is up, say so in message
         if timeExpired {
             setIncorrectChoiceValues()

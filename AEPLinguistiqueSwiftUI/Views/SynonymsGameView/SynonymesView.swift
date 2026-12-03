@@ -5,19 +5,26 @@
 //  Created by Adam on 2026-11-30.
 //
 
-import SwiftUI
+//TODO : 1 opacity/color on expiry
+//TODO : show explanation on expiry333333333333333
 
+import SwiftUI
+import SwiftData
 struct SynonymesView: View {
 /*
  load from environment cf state when integrated into tab bar
  @Environment(SynonymGameViewModel.self) internal var model
 */
+    @Environment(\.modelContext) private var dbContext
     @State var sgvm: SynonymGameViewModel = SynonymGameViewModel()
     @State var dataForRound: SynonymGameDataForOneRound
-//    @State var showMe = true
+    @Query private var pairs: [PersistedSynonymPair]
+    var dbFound: Bool { pairs.count > 0 }
+
     var body: some View {
         
         NavigationStack{
+    
             VStack{
                 SynonymsInfoBarView()
                 ForEach(dataForRound.preparedSyns){prepSyn in
@@ -28,6 +35,20 @@ struct SynonymesView: View {
             .navigationBarTitleDisplayMode(.inline)
             
             .toolbar{
+                if dbFound {
+                    ToolbarItem(placement: .topBarLeading){
+                        NavigationLink{
+                            SynGamePopulateDBView()
+                        } label : {
+                            Text("Populate DB")
+                        }.buttonStyle(.borderedProminent)
+                            .tint(.blue)
+
+                    }
+                }
+                
+                
+                
                 ToolbarItem(placement: .topBarTrailing){
                     Button {
                         let newData = SynonymGameViewModel.prepareOneSynGameRound()
@@ -38,7 +59,11 @@ struct SynonymesView: View {
                         sgvm.showExplanation = false
                         sgvm.showCorrectOverlay = false
                         sgvm.showIncorrectOverlay = false
+                        sgvm.stopTimer()
+                        print("timer stopped")
+                        sgvm.timeExpired = false
                         sgvm.runTimer()
+                        
                         
                     } label: {
                         Text("Next")
