@@ -15,8 +15,14 @@ struct AEPLinguistiqueSwiftUIApp: App {
     var body: some Scene {
         WindowGroup {
 //            ContentView()
+            TabView{
+                Tab("tab1", systemImage: "house"){ContentView()}
+                Tab("tab2", systemImage: "book.pages.fill"){ContentView()}
+                Tab("tab3", systemImage: "gear"){FlashcardView2()}
+                Tab("tab4", systemImage: "scope"){SynonymesView(dataForRound: SynonymGameViewModel().bootstrapData)}
+                Tab("tab5", systemImage: "xmark"){MotDetailView(mot: SampleData.coloriage)}
+            }
             
-            SynonymesView(dataForRound: SynonymGameViewModel().bootstrapData)
         }.modelContainer(sgContainer)
 
         }
