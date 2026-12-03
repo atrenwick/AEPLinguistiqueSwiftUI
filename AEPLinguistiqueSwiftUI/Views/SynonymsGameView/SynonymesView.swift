@@ -6,7 +6,8 @@
 //
 
 //TODO : 1 opacity/color on expiry
-//TODO : show explanation on expiry333333333333333
+//TODO : show explanation on expiry
+//TODO : allow only 1 update of score per round
 
 import SwiftUI
 import SwiftData
@@ -23,9 +24,10 @@ struct SynonymesView: View {
 
     var body: some View {
         
-        NavigationStack{
     
+        NavigationStack{
             VStack{
+                //MARK : Main content
                 SynonymsInfoBarView()
                 ForEach(dataForRound.preparedSyns){prepSyn in
                     SynGameMainButtonView(prepSyn: prepSyn)
@@ -35,7 +37,8 @@ struct SynonymesView: View {
             .navigationBarTitleDisplayMode(.inline)
             
             .toolbar{
-                if dbFound {
+                // montrer/\ un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
+                if !dbFound {
                     ToolbarItem(placement: .topBarLeading){
                         NavigationLink{
                             SynGamePopulateDBView()
@@ -43,28 +46,13 @@ struct SynonymesView: View {
                             Text("Populate DB")
                         }.buttonStyle(.borderedProminent)
                             .tint(.blue)
-
                     }
                 }
                 
-                
-                
+                //MARK: bouton pour Next round
                 ToolbarItem(placement: .topBarTrailing){
                     Button {
-                        let newData = SynonymGameViewModel.prepareOneSynGameRound()
-                        guard !newData.isEmpty else { return }
-                        dataForRound = newData[0]
-                        sgvm.showIncorrectChoice = false
-                        sgvm.showCorrectLabel = false
-                        sgvm.showExplanation = false
-                        sgvm.showCorrectOverlay = false
-                        sgvm.showIncorrectOverlay = false
-                        sgvm.stopTimer()
-                        print("timer stopped")
-                        sgvm.timeExpired = false
-                        sgvm.runTimer()
-                        
-                        
+                        prepareNextRound()
                     } label: {
                         Text("Next")
                     }
@@ -82,9 +70,29 @@ struct SynonymesView: View {
         }
     }
 }
+
+extension SynonymesView{
+    func prepareNextRound() -> SynonymGameDataForOneRound {
+        let newData = SynonymGameViewModel.prepareOneSynGameRound()
+        guard !newData.isEmpty else { return sgvm.bootstrapData }
+        dataForRound = newData[0]
+        sgvm.showIncorrectChoice = false
+        sgvm.showCorrectLabel = false
+        sgvm.showExplanation = false
+        sgvm.showCorrectOverlay = false
+        sgvm.showIncorrectOverlay = false
+        sgvm.stopTimer()
+        print("timer stopped")
+        sgvm.timeExpired = false
+        sgvm.runTimer()
+        return dataForRound
+
+    }
+}
 // need func - on timeout -> display change, show explanation
 
 #Preview {
+    // preview avec des données hard-codées, sans exploitation de SwiftData
     let synList: [SynonymPair] = [
         SynonymPair(form: "Képi", syn: .hat),
         SynonymPair(form: "Casquette", syn: .hat),

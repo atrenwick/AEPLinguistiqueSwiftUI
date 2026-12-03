@@ -4,12 +4,13 @@
 //
 //  Created by Adam on 2026-11-30.
 //
+
 import SwiftUI
 
 struct SynGameMainButtonView: View{
     @Environment(SynonymGameViewModel.self) internal var sgvm
-    let prepSyn: PreparedSynonym
     @State var message: String = ""
+    let prepSyn: PreparedSynonym
     
     // if selected and correct, stop clock
     var body: some View{
@@ -20,10 +21,7 @@ struct SynGameMainButtonView: View{
             SynGameMainButtonTextView(prepSyn: prepSyn)
         }.buttonStyle(.borderedProminent)
             .padding(20)
-            .disabled(sgvm.timeExpired)
-            .tint(!sgvm.timeExpired ? .accent : .red)
-            .opacity(sgvm.timeExpired ? 1.0 : 1.0)
-        //TODO: not full discolour on disable
+            .opacity(!sgvm.timeExpired ? 1.0 : 0.6)
 
             // overlay to show incorrect selection
             .overlay(alignment: .topTrailing) {

@@ -6,61 +6,6 @@
 //
 
 import Foundation
-/// structure qui contient les synonymes + l'intrus, mélangés,  + l'ID de l'intrus
-struct SynonymGameDataForOneRound {
-    let preparedSyns: [PreparedSynonym]
-    let intrusID: UUID
-}
-
-/// struct simple qui contient la forme écrite + la mention qu'il est i'intrus ou non
-struct PreparedSynonym:  Identifiable {
-    let id = UUID()
-    let word: String
-    let isIntrus: Bool
-    let synPair: SynonymPair
-
-}
-struct SynonymPair {
-    let form: String
-    let syn: SynonymTarget
-    
-    var asPersistentSP: PersistedSynonymPair{
-        return PersistedSynonymPair(
-            form: form,
-            targetRawValue: syn.rawValue
-        )
-    }
-}
-enum SynonymTarget: String, Identifiable, CaseIterable {
-    var id: Self { self }
-    case house = "Maison"
-    case hat = "Chapeau"
-    case shoe = "Chaussure"
-    case fruit = "Fruit"
-    case crocodylidae = "Crocodylidae"
-}
-
-let testDataArray = [
-    SynonymPair(form: "Maison", syn: .house),
-    SynonymPair(form: "Appartement", syn: .house),
-    SynonymPair(form: "Hôtel", syn: .house),
-
-    SynonymPair(form: "Képi", syn: .hat),
-    SynonymPair(form: "Casquette", syn: .hat),
-    SynonymPair(form: "Haut de forme", syn: .hat),
-
-    SynonymPair(form: "Chaussure", syn: .shoe),
-    SynonymPair(form: "Mule", syn: .shoe),
-    SynonymPair(form: "Botte", syn: .shoe),
-
-    SynonymPair(form: "Banane", syn: .fruit),
-    SynonymPair(form: "Melon", syn: .fruit),
-    SynonymPair(form: "Fraise", syn: .fruit),
-
-    SynonymPair(form: "Alligator", syn: .crocodylidae),
-    SynonymPair(form: "Caïman", syn: .crocodylidae),
-    SynonymPair(form: "Crocodile", syn: .crocodylidae)
-]
 
 /// sysnonym game view model : instance methods pour le jeu + static methods pour la préparation des données au préalable d'un tour
 @Observable
@@ -72,10 +17,13 @@ class SynonymGameViewModel{
     var currentStreak: Int
     var timeRemaining: TimeInterval
     var timeExpired: Bool
+    var isScoreUptoDate: Bool = false
     var showExplanation: Bool
     var showCorrectOverlay: Bool
     var showIncorrectOverlay: Bool
     var isPaused: Bool
+    private var timerGeneration = 0
+
     var timeRemainingString: String {
         Duration.seconds(timeRemaining).formatted(.time(pattern: .minuteSecond(padMinuteToLength: 1)))
     }
@@ -106,51 +54,33 @@ class SynonymGameViewModel{
         self.isPaused = false
     }
     
-    /// update scores, streaks and show labels based on selected item
-//    func itemSelected()-> String {
-//        guard let selected = self.selectedItem else { return "Internal error"}
-//        if timeExpired {
-//            return "Temps écoulé…"
-//        }
-//        else if selected.isIntrus {
-//            self.currentScore += 1
-//            self.currentStreak += 1
-//            self.showCorrectLabel = true
-//            return "Correct"
-//        } else {
-//            self.currentStreak = 0
-//            self.showCorrectLabel = true
-//            self.showIncorrectChoice = true
-//            return "Faux"
-//        }
-//    }
     private var timerTask: Task<Void, Never>?
 
     func runTimer(){
         print("pressed")
+        stopTimer() //
         timerTask?.cancel() // stop a timer task if there is one
-        timerTask = Task{
-            defer { self.timeExpired = true }
-            print("starting new")
-            self.timeRemaining = 5
-            self.isPaused = false
-            self.timeExpired = false
-            while self.timeRemaining > 0 {
-                if Task.isCancelled { return }
-                
-                if !isPaused {
-                    self.timeRemaining -= 1
-                    print("\(self.timeRemaining)")
-                } else {
-                    try? await Task.sleep(for: .seconds(0.1))
-                    continue
-                }
-                try? await Task.sleep(for: .seconds(1.0))
-                print("wait 1")
+        timerGeneration += 1
+        let myGeneration = timerGeneration
+        timeRemaining = 5
 
+        timerTask = Task { [weak self] in
+            while let self, !Task.isCancelled {
+                do { try await Task.sleep(for: .seconds(1)) }
+                catch { return }          // cancelled: exit, don't continue
+                
+                // Re-check after waking: only the current generation may act.
+                guard !Task.isCancelled, self.timerGeneration == myGeneration else { return }
+                
+                self.timeRemaining -= 1
+                if self.timeRemaining <= 0 {
+                    self.timeExpired = true
+                    return
+                }
             }
         }
     }
+    
     func togglePauseTimer(){
         isPaused.toggle()
     }
@@ -235,19 +165,22 @@ class SynonymGameViewModel{
         let selectedItem: PreparedSynonym = prepSyn
         let messageToReturn: String
         self.isPaused = true
+        stopTimer()
         // if time is up, say so in message
         if timeExpired {
+            isScoreUptoDate = true
             setIncorrectChoiceValues()
             messageToReturn = "Temps écoulé…"
         }
 
-        else if selectedItem.isIntrus{
+        else if selectedItem.isIntrus && !isScoreUptoDate {
             //success case : show correct label
             self.showCorrectLabel = true
             self.showCorrectOverlay = true
             self.currentScore += 1
             self.currentStreak += 1
             messageToReturn = "Correct"
+            isScoreUptoDate = true
 
         } else {
             // fail case ::
@@ -264,7 +197,8 @@ class SynonymGameViewModel{
         self.showCorrectLabel = true
         self.showIncorrectChoice = true
         self.showExplanation = true
-        self.showIncorrectOverlay = true
+        self.isScoreUptoDate = true
+//        self.showIncorrectOverlay = true
     }
 
     let bootstrapData = prepareSynonyms(synList:
@@ -275,6 +209,4 @@ class SynonymGameViewModel{
             ]
         , intrus: SynonymPair(form: "Botte", syn: .shoe)
     )
-    
-    
 }
