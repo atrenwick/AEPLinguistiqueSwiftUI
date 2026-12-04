@@ -19,6 +19,7 @@
         { "path": "<PRODUCTS>/AEPLinguistiqueSwiftUI.app", "id": "665F2E0130B9E57B00BF9EAE", "type": "wrapper.application", "index": false },
       ],
     },
+    { "kind": "folder", "path": "New Folder", "target-membership": [ "AEPLinguistiqueSwiftUI" ] },
   ],
   "targets": [
     {
