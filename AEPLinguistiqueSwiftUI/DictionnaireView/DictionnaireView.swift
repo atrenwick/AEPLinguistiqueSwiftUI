@@ -9,7 +9,9 @@ import SwiftUI
 
 struct DictionnaireView: View {
 
-    @Environment(DictionnaireViewModel.self) var dvm
+//    @Environment(DictionnaireViewModel.self) var dvm
+    
+    @State private var dvm = DictionnaireViewModel()
 
     var body: some View {
 
@@ -40,6 +42,7 @@ struct DictionnaireView: View {
                                     case .mot(let mot):
                                         NavigationLink {
                                             MotDetailView(mot: mot)
+                                            
                                         } label: {
                                             DictionnaireMotCardView(mot: mot)
                                         }

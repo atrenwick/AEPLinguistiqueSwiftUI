@@ -17,7 +17,7 @@ struct MotsApparentesDGView: View {
 
         DisclosureGroup(isExpanded: $isDGExpanded) {
             Divider().hidden()
-            if !mot.motsApparantesFR.isEmpty {
+            if !mot.motsApparentesFR.isEmpty {
                 HStack {
                     Text("Mots français")
                     Spacer()
@@ -26,18 +26,18 @@ struct MotsApparentesDGView: View {
                     columns: [GridItem(.flexible()), GridItem(.flexible())],
                     alignment: .leading
                 ) {
-                    ForEach(mot.motsApparantesFR) { motApp in
+                    ForEach(mot.motsApparentesFR) { motApp in
                         Text("- " + motApp.formeDico)
                     }
                 }
             }
             
-            if !mot.motsApparantesFR.isEmpty && !mot.motsApparantesWO.isEmpty {
+            if !mot.motsApparentesFR.isEmpty && !mot.motsApparentesWO.isEmpty {
                 Divider()
                     .padding(5)
             }
 
-            if !mot.motsApparantesWO.isEmpty {
+            if !mot.motsApparentesWO.isEmpty {
                 HStack {
                     Text("Mots étrangers")
                     Spacer()
@@ -45,13 +45,13 @@ struct MotsApparentesDGView: View {
                 LazyVGrid(columns: [
                     GridItem(.flexible()), GridItem(.flexible()),
                 ], alignment: .leading) {
-                    ForEach(mot.motsApparantesWO, id: \.self) { motApp in
+                    ForEach(mot.motsApparentesWO, id: \.self) { motApp in
                         Text("- " + motApp)
                     }
                 }
             }
             
-            if mot.motsApparantesFR.isEmpty && mot.motsApparantesWO.isEmpty {
+            if mot.motsApparentesFR.isEmpty && mot.motsApparentesWO.isEmpty {
                 Text("Aucun mot apparenté n'a été trouvé.")
             }
             
