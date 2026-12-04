@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-private func getPartieDiscours(mot: MotClass) -> String {
+func getPartieDiscours(mot: MotClass) -> String {
     var definitionText: String = mot.partieDiscours.rawValue
     if let nom = mot as? NomClass {
         definitionText += " " + nom.genre.rawValue
