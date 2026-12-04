@@ -8,15 +8,15 @@
 import SwiftUI
 
 struct SynGameMainButtonView: View{
-    @Environment(SynonymGameViewModel.self) internal var sgvm
-    @State var message: String = ""
+    @Environment(SynGameViewModel.self) internal var sgvm
+    
     let prepSyn: PreparedSynonym
     
     // if selected and correct, stop clock
     var body: some View{
         Button {
-            message = sgvm.synGameMainButtonOnPress(prepSyn: prepSyn)
-            print(message)
+            sgvm.synGameMainButtonOnPress(prepSyn: prepSyn)
+            
         } label: {
             SynGameMainButtonTextView(prepSyn: prepSyn)
         }.buttonStyle(.borderedProminent)
@@ -26,13 +26,12 @@ struct SynGameMainButtonView: View{
             .overlay(alignment: .topTrailing) {
                 // overlay to show incorrect selection
                 if  sgvm.showCorrectOverlay && prepSyn.isIntrus {
-                    SynonymLabelOverlayView(isCorrect: true)
+                    SynGameMainButtonOverlayView(isCorrect: true)
                 }
                 // overlay to show correct answer
                 if sgvm.showIncorrectOverlay && !prepSyn.isIntrus {
-                    SynonymLabelOverlayView(isCorrect: false)
+                    SynGameMainButtonOverlayView(isCorrect: false)
                 }
             }
     }
 }
-

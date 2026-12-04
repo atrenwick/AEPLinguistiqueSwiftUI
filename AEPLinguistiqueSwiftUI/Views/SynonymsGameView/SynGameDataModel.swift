@@ -1,5 +1,5 @@
 
-//  SynonymGameDataModel.swift
+//  SynGameDataModel.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-12-02.
@@ -78,4 +78,5 @@ let testDataArray = [
     SynonymPair(form: "Alligator", syn: .crocodylidae),
     SynonymPair(form: "Caïman", syn: .crocodylidae),
     SynonymPair(form: "Crocodile", syn: .crocodylidae)
+
 ]

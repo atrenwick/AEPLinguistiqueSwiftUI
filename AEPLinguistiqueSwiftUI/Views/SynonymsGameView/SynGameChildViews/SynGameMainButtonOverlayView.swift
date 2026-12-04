@@ -1,12 +1,12 @@
 //
-//  SynonymLabelOverlayView.swift
+//  SynGameMainButtonOverlayView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-11-30.
 //
 import SwiftUI
 
-struct SynonymLabelOverlayView: View{
+struct SynGameMainButtonOverlayView: View{
     let isCorrect: Bool
     var body: some View{
         

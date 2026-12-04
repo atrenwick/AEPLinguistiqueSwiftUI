@@ -1,13 +1,13 @@
 //
-//  SynonymesView.swift
+//  SynGameInfoBarView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-11-30.
 //
 
 import SwiftUI
-struct SynonymsInfoBarView: View {
-    @Environment(SynonymGameViewModel.self) internal var sgvm
+struct SynGameInfoBarView: View {
+    @Environment(SynGameViewModel.self) internal var sgvm
     var body: some View{
         /// afficher le score
         HStack{

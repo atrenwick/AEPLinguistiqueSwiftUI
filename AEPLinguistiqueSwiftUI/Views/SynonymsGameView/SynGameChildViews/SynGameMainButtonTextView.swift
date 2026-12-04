@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct SynGameMainButtonTextView: View{
-    @Environment(SynonymGameViewModel.self) internal var sgvm
+    @Environment(SynGameViewModel.self) internal var sgvm
 
     let prepSyn: PreparedSynonym
     var body: some View {

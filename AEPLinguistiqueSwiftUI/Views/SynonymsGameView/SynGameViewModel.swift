@@ -9,7 +9,7 @@ import Foundation
 
 /// sysnonym game view model : instance methods pour le jeu + static methods pour la préparation des données au préalable d'un tour
 @Observable
-class SynonymGameViewModel{
+class SynGameViewModel{
     var showCorrectLabel: Bool
     var showIncorrectChoice: Bool
     var selectedItem: PreparedSynonym?
@@ -22,6 +22,8 @@ class SynonymGameViewModel{
     var showCorrectOverlay: Bool
     var showIncorrectOverlay: Bool
     var isPaused: Bool
+    var alertMessage: String?
+    var dataForRound: SynonymGameDataForOneRound
     private var timerGeneration = 0
 
     var timeRemainingString: String {
@@ -39,7 +41,9 @@ class SynonymGameViewModel{
         showIncorrectOverlay: Bool? = nil,
         timeRemaining: Int? = nil,
         isPaused: Bool? = nil,
-        timeExpired: Bool? = nil
+        timeExpired: Bool? = nil,
+        alertMessage: String? = nil,
+        dataForRound: SynonymGameDataForOneRound = SynGameViewModel.prepareOneSynGameRound()[0]
     ) {
         self.showCorrectLabel = false
         self.showIncorrectChoice = false
@@ -52,10 +56,13 @@ class SynonymGameViewModel{
         self.timeExpired = false
         self.showExplanation = false
         self.isPaused = false
+        self.alertMessage = nil
+        self.dataForRound = dataForRound
     }
     
     private var timerTask: Task<Void, Never>?
 
+    
     func runTimer(){
         print("pressed")
         stopTimer() //
@@ -113,7 +120,7 @@ class SynonymGameViewModel{
         /// get an intrus from the test array
         guard let newIntrus = testDataArray.filter( {$0.syn != randomPick} ).randomElement() //.form
         else { return []}
-        let dataForRound = SynonymGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
+        let dataForRound = SynGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
         return [dataForRound]
     }
     func bold(_ inputStr: String) -> AttributedString {
@@ -154,10 +161,10 @@ class SynonymGameViewModel{
         return sentence
     }
     
-    func synGameMainButtonOnPress(prepSyn: PreparedSynonym) -> String {
+    func synGameMainButtonOnPress(prepSyn: PreparedSynonym) {
         /// nice simple names
         let selectedItem: PreparedSynonym = prepSyn
-        let messageToReturn: String
+        let messageToReturn: String?
         self.isPaused = true
         stopTimer()
         // if time is up, say so in message
@@ -173,17 +180,18 @@ class SynonymGameViewModel{
             self.showCorrectOverlay = true
             self.currentScore += 1
             self.currentStreak += 1
-            messageToReturn = "Correct"
+            messageToReturn = nil
             isScoreUptoDate = true
 
         } else {
             // fail case ::
             setIncorrectChoiceValues()
-            return "Faux"
+            messageToReturn = nil
 
         }
         // return message to show in view
-        return messageToReturn
+        self.alertMessage = messageToReturn
+        print(messageToReturn ?? "nil")
     }
     
     func setIncorrectChoiceValues(){
@@ -193,6 +201,24 @@ class SynonymGameViewModel{
         self.showExplanation = true
         self.isScoreUptoDate = true
 //        self.showIncorrectOverlay = true
+    }
+    func prepareNextRound()  {
+        let newData = SynGameViewModel.prepareOneSynGameRound()
+        if newData.isEmpty {
+            self.dataForRound = self.bootstrapData
+        } else {
+            self.dataForRound = newData[0]
+        }
+        
+        self.showIncorrectChoice = false
+        self.showCorrectLabel = false
+        self.showExplanation = false
+        self.showCorrectOverlay = false
+        self.showIncorrectOverlay = false
+        self.stopTimer()
+        print("timer stopped")
+        self.timeExpired = false
+        self.runTimer()
     }
 
     let bootstrapData = prepareSynonyms(synList:

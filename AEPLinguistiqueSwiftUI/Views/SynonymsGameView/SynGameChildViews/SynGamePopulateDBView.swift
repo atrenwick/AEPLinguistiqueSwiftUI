@@ -8,7 +8,7 @@
 import SwiftUI
 import SwiftData
 // NOTE : cette view est un outil qui permet de charger des données dans la dbContext
-struct SynGamePopulateDBView: View {// }, dbPopulate {
+struct SynGamePopulateDBView: View , dbPopulate {
     @Environment(\.modelContext) var dbContext
     @State var successCount: Int = 0
     @State var myresult: String = ""
@@ -33,14 +33,16 @@ struct SynGamePopulateDBView: View {// }, dbPopulate {
         Button(action: printLocation){Text("Print location to console")}
     }
     
-//}
-//protocol dbPopulate{
-//    var dbContext: ModelContext { get }
-//    var successCount: Int { get set }
-//    
-//}
-//
-//extension dbPopulate{
+}
+
+
+protocol dbPopulate{
+    var dbContext: ModelContext { get }
+    var successCount: Int { get nonmutating set }
+    
+}
+
+extension dbPopulate{
     func addAll(inputArray: [SynonymPair]){
         for item in inputArray{
             dbContext.insert(item.asPersistentSP)
