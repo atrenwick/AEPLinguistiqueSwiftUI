@@ -119,11 +119,12 @@ struct GamesListView: View {
                 .font(.title2)
                 .foregroundStyle(.navy100)
         case .synonyms:
-            if let round = SynonymGameViewModel.prepareOneSynGameRound().first {
-                SynonymesView(dataForRound: round)
-            } else {
-                Text("Synonymes")
-            }
+            SynonymesView()
+//            if let round = SynonymGameViewModel.prepareOneSynGameRound().first {
+//                SynonymesView(dataForRound: round)
+//            } else {
+//                Text("Synonymes")
+//            }
         case .intruder:
             Text("L'Intrus (à venir)")
                 .font(.title2)
