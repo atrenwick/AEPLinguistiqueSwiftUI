@@ -89,7 +89,7 @@ class SynGameViewModel{
                 }
             }
         }
-        timeExpired = true
+//        timeExpired = true
     }
     
     func togglePauseTimer(){
@@ -172,32 +172,46 @@ class SynGameViewModel{
     
     func synGameMainButtonOnPress(prepSyn: PreparedSynonym) {
         /// nice simple names
+        print("###########################   main button press")
         let selectedItem: PreparedSynonym = prepSyn
+        print(" time expired=\(timeExpired) calling pause")
         let messageToReturn: String?
         self.isPaused = true
+        print("score is up to date == \(self.isScoreUptoDate ) ")
+
+        print("setting pause : self.ispaused == \(self.isPaused ) ")
+        print(" time expired=\(timeExpired) after doing pause")
         stopTimer()
+        print("timer stopped : time expired=\(timeExpired)")
         // if time is up, say so in message
         if timeExpired {
             showTimeup = true
             isScoreUptoDate = true
             setIncorrectChoiceValues()
             messageToReturn = "Temps écoulé…"
+            // --- DEBUG PRINT ---
+            print("Time up : showtime=\(showTimeup) : scoreUptodate: \(isScoreUptoDate)")
         }
 
-        else if selectedItem.isIntrus && !isScoreUptoDate {
+        else if selectedItem.isIntrus  {
             //success case : show correct label
             self.showCorrectLabel = true
             self.showCorrectOverlay = true
             self.showIncorrectOverlay = false
-            self.currentScore += 1
-            self.currentStreak += 1
+            if !isScoreUptoDate {
+                self.currentScore += 1
+                self.currentStreak += 1
+                isScoreUptoDate = true
+            }
             messageToReturn = nil
-            isScoreUptoDate = true
+            // --- DEBUG PRINT ---
+                       print("showCorrectLabel = \(self.showCorrectLabel), showCorrectOverlay = \(self.showCorrectOverlay), showIncorrectOverlay = \(self.showIncorrectOverlay), currentScore = \(self.currentScore), currentStreak = \(self.currentStreak), messageToReturn = \(String(describing: messageToReturn)), isScoreUptoDate = \(self.isScoreUptoDate)")
 
         } else {
             // fail case ::
             setIncorrectChoiceValues()
             messageToReturn = nil
+            print("In fail case, calling speciifc setter, message to return = nil")
 
         }
         // return message to show in view
@@ -206,12 +220,16 @@ class SynGameViewModel{
     }
     
     func setIncorrectChoiceValues(){
-        self.currentStreak = 0
+        if !isScoreUptoDate{
+            self.currentStreak = 0
+        }
         self.showCorrectLabel = true
         self.showIncorrectChoice = true
         self.showExplanation = true
 //        self.isScoreUptoDate = true
         self.showIncorrectOverlay = true
+        // --- DEBUG PRINT ---
+        print("showCorrectLabel = \(self.showCorrectLabel), showCorrectOverlay = \(self.showCorrectOverlay), showIncorrectOverlay = \(self.showIncorrectOverlay), currentScore = \(self.currentScore), currentStreak = \(self.currentStreak),  isScoreUptoDate = \(self.isScoreUptoDate), showIncorrectChoice= \(self.showIncorrectChoice)")
     }
     func prepareNextRound()  {
         let newData = SynGameViewModel.prepareOneSynGameRoundData()
@@ -231,6 +249,7 @@ class SynGameViewModel{
         self.timeExpired = false
 //        self.isScoreUptoDate = false
         self.runTimer()
+        self.isScoreUptoDate = false
     }
 
     let bootstrapData = prepareSynonyms(synList:
