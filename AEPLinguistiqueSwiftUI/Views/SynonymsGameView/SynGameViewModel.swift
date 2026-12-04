@@ -20,6 +20,7 @@ class SynGameViewModel{
     var isScoreUptoDate: Bool = false
     var showExplanation: Bool
     var showCorrectOverlay: Bool
+    var showTimeup: Bool = false
     var showIncorrectOverlay: Bool
     var isPaused: Bool
     var alertMessage: String?
@@ -37,13 +38,14 @@ class SynGameViewModel{
         currentScore: Int? = nil,
         currentStreak: Int? = nil,
         showExplanation: Bool? = nil,
+        showTimeup: Bool? = false,
         showCorrectOverlay: Bool? = nil,
         showIncorrectOverlay: Bool? = nil,
         timeRemaining: Int? = nil,
         isPaused: Bool? = nil,
         timeExpired: Bool? = nil,
         alertMessage: String? = nil,
-        dataForRound: SynonymGameDataForOneRound = SynGameViewModel.prepareOneSynGameRound()[0]
+        dataForRound: SynonymGameDataForOneRound = SynGameViewModel.prepareOneSynGameRoundData()[0]
     ) {
         self.showCorrectLabel = false
         self.showIncorrectChoice = false
@@ -51,6 +53,7 @@ class SynGameViewModel{
         self.currentScore = 0
         self.currentStreak = 0
         self.timeRemaining = 0
+        self.showTimeup = false
         self.showCorrectOverlay = false
         self.showIncorrectOverlay = false
         self.timeExpired = false
@@ -86,6 +89,7 @@ class SynGameViewModel{
                 }
             }
         }
+        timeExpired = true
     }
     
     func togglePauseTimer(){
@@ -110,7 +114,7 @@ class SynGameViewModel{
             intrusID: intrusID
         )
     }
-    static func prepareOneSynGameRound() -> [SynonymGameDataForOneRound] {
+    static func prepareOneSynGameRoundData() -> [SynonymGameDataForOneRound] {
         guard let randomPick = SynonymTarget.allCases.randomElement()
         else { return []}
         /// filter array to getSYNPairs for the random pick
@@ -121,8 +125,13 @@ class SynGameViewModel{
         guard let newIntrus = testDataArray.filter( {$0.syn != randomPick} ).randomElement() //.form
         else { return []}
         let dataForRound = SynGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
+        
         return [dataForRound]
+        
+        
     }
+
+        
     func bold(_ inputStr: String) -> AttributedString {
         var attribStr = AttributedString(inputStr)
         attribStr.inlinePresentationIntent = .stronglyEmphasized
@@ -169,6 +178,7 @@ class SynGameViewModel{
         stopTimer()
         // if time is up, say so in message
         if timeExpired {
+            showTimeup = true
             isScoreUptoDate = true
             setIncorrectChoiceValues()
             messageToReturn = "Temps écoulé…"
@@ -178,6 +188,7 @@ class SynGameViewModel{
             //success case : show correct label
             self.showCorrectLabel = true
             self.showCorrectOverlay = true
+            self.showIncorrectOverlay = false
             self.currentScore += 1
             self.currentStreak += 1
             messageToReturn = nil
@@ -199,11 +210,11 @@ class SynGameViewModel{
         self.showCorrectLabel = true
         self.showIncorrectChoice = true
         self.showExplanation = true
-        self.isScoreUptoDate = true
-//        self.showIncorrectOverlay = true
+//        self.isScoreUptoDate = true
+        self.showIncorrectOverlay = true
     }
     func prepareNextRound()  {
-        let newData = SynGameViewModel.prepareOneSynGameRound()
+        let newData = SynGameViewModel.prepareOneSynGameRoundData()
         if newData.isEmpty {
             self.dataForRound = self.bootstrapData
         } else {
@@ -218,6 +229,7 @@ class SynGameViewModel{
         self.stopTimer()
         print("timer stopped")
         self.timeExpired = false
+//        self.isScoreUptoDate = false
         self.runTimer()
     }
 
@@ -229,4 +241,16 @@ class SynGameViewModel{
             ]
         , intrus: SynonymPair(form: "Botte", syn: .shoe)
     )
+    
+    func waitToHideTimeup() async {
+        
+        do {
+            try await Task.sleep(for: .seconds(2))
+            showTimeup = false
+        } catch {
+            return
+        }
+
+    }
+
 }

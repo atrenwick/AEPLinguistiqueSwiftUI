@@ -54,10 +54,9 @@ struct SynonymesView: View {
         
         // timeup overlay::
             .overlay(alignment: .center){
-                if sgvm.timeExpired {
+                if sgvm.showTimeup {
                     SynGameTimeUpOverlayView()
-                    //delay 3 adn flip bool
-                            
+                        .task { await sgvm.waitToHideTimeup()}
                 }
             }
         
@@ -69,3 +68,14 @@ struct SynonymesView: View {
 #Preview {
     SynonymesView()
 }
+
+//{
+//    //delay 3 adn flip bool
+//    do {
+//        sgvm.showTimeup = false
+//    }
+//    catch { return }          // cancelled: exit, don't continue
+//    
+//    
+//}
+
