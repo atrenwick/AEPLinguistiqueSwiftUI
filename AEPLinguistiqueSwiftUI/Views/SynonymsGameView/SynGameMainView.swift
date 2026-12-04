@@ -20,45 +20,49 @@ struct SynonymesView: View {
 
     var body: some View {
         NavigationStack{
-            VStack{
-                //MARK : Main content
-                SynGameInfoBarView()
-                ForEach(sgvm.dataForRound.preparedSyns){prepSyn in
-                    SynGameMainButtonView(prepSyn: prepSyn)
-                }
-            }
-            .navigationTitle("Chercher l'intrus")
-            .navigationBarTitleDisplayMode(.inline)
-            
-            .toolbar{
-                // montrer un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
-                if !dbFound {
-                    ToolbarItem(placement: .topBarLeading){
-                        SynGameToolbarLoadDBButtonView()
+            ZStack{
+                Color.bleuIndigo100.ignoresSafeArea()
+
+                VStack{
+                    //MARK : Main content
+                    SynGameInfoBarView()
+                    ForEach(sgvm.dataForRound.preparedSyns){prepSyn in
+                        SynGameMainButtonView(prepSyn: prepSyn)
                     }
                 }
+                .navigationTitle("Chercher l'intrus")
+                .navigationBarTitleDisplayMode(.inline)
                 
-                //MARK: bouton pour Next round
-                ToolbarItem(placement: .topBarTrailing){
-                    SynGameNextButtonView()
+                .toolbar{
+                    // montrer un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
+                    if !dbFound {
+                        ToolbarItem(placement: .topBarLeading){
+                            SynGameToolbarLoadDBButtonView()
+                        }
+                    }
+                    
+                    //MARK: bouton pour Next round
+                    ToolbarItem(placement: .topBarTrailing){
+                        SynGameNextButtonView()
+                    }
                 }
-            }
-            .sheet(isPresented: $sgvm.showExplanation ){
-                SynGameExplanationSheetView(dataForRound: sgvm.dataForRound)
-                    .presentationDetents([.fraction(0.25)])
-            }
-        }.environment(sgvm)
-            .onAppear {
-                sgvm.runTimer()
-            }
-        
-        // timeup overlay::
-            .overlay(alignment: .center){
-                if sgvm.showTimeup {
-                    SynGameTimeUpOverlayView()
-                        .task { await sgvm.waitToHideTimeup()}
+                .sheet(isPresented: $sgvm.showExplanation ){
+                    SynGameExplanationSheetView(dataForRound: sgvm.dataForRound)
+                        .presentationDetents([.fraction(0.25)])
                 }
-            }
+            }.environment(sgvm)
+                .onAppear {
+                    sgvm.runTimer()
+                }
+            
+            // timeup overlay::
+                .overlay(alignment: .center){
+                    if sgvm.showTimeup {
+                        SynGameTimeUpOverlayView()
+                            .task { await sgvm.waitToHideTimeup()}
+                    }
+                }
+        }
         
     } // close view
 }

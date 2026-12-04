@@ -66,6 +66,8 @@ class SynGameViewModel{
     private var timerTask: Task<Void, Never>?
 
     
+    
+    
     func runTimer(){
         print("pressed")
         stopTimer() //
@@ -85,6 +87,7 @@ class SynGameViewModel{
                 self.timeRemaining -= 1
                 if self.timeRemaining <= 0 {
                     self.timeExpired = true
+                    self.showTimeup = true
                     return
                 }
             }
@@ -108,7 +111,7 @@ class SynGameViewModel{
         let intrusPrepared = PreparedSynonym(word: intrus.form, isIntrus: true, synPair: intrus)
         let intrusID = intrusPrepared.id
         preparedSyns.append(intrusPrepared)
-        
+        print(preparedSyns)
         return SynonymGameDataForOneRound(
             preparedSyns: preparedSyns.shuffled(),
             intrusID: intrusID
@@ -117,13 +120,21 @@ class SynGameViewModel{
     static func prepareOneSynGameRoundData() -> [SynonymGameDataForOneRound] {
         guard let randomPick = SynonymTarget.allCases.randomElement()
         else { return []}
+        print("random pick ==\(randomPick)")
         /// filter array to getSYNPairs for the random pick
-        let synList = testDataArray
+        let synList = testDataVersion2
             .filter {$0.syn == randomPick}
-
+        let targetPOS = synList[0].pos
+        let targetLevel = synList[0].level
+        print("synlist == \(synList)")
         /// get an intrus from the test array
-        guard let newIntrus = testDataArray.filter( {$0.syn != randomPick} ).randomElement() //.form
+        guard let newIntrus = testDataVersion2
+            .filter( {$0.syn != randomPick} )
+            .filter( {$0.pos == synList[0].pos})
+            .filter( {$0.level == synList[0].level})
+            .randomElement() //.form
         else { return []}
+        
         let dataForRound = SynGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
         
         return [dataForRound]
@@ -254,11 +265,11 @@ class SynGameViewModel{
 
     let bootstrapData = prepareSynonyms(synList:
             [
-                SynonymPair(form: "Képi", syn: .hat),
-                SynonymPair(form: "Casquette", syn: .hat),
-                SynonymPair(form: "Haut de forme", syn: .hat)
+                SynonymPair(pos: .nom, level: .easy, form: "Képi", syn: .hat),
+                SynonymPair(pos: .nom, level: .easy, form: "Casquette", syn: .hat),
+                SynonymPair(pos: .nom, level: .easy, form: "Haut de forme", syn: .hat)
             ]
-        , intrus: SynonymPair(form: "Botte", syn: .shoe)
+        , intrus: SynonymPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe)
     )
     
     func waitToHideTimeup() async {

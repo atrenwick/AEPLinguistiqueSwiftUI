@@ -19,19 +19,25 @@ struct SynGameMainButtonView: View{
             
         } label: {
             SynGameMainButtonTextView(prepSyn: prepSyn)
-        }.buttonStyle(.borderedProminent)
+        }
+        
+        .buttonStyle(.glassProminent)
             .padding(20)
-            .opacity(sgvm.timeExpired ? 1.0 : 0.6)
+            .opacity(!sgvm.timeExpired ? 1.0 : 0.6)
 
             .overlay(alignment: .topTrailing) {
-                // overlay to show incorrect selection
+                // overlay to show correct selection
                 if  sgvm.showCorrectOverlay && prepSyn.isIntrus {
                     SynGameMainButtonOverlayView(isCorrect: true)
                 }
-                // overlay to show correct answer
+                // overlay to show incorrect answer
                 if sgvm.showIncorrectOverlay && !prepSyn.isIntrus {
                     SynGameMainButtonOverlayView(isCorrect: false)
                 }
             }
     }
 }
+
+
+
+

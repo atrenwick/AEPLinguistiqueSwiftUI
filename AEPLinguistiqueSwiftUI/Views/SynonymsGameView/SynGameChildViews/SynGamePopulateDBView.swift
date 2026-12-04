@@ -25,7 +25,7 @@ struct SynGamePopulateDBView: View , dbPopulate {
             
         } label: {
             Text("Add all \(testDataArray.count) items to db")
-        }.buttonStyle(.borderedProminent)
+        }.buttonStyle(.glassProminent)
         
         Text("Success count = \(successCount)")
         Text(myresult)
