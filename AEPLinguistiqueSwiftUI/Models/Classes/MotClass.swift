@@ -14,6 +14,9 @@ class MotClass: Identifiable {
 
     // Forme ditionnaire = mot de base
     var formeDico: String
+    
+    // Radical à afficher dans MotDetail
+    var radical: String? = nil
 
     // Racine si pas un mot français (colorer -> color-)
     var racineMorph: RacineMorphClass? = nil
@@ -34,7 +37,7 @@ class MotClass: Identifiable {
     var definitions: [String]
 
     // Array pour les mots apparantés français
-    var motsApparantesFR: [MotClass] = []
+    var motsApparentesFR: [MotClass] = []
 
     // Array pour les synonymes
     var synonymes: [MotClass] = []
@@ -43,7 +46,7 @@ class MotClass: Identifiable {
     var antonymes: [MotClass] = []
 
     // Array pour les mots apparantés étrangés
-    var motsApparantesWO: [String] = []
+    var motsApparentesWO: [String] = []
 
     // Note pour infos qui rentrent pas dans les variables au-dessus
     var note: String = ""
@@ -56,31 +59,33 @@ class MotClass: Identifiable {
 
     init(
         formeDico: String,
+        radical: String? = nil,
         racineMorph: RacineMorphClass? = nil,
         racineMot: MotClass? = nil,
         prefixes: [AffixeClass] = [],
         suffixes: [AffixeClass] = [],
         partieDiscours: PartieDiscoursEnum,
         definitions: [String],
-        motsApparantesFR: [MotClass] = [],
+        motsApparentesFR: [MotClass] = [],
         synonymes: [MotClass] = [],
         antonymes: [MotClass] = [],
-        motsApparantesWO: [String] = [],
+        motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
         isLearned: Bool = false
     ) {
         self.formeDico = formeDico
+        self.radical = radical
         self.racineMorph = racineMorph
         self.racineMot = racineMot
         self.prefixes = prefixes
         self.suffixes = suffixes
         self.partieDiscours = partieDiscours
         self.definitions = definitions
-        self.motsApparantesFR = motsApparantesFR
+        self.motsApparentesFR = motsApparentesFR
         self.synonymes = synonymes
         self.antonymes = antonymes
-        self.motsApparantesWO = motsApparantesWO
+        self.motsApparentesWO = motsApparentesWO
         self.note = note
         self.exemples = exemples
         self.isLearned = isLearned
@@ -93,7 +98,7 @@ protocol Pluriel: AnyObject {
     var formePlu: String { get set }
 }
 
-// MARK: - Classes filles (nom / adjectif)
+// MARK: - Classes filles (nom / adjectif / verbe)
 
 class NomClass: MotClass, Pluriel {
 
@@ -105,35 +110,37 @@ class NomClass: MotClass, Pluriel {
 
     init(
         formeDico: String,
+        radical: String? = nil,
         racineMorph: RacineMorphClass? = nil,
         racineMot: MotClass? = nil,
         prefixes: [AffixeClass] = [],
         suffixes: [AffixeClass] = [],
         definitions: [String],
-        motsApparantesFR: [MotClass] = [],
+        motsApparentesFR: [MotClass] = [],
         synonymes: [MotClass] = [],
         antonymes: [MotClass] = [],
-        motsApparantesWO: [String] = [],
+        motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
         isLearned: Bool = false,
         genre: GenreEnum,
-        formePluriel: String
+        formePlu: String
     ) {
         self.genre = genre
-        self.formePlu = formePluriel
+        self.formePlu = formePlu
         super.init(
             formeDico: formeDico,
+            radical: radical,
             racineMorph: racineMorph,
             racineMot: racineMot,
             prefixes: prefixes,
             suffixes: suffixes,
             partieDiscours: .nom,
             definitions: definitions,
-            motsApparantesFR: motsApparantesFR,
+            motsApparentesFR: motsApparentesFR,
             synonymes: synonymes,
             antonymes: antonymes,
-            motsApparantesWO: motsApparantesWO,
+            motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
             isLearned: isLearned
@@ -150,15 +157,16 @@ class AdjectifClass: MotClass, Pluriel {
 
     init(
         formeDico: String,
+        radical: String? = nil,
         racineMorph: RacineMorphClass? = nil,
         racineMot: MotClass? = nil,
         prefixes: [AffixeClass] = [],
         suffixes: [AffixeClass] = [],
         definitions: [String],
-        motsApparantesFR: [MotClass] = [],
+        motsApparentesFR: [MotClass] = [],
         synonymes: [MotClass] = [],
         antonymes: [MotClass] = [],
-        motsApparantesWO: [String] = [],
+        motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
         isLearned: Bool = false,
@@ -171,16 +179,58 @@ class AdjectifClass: MotClass, Pluriel {
         self.formeFemPlu = formeFemPlu
         super.init(
             formeDico: formeDico,
+            radical: radical,
             racineMorph: racineMorph,
             racineMot: racineMot,
             prefixes: prefixes,
             suffixes: suffixes,
             partieDiscours: .adjectif,
             definitions: definitions,
-            motsApparantesFR: motsApparantesFR,
+            motsApparentesFR: motsApparentesFR,
             synonymes: synonymes,
             antonymes: antonymes,
-            motsApparantesWO: motsApparantesWO,
+            motsApparentesWO: motsApparentesWO,
+            note: note,
+            exemples: exemples,
+            isLearned: isLearned
+        )
+    }
+}
+
+class VerbeClass: MotClass {
+    var groupe: GroupeVerbalEnum
+
+    init(
+        formeDico: String,
+        radical: String? = nil,
+        racineMorph: RacineMorphClass? = nil,
+        racineMot: MotClass? = nil,
+        prefixes: [AffixeClass] = [],
+        suffixes: [AffixeClass] = [],
+        definitions: [String],
+        motsApparentesFR: [MotClass] = [],
+        synonymes: [MotClass] = [],
+        antonymes: [MotClass] = [],
+        motsApparentesWO: [String] = [],
+        note: String = "",
+        exemples: [String] = [],
+        isLearned: Bool = false,
+        groupe: GroupeVerbalEnum
+    ) {
+        self.groupe = groupe
+        super.init(
+            formeDico: formeDico,
+            radical: radical,
+            racineMorph: racineMorph,
+            racineMot: racineMot,
+            prefixes: prefixes,
+            suffixes: suffixes,
+            partieDiscours: .verbe,
+            definitions: definitions,
+            motsApparentesFR: motsApparentesFR,
+            synonymes: synonymes,
+            antonymes: antonymes,
+            motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
             isLearned: isLearned

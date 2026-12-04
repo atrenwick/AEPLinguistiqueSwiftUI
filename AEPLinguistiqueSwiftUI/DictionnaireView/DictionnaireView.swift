@@ -40,6 +40,7 @@ struct DictionnaireView: View {
                                     case .mot(let mot):
                                         NavigationLink {
                                             MotDetailView(mot: mot)
+                                            
                                         } label: {
                                             DictionnaireMotCardView(mot: mot)
                                         }

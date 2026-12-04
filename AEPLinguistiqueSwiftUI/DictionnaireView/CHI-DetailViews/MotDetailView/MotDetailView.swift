@@ -7,20 +7,9 @@
 
 import SwiftUI
 
-// FIXME: Wrong place, need to put elsewhere
-func getArrayOfParents(mot: MotClass) -> [MotClass] {
-    var parents: [MotClass] = []
-    var current = mot.racineMot
-    
-    while let parent = current {
-        parents.append(parent)
-        current = parent.racineMot
-    }
-    
-    return parents
-}
-
 struct MotDetailView: View {
+    
+    @State private var mdvm = MotDetailViewModel()
     
     let mot: MotClass
     
@@ -33,49 +22,42 @@ struct MotDetailView: View {
             
             VStack(spacing: 40){
                 
-                // TODO: Add color + bold() link to picker ?
-                MotDetailTitleView(mot: mot)
-                
-                
-                // TODO: Finish adaptive picker (make 4 extracted views ?)
-                
-                Picker("", selection: $pickerValue) {
-                    if !mot.prefixes.isEmpty {
-                        Image(systemName: "arrow.backward.to.line").tag(0)
-                    }
-                    Image(systemName: "target").tag(1)
-                    if !mot.suffixes.isEmpty{
-                        Image(systemName: "arrow.forward.to.line").tag(2)
-                    }
-                }.pickerStyle(.segmented)
-                
-                /* TODO:
-                 - Root chain
-                 - Clean the !
-                 */
-                
-                
-                
-                switch pickerValue {
-                case 1:
-                    VStack{
-                        ForEach(getArrayOfParents(mot: mot)){par in
+                VStack{
+                    MotDetailTitleView(mot: mot, pickerValue: pickerValue)
+                    
+                    Picker("", selection: $pickerValue) {
+                        if !mot.prefixes.isEmpty {
+                            Image(systemName: "arrow.backward.to.line").tag(0)
+                        }
+                        Image(systemName: "target").tag(1)
+                        if !mot.suffixes.isEmpty{
+                            Image(systemName: "arrow.forward.to.line").tag(2)
+                        }
+                    }.pickerStyle(.segmented)
+                    
+                    
+                    switch pickerValue {
+                    case 1:
+//                        VStack{
+                            ForEach(mdvm.getArrayOfParents(mot: mot)){par in
+                                Image(systemName: "arrow.down")
+                                    .padding(.vertical, 10)
+                                MotParentDGView(mot: par)
+                                
+                            }
+                            
                             Image(systemName: "arrow.down")
                                 .padding(.vertical, 10)
-                            MotParentDGView(mot: par)
                             
-                        }
+                            RacineParentDGView(racine: mot.racineMorph!)
+                            
+//                        }
                         
-                        Image(systemName: "arrow.down")
-                            .padding(.vertical, 10)
                         
-                        RacineParentDGView(racine: mot.racineMorph!)
-                        
+                    default:
+                        Text("baba")
                     }
                     
-                    
-                default:
-                    Text("baba")
                 }
                 
                 if let exemple = selectedExemple {
@@ -83,7 +65,6 @@ struct MotDetailView: View {
                         .foregroundStyle(.gray)
                         .italic()
                 }
-                
                 
                 MotsApparentesDGView(mot: mot)
                 
@@ -108,6 +89,6 @@ struct MotDetailView: View {
 }
 
 #Preview {
-    MotDetailView(mot: SampleData.coloriage)
+    MotDetailView(mot: SampleData.mecontentement)
         .background(.fauxBlanc100)
 }

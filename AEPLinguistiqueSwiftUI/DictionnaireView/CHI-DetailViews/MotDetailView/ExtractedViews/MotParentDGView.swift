@@ -39,6 +39,7 @@ struct MotParentDGView: View {
                 
                 
             } label: {
+                Spacer()
                 Text(mot.formeDico)
                     .bold()
                     .tint(.bleuIndigo100)
@@ -52,7 +53,7 @@ struct MotParentDGView: View {
                 x: CGFloat(5),
                 y: CGFloat(5)
             )
-            .frame(width: 200)
+            .frame(width: 300)
             
     }
 }

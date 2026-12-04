@@ -18,15 +18,15 @@ struct RacineParentDGView: View {
         DisclosureGroup(isExpanded: $isDGExpanded) {
             
             Text(racine.origine)
-//                .padding(.bottom)
                 .foregroundStyle(.gray)
                 .italic()
                 .font(.callout)
             
         } label: {
+            Spacer()
             Text(racine.core)
                 .bold()
-                .tint(.black)
+                .tint(.bleuIndigo100)
         }
         .padding()
         .background(.bleuIndigo15)
