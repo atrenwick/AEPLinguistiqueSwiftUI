@@ -15,6 +15,8 @@ struct SettingsView: View {
     @State private var soundEnabled = true
     @State private var remindersEnabled = false
     @State private var vibrationEnabled = true
+    @AppStorage("showPhonetics") private var showPhonetics = true
+    
     
     var body: some View {
         ZStack{
@@ -46,13 +48,18 @@ struct SettingsView: View {
                         Text("B1")
                     }
                     Divider()
-                    HStack{
-                        Image(systemName:"book" )
+                    HStack {
+                        Image(systemName: "waveform")
                             .font(.system(size: 20))
-                              .frame(width: 28)
-                        Text("Mots par session")
+                            .frame(width: 28)
+
+                        Text("Afficher la phonétique")
+
                         Spacer()
-                        Text("B1")
+
+                        Toggle("", isOn: $showPhonetics)
+                            .labelsHidden()
+                            .tint(.jade100)
                     }
                     Divider()
                     
@@ -167,4 +174,35 @@ struct SettingsView: View {
     NavigationStack {
         SettingsView()
     }
+}
+
+
+#Preview {
+    TabView {
+
+        Tab("Tableau de bord", systemImage: "gauge") {
+            NavigationStack {
+                FlashcardView2()
+            }
+        }
+
+        Tab("Jeux", systemImage: "gamecontroller") {
+            NavigationStack {
+                FlashcardView2()
+            }
+        }
+
+        Tab("Recherche", systemImage: "magnifyingglass") {
+            NavigationStack {
+                FlashcardView2()
+            }
+        }
+
+        Tab("Paramètres", systemImage: "gear") {
+            NavigationStack {
+                FlashcardView2()
+            }
+        }
+    }
+    .tint(.green)
 }

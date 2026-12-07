@@ -8,22 +8,25 @@
 import SwiftUI
 
 struct FlashcardFrontView: View {
-
+    
     let currentWord: MotClass
     let isSpeaking: Bool
     let playAudio: () -> Void
-
     @Binding var isFlipped: Bool
     @Binding var showHint: Bool
+    
+    @AppStorage("showPhonetics") private var showPhonetics = true
 
-    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 44.0
-
+    let flipCard: () -> Void
+    
+    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 34.0
+    
     private var hintColor: Color {
         showHint ? .jade100 : .fauxBlanc100
     }
-
+    
     var body: some View {
-
+        
         VStack {
             
             HStack {
@@ -34,24 +37,7 @@ struct FlashcardFrontView: View {
                 
                 Spacer()
                 
-                //Icone indice (ampoule)
-                Button {
-                    showHint.toggle()
-                } label: {
-                    Image(systemName: showHint ? "lightbulb.fill" : "lightbulb")
-                        .frame(width: 44, height: 44)
-                        .background(
-                            hintColor.opacity(showHint ? 0.30 : 0.15),
-                            in: Circle()
-                        )
-                        .overlay(
-                            Circle()
-                                .stroke(hintColor.opacity(0.6), lineWidth: 0.6)
-                        ) .foregroundStyle(hintColor)
-                }
-                
-                
-                
+
                 
                 //Icone speaker
                 
@@ -68,51 +54,54 @@ struct FlashcardFrontView: View {
                 .fontWeight(.bold)
                 .foregroundStyle(.fauxBlanc100)
             
-            Text("/e.mɛʁ.ve.je/")
+            Text(flashcardPhonetics[currentWord.formeDico] ?? " ")
                 .font(.title2)
                 .foregroundStyle(.fauxBlanc100)
+                .opacity(showPhonetics ? 1 : 0)
+                .accessibilityHidden(!showPhonetics)
                 .padding(.bottom, 24)
             
             
             HStack {
-               
+                
                 ZStack(alignment: .center) {
                     
                     VStack(alignment: .leading, spacing: 8) {
                         
-                        Text("Définition")
-                            .font(.subheadline)
+                        Text("Synonyme")
+                            .font(.title3)
                             .fontWeight(.semibold)
-                            .tracking(3)
+                            .tracking(2)
                             .foregroundStyle(.jade100)
-                            .blur(radius: 7)
                         
-                        Text(currentWord.definitions.first ?? "")
+                        Text(currentWord.synonymes.first?.formeDico ?? "Aucun synonyme disponible.")
                             .font(.title3)
                             .fontWeight(.medium)
                             .foregroundStyle(.fauxBlanc100)
-                            .lineLimit(nil)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .layoutPriority(1)
-                            .blur(radius: 7)
-                            .accessibilityHidden(true)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
+                    .blur(radius: showHint ? 0 : 7)
+                    .accessibilityHidden(!showHint)
                     
-                    VStack {
-                        HStack{
-                            Image(systemName: "hand.tap.fill")
-                            Text("2 fois")
+                    if !showHint {
+                        
+                        Button {
+                            withAnimation(.easeInOut(duration: 0.4)) {
+                                showHint.toggle()
+                            }
+                        } label: {
+                            HStack(spacing: 8) {
+                                Image(systemName: "lightbulb")
+                                Text("Voir l’indice")
+                            }
+                            .foregroundStyle(.fauxBlanc100)
+                            .font(.title2)
+                            .fontWeight(.bold)
+                            .frame(maxWidth: .infinity, minHeight: 112)
+                            .contentShape(Rectangle())
                         }
-                            Text("pour voir la définition")
-              
+                        .transition(.opacity)
                     }
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 8)
-                    .foregroundStyle(.fauxBlanc100)
-
-                    .font(.title3)
-                    .fontWeight(.semibold)
                 }
             }
             .padding(.vertical, 24)
@@ -129,61 +118,52 @@ struct FlashcardFrontView: View {
             .compositingGroup()
             .shadow(color: .black.opacity(0.3),
                     radius: 5, x: -10, y: 7)
-            .contentShape(Rectangle())
-            .onTapGesture(count:2) {
-                isFlipped.toggle()
-                showHint = false
+            Spacer()
+
+            HStack(spacing: 8) {
+                Image(systemName: "hand.tap.fill")
+                Text("2 fois pour voir le verso")
             }
             
+            .font(.title3)
+            .fontWeight(.medium)
+            .foregroundStyle(.fauxBlanc100)
             
+       
             
+        } //Fin vignette
         
-        
-        // Espace réservé à l'exemple du verso
-        
-        VStack(alignment: .leading, spacing: 8) {
-            Text("Indice")
-                .font(.subheadline)
-                .fontWeight(.semibold)
-                .foregroundStyle(.jade100)
-            
-            Text("Synonyme : \(currentWord.synonymes.first?.formeDico ?? "Aucun synonyme disponible.")")
-                .font(.title3)
-                .foregroundStyle(.fauxBlanc100)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .opacity(showHint ? 1 : 0)
-        
-        
-    } //Fin vignette
-    
         .padding(.top, 12)
         .padding(.bottom, 32)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
         .frame(height: 470, alignment: .top)
-    
-    // Fond dégradé
-        .background(
-            LinearGradient(
-                colors: [
-                    .violet100.opacity(0.85),
-                    .violet100,
-                    .bleuIndigo100
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
-            in: RoundedRectangle(cornerRadius: 20)
-        )
-    
-    // Bordure lumineuse
+        
+        // Fond dégradé
+        .background {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(
+                    LinearGradient(
+                        colors: [.violet100.opacity(0.85),
+                                 .violet100,
+                                 .bleuIndigo100],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+                .contentShape(Rectangle())
+                .onTapGesture(count: 2) {
+                    flipCard()
+                }
+        }
+        
+        // Bordure lumineuse
         .overlay(
             RoundedRectangle(cornerRadius: 20)
                 .stroke(.fauxBlanc100.opacity(0.35), lineWidth: 1)
         )
-    
- 
+        
+        
         // Ombre de la carte
         .compositingGroup()
         .shadow(
@@ -192,6 +172,19 @@ struct FlashcardFrontView: View {
             x: 0,
             y: 6
         )
-
+        
     }
+}
+
+
+#Preview {
+    FlashcardFrontView(
+        currentWord: flashcardData[0],
+    isSpeaking: false,
+        playAudio: {},
+        isFlipped: .constant(false),
+        showHint: .constant(false),
+        flipCard: {}
+    )
+    .padding()
 }

@@ -9,7 +9,8 @@ import SwiftUI
 import AVFoundation
 
 @Observable
-class FlashcardViewModel {
+class FlashcardViewModel: NSObject, AVSpeechSynthesizerDelegate {
+    
 
     // Gestion de la session
 
@@ -35,6 +36,19 @@ class FlashcardViewModel {
     var isSpeaking = false
 
     private let synthesizer = AVSpeechSynthesizer()
+    override init() {
+        super.init()
+        synthesizer.delegate = self
+    }
+
+    nonisolated func speechSynthesizer(
+        _ speech: AVSpeechSynthesizer,
+        didFinish utterance: AVSpeechUtterance
+    ) {
+        DispatchQueue.main.async {
+            self.isSpeaking = false
+        }
+    }
 
     // Calcul des résultats
 
@@ -86,16 +100,24 @@ class FlashcardViewModel {
 
         if isSpeaking {
             let utterance = AVSpeechUtterance(string: currentWord.formeDico)
-            utterance.voice = AVSpeechSynthesisVoice(language: "fr-FR")
+
+            utterance.voice = AVSpeechSynthesisVoice.speechVoices()
+                .first { $0.language == "fr-FR" && $0.quality == .premium }
+                ?? AVSpeechSynthesisVoice.speechVoices()
+                .first { $0.language == "fr-FR" && $0.quality == .enhanced }
+                ?? AVSpeechSynthesisVoice(language: "fr-FR")
+
             utterance.rate = 0.45
-            utterance.pitchMultiplier = 1.1
+            utterance.pitchMultiplier = 1.0
+
+           
 
             synthesizer.speak(utterance)
+
         } else {
             synthesizer.stopSpeaking(at: .immediate)
         }
     }
-
     // Passage à la carte suivante
 
     func nextCard() {

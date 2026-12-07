@@ -12,8 +12,9 @@ struct FlashcardBackView: View {
     let currentWord: MotClass
     let isSpeaking: Bool
     let playAudio: () -> Void
+    @AppStorage("showPhonetics") private var showPhonetics = true
 
-    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 44.0
+    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 34.0
 
     var body: some View {
 
@@ -31,7 +32,8 @@ struct FlashcardBackView: View {
                 
                 FlashcardSpeakerView(
                     isSpeaking: isSpeaking,
-                    playAudio: playAudio
+                    playAudio: playAudio,
+                    isLightBackground: false
                 )
                 
             }
@@ -49,9 +51,11 @@ struct FlashcardBackView: View {
             
             // Phonétique
             
-            Text("/e.mɛʁ.ve.je/")
+            Text(flashcardPhonetics[currentWord.formeDico] ?? " ")
                 .font(.title2)
-                .foregroundStyle(.fauxBlanc100.opacity(0.85))
+                .foregroundStyle(.fauxBlanc100)
+                .opacity(showPhonetics ? 1 : 0)
+                .accessibilityHidden(!showPhonetics)
                 .padding(.bottom, 24)
             
             
@@ -69,7 +73,7 @@ struct FlashcardBackView: View {
                 Text(currentWord.definitions.first ?? "")
                    
                     .fontWeight(.medium)
-                    .foregroundStyle(.fauxBlanc100)
+                    .foregroundStyle(.navy100)
                     .lineLimit(nil)
                     .fixedSize(horizontal: false, vertical: true)
                     .layoutPriority(1)
@@ -83,20 +87,18 @@ struct FlashcardBackView: View {
             
             // Background de l'encart de définition
             .background(
-                .fauxBlanc100.opacity(0.2),
+                .fauxBlanc100.opacity(0.85),
                 in: RoundedRectangle(cornerRadius: 12)
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(.fauxBlanc100.opacity(0.35), lineWidth: 0.6)
+                    .stroke(.fauxBlanc100.opacity(0.6), lineWidth: 0.6)
             )
             .compositingGroup()
-            .shadow(
-                color: .black.opacity(0.3),
-                radius: 5,
-                x: -10,
-                y: 7
-            )
+            .shadow(   color: .fauxBlanc100.opacity(0.80),
+                       radius: 5,
+                       x: 0,
+                       y: 3)
             
             // Exemple
             
@@ -105,12 +107,11 @@ struct FlashcardBackView: View {
                 Text("Exemple")
                     .font(.title2)
                     .fontWeight(.semibold)
-                    .tracking(3)
+                    .tracking(2)
                     .foregroundStyle(.jade100)
                 
                 Text(currentWord.exemples.first ?? "Aucun exemple disponible.")
                     .font(.title2)
-                    .italic()
                     .foregroundStyle(.fauxBlanc100)
                     .lineLimit(nil)
                     .fixedSize(horizontal: false, vertical: true)
@@ -130,37 +131,50 @@ struct FlashcardBackView: View {
         .frame(height: 470, alignment: .top)
         
         
-        
-        // Fond lavande de la grande card
-        
+      
+       
         // Fond dégradé du verso
-        .background(
-            LinearGradient(
-                colors: [
-                    .violet100.opacity(0.85),
-                    .violet100,
-                    .bleuIndigo100
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            ),
-            in: RoundedRectangle(cornerRadius: 20)
-        )
-        
-        // Bordure violette
+        .background {
+            RoundedRectangle(cornerRadius: 20)
+                .fill(
+                    LinearGradient(
+                        colors: [
+                            .violet100.opacity(0.85),
+                            .violet100,
+                            .bleuIndigo100
+                        ],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
+                )
+        }
+
+        // Bordure lumineuse
         .overlay(
             RoundedRectangle(cornerRadius: 20)
-                .stroke(.violet100.opacity(0.35), lineWidth: 1)
+                .stroke(.fauxBlanc100.opacity(0.35), lineWidth: 1)
         )
+           
+    
         
         // Ombre de la grande carte au verso
         .compositingGroup()
         .shadow(
             color: .violet100.opacity(0.35),
-            radius: 8,
+            radius: 4,
             x: 0,
-            y: 6
+            y: 2
         )
 
     }
+}
+
+
+#Preview {
+    FlashcardBackView(
+        currentWord: flashcardData[0],
+        isSpeaking: false,
+        playAudio: {}
+    )
+    .padding()
 }
