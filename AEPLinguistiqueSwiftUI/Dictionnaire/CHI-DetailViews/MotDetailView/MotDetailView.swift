@@ -4,74 +4,31 @@
 //
 //  Created by Apprenant 26 on 02/12/2026.
 //
+// ROMAIN CONFRERE
 
 import SwiftUI
 
 struct MotDetailView: View {
 
+    
+    // MARK: - Properties + Init
+    
     @State private var mdvm: MotDetailViewModel
-
+    
     init(mot: MotClass) {
         _mdvm = State(initialValue: MotDetailViewModel(mot: mot))
     }
 
+    // MARK: - Body
+    
     var body: some View {
 
         ScrollView {
 
             VStack(spacing: 40) {
 
-                VStack {
-                    MotDetailTitleView(
-                        mot: mdvm.mot,
-                        selectedSection: mdvm.selectedSection
-                    )
-
-                    Picker("", selection: $mdvm.selectedSection) {
-                        ForEach(mdvm.availableSections) { section in
-                            Image(systemName: section.rawValue)
-                        }
-                    }.pickerStyle(.segmented)
-
-                    switch mdvm.selectedSection {
-                    case .prefixes:
-                        ForEach(mdvm.mot.prefixes) { pf in
-                            AffixeDGView(
-                                affixe: pf,
-                                formattedCore: mdvm.formatAffixe(pf)
-                            )
-                        }
-
-                    case .radical:
-                        ForEach(mdvm.parents) { par in
-                            Image(systemName: "arrow.down")
-                                .foregroundStyle(.gray.opacity(0.7))
-                                .padding(.vertical, 10)
-                            MotParentDGView(
-                                mot: par,
-                                partieDiscours: mdvm.formatPartieDiscours(
-                                    for: mdvm.mot
-                                )
-                            )
-
-                        }
-
-                        if let racine = mdvm.mot.racineMorph {
-                            Image(systemName: "arrow.down")
-                                .foregroundStyle(.gray.opacity(0.7))
-                                .padding(.vertical, 10)
-                            RacineParentView(racine: racine)
-                        }
-
-                    case .suffixes:
-                        ForEach(mdvm.mot.suffixes) { sf in
-                            AffixeDGView(
-                                affixe: sf,
-                                formattedCore: mdvm.formatAffixe(sf)
-                            )
-                        }
-                    }
-                }
+                morphologieSection
+                
                 if let exemple = mdvm.selectedExemple {
                     Text("« " + exemple + " »")
                         .foregroundStyle(.gray)
@@ -86,21 +43,81 @@ struct MotDetailView: View {
                 )
 
                 Button {
-                    // TODO: Button action
+                    // TODO: Add to learning-list
                 } label: {
                     Text("Apprendre ce mot")
                 }
                 .buttonStyle(.borderedProminent)
-
-                Spacer()
 
             }
             .padding(.horizontal)
             
 
         }
+        .safeAreaPadding(.bottom, 24)
         .navigationTitle(mdvm.mot.formeDico)
         .toolbarTitleDisplayMode(.inline)
+    }
+    
+    
+    // MARK: - Subviews
+    
+    private var morphologieSection: some View {
+        
+        VStack {
+    
+            MotDetailTitleView(
+                mot: mdvm.mot,
+                selectedSection: mdvm.selectedSection
+            )
+
+            Picker("", selection: $mdvm.selectedSection) {
+                ForEach(mdvm.availableSections) { section in
+                    Image(systemName: section.rawValue)
+                }
+            }.pickerStyle(.segmented)
+
+            switch mdvm.selectedSection {
+            case .prefixes:
+                ForEach(mdvm.mot.prefixes) { pf in
+                    AffixeDGView(
+                        affixe: pf,
+                        formattedCore: mdvm.formatAffixe(pf)
+                    )
+                }
+
+            case .radical:
+                ForEach(mdvm.parents) { par in
+                    downArrow
+                    MotParentDGView(
+                        mot: par,
+                        partieDiscours: mdvm.formatPartieDiscours(
+                            for: par
+                        )
+                    )
+
+                }
+
+                if let racine = mdvm.mot.racineMorph {
+                    downArrow
+                    RacineParentView(racine: racine)
+                }
+
+            case .suffixes:
+                ForEach(mdvm.mot.suffixes) { sf in
+                    AffixeDGView(
+                        affixe: sf,
+                        formattedCore: mdvm.formatAffixe(sf)
+                    )
+                }
+            }
+        }
+    }
+    
+    private var downArrow: some View {
+        Image(systemName: "arrow.down")
+            .foregroundStyle(.gray.opacity(0.7))
+            .padding(.vertical, 10)
     }
 }
 
