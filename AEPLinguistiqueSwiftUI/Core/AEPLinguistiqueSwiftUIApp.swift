@@ -17,7 +17,7 @@ struct AEPLinguistiqueSwiftUIApp: App {
 //            ContentView()
             TabView{
                 Tab("tab1", systemImage: "house"){ContentView()}
-                Tab("tab2", systemImage: "book.pages.fill"){ContentView()}
+                Tab("tab2", systemImage: "book.pages.fill"){MorphoForgeGameView()}
                 Tab("tab3", systemImage: "gear"){FlashcardView2()}
                 Tab("tab4", systemImage: "scope"){SynonymesView()}
                 Tab("tab5", systemImage: "xmark"){MotDetailView(mot: SampleData.coloriage)}

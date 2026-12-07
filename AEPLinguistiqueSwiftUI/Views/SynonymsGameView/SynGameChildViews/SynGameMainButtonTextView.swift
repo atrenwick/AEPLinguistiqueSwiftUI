@@ -16,13 +16,15 @@ struct SynGameMainButtonTextView: View{
         Text("->\(prepSyn.isIntrus)")
             .fontWeight(.bold)
             .font(.system(size: 24))
-            .foregroundStyle(sgvm.timeExpired ? .black : .red)
+            .foregroundStyle(prepSyn.isIntrus ? .black : .red)
 #endif
         Text(prepSyn.word)
             .fontWeight(.bold)
-            .font(.system(size: 24))
+            .font(.system(size: 36))
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
             .padding(.horizontal, 20)
-            .padding(.vertical, 30)
+            .padding(.vertical, 20)
             .frame(maxWidth:  .infinity)
     }
 }

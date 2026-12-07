@@ -12,7 +12,8 @@ struct SynGameToolbarLoadDBButtonView: View {
             SynGamePopulateDBView()
         } label : {
             Text("Populate DB")
-        }.buttonStyle(.borderedProminent)
-            .tint(.blue)
+                .foregroundStyle(.primary)
+        }.buttonStyle(.glassProminent)
+            .tint(.clear)
     }
 }

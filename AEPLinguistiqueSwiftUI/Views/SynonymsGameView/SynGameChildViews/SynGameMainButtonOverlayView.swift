@@ -17,6 +17,10 @@ struct SynGameMainButtonOverlayView: View{
                     .foregroundStyle(.white)
                     .padding(4)
                     .background(Circle().fill(.green))
+                    .overlay(
+                        Circle()
+                            .strokeBorder(.white, lineWidth: 1)
+                    )
                     .offset(x: -30, y: -8)
 
             default:
@@ -25,6 +29,10 @@ struct SynGameMainButtonOverlayView: View{
                     .foregroundStyle(.white)
                     .padding(4)
                     .background(Circle().fill(.red))
+                    .overlay(
+                        Circle()
+                            .strokeBorder(.white, lineWidth: 1)
+                    )
                     .offset(x: -30, y: -8)
 
         }
