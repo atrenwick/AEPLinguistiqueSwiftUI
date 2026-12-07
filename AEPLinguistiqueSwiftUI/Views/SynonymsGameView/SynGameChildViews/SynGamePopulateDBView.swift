@@ -8,6 +8,13 @@
 import SwiftUI
 import SwiftData
 // NOTE : cette view est un outil qui permet de charger des données dans la dbContext
+// dbContext.save() will save, then DeviceHub -> RClick, download container
+// point sqlite3 to the main data store : foobarData.store ; it will deal with the associated temp files
+///> ```sqlite3 pathToFolderOnMacOS/fooData.store "PRAGMA wal_checkpoint(TRUNCATE);"```
+/*
+(.venv) (base) foo@barMachine allup % sqlite3 /Users/username/Downloads/linguistique.AEPLinguistiqueSwiftUI/Library/Application\ Support/synonymsData.store "PRAGMA wal_checkpoint(TRUNCATE);"
+*/
+
 struct SynGamePopulateDBView: View , dbPopulate {
     @Environment(\.modelContext) var dbContext
     @State var successCount: Int = 0
@@ -15,16 +22,17 @@ struct SynGamePopulateDBView: View , dbPopulate {
     var body: some View{
         Button {
             // action
-            addAll(inputArray: testDataArray)
+            addAll(inputArray: testDataVersion2)
             do {
                 try dbContext.save()
+                print("db saved")
                 myresult = "success"
             } catch {
                 myresult = "fail: \(error.localizedDescription)"
             }
             
         } label: {
-            Text("Add all \(testDataArray.count) items to db")
+            Text("Add all \(testDataVersion2.count) items to db")
         }.buttonStyle(.glassProminent)
         
         Text("Success count = \(successCount)")

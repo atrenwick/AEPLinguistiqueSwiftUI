@@ -23,7 +23,7 @@ struct SynGameMainButtonView: View{
         
         .buttonStyle(.glassProminent)
             .padding(20)
-            .opacity(!sgvm.timeExpired ? 1.0 : 0.6)
+            .opacity(!sgvm.readTimeExpired() ? 1.0 : 0.6)
 
             .overlay(alignment: .topTrailing) {
                 // overlay to show correct selection

@@ -54,7 +54,6 @@ enum SynonymLevel: String, Identifiable, CaseIterable{
     var id: Self {self}
     case easy
     case hard
-    
 }
 
 struct SynonymPair {

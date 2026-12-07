@@ -8,6 +8,8 @@
 import SwiftUI
 struct SynGameInfoBarView: View {
     @Environment(SynGameViewModel.self) internal var sgvm
+    let timerVoffset: CGFloat
+
     var body: some View{
         /// afficher le score
         HStack{
@@ -22,11 +24,13 @@ struct SynGameInfoBarView: View {
                 Text("Streak")
             }
             Spacer()
-            VStack{
-                // afficher le temps qui reste
-                Text(sgvm.timeRemainingString)
-                Text("Time")
-            }
+            MinuteurProgressView(timerVoffset: timerVoffset)
         }.padding(10)
     }
+}
+
+#Preview{
+    @Previewable @State var sgm: SynGameViewModel = SynGameViewModel()
+    SynGameInfoBarView(timerVoffset: CGFloat(10) ).environment(sgm)
+    
 }

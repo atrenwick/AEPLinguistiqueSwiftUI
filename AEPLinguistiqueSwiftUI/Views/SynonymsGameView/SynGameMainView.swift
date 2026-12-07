@@ -7,6 +7,13 @@
 
 import SwiftUI
 import SwiftData
+
+enum DataSource: String, Identifiable, CaseIterable {
+    var id: Self { self }
+    case manual
+    case auto
+}
+
 struct SynonymesView: View {
 /*
  load from environment cf state when integrated into tab bar
@@ -17,7 +24,11 @@ struct SynonymesView: View {
 //    @State var dataForRound: SynonymGameDataForOneRound
     @Query private var pairs: [PersistedSynonymPair]
     var dbFound: Bool { pairs.count > 0 }
-
+    var arrayFromAuto: [SynonymPair] {
+        pairs.map { $0.toStruct}
+    }
+    
+    let timerVoffset: CGFloat = CGFloat(65)
     var body: some View {
         NavigationStack{
             ZStack{
@@ -25,7 +36,7 @@ struct SynonymesView: View {
 
                 VStack{
                     //MARK : Main content
-                    SynGameInfoBarView()
+                    SynGameInfoBarView(timerVoffset: timerVoffset)
                     ForEach(sgvm.dataForRound.preparedSyns){prepSyn in
                         SynGameMainButtonView(prepSyn: prepSyn)
                     }
@@ -52,12 +63,12 @@ struct SynonymesView: View {
                 }
             }.environment(sgvm)
                 .onAppear {
-                    sgvm.runTimer()
+                    sgvm.runTimer(sgvm.getTvalue(data: sgvm.dataForRound))
                 }
             
             // timeup overlay::
                 .overlay(alignment: .center){
-                    if sgvm.showTimeup {
+                    if sgvm.readTimeExpired() {
                         SynGameTimeUpOverlayView()
                             .task { await sgvm.waitToHideTimeup()}
                     }

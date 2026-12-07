@@ -1,0 +1,56 @@
+//
+//  MinuteurProgressView.swift
+//  AEPLinguistiqueSwiftUI
+//
+//  Created by Adam on 2026-12-07.
+//
+
+import SwiftUI
+
+struct MinuteurProgressView: View {
+    @Environment(SynGameViewModel.self) internal var sgvm
+    let myColor: Color = .green
+    let myLineWidth: CGFloat = CGFloat(5)
+    let showTime = true
+    let timerVoffset: CGFloat
+    var body: some View {
+        VStack{
+            // main stack of superposed Circles and timer
+            ZStack{
+                Group{
+                    GeometryReader { geometry in
+                        Circle()
+                            .stroke(Color.green.opacity(0.2), lineWidth: myLineWidth)
+                        Circle()
+                            .trim(from: 0.0, to: min(1.0, sgvm.cgfFraction))
+                            .stroke(
+                                .green,
+                                style: StrokeStyle(lineWidth: myLineWidth, lineCap: .round),
+                            )
+                    }
+                }.scaleEffect(1.0) // orig = 5.5
+                    .rotationEffect(.degrees(270))
+                    .offset(x: 0, y:(15 + 50 - timerVoffset))
+                Text(sgvm.timeRemainingString)
+                    .font(.system(size: 12)) // orig= 36
+                    .foregroundStyle(.black)
+                    .fontWeight(.semibold)
+                    .offset(x: 0, y:0) // orig = -520
+            }
+            .frame(
+                maxWidth: 60,
+                maxHeight: 60
+            )
+        }
+        .onChange(of: sgvm.readtRemaining()){
+            withAnimation(.linear(duration: TimeInterval(sgvm.tStep))){
+                sgvm.updatePercentage()
+            }
+        }
+        .environment(sgvm)
+    }
+}
+
+#Preview {
+    MinuteurProgressView(timerVoffset: 0)
+}
