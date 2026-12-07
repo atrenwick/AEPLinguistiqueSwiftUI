@@ -4,6 +4,8 @@
 //
 //  Created by Apprenant 26 on 03/12/2026.
 //
+// ROMAIN CONFRERE
+
 
 import SwiftUI
 
@@ -11,7 +13,7 @@ struct MotsApparentesDGView: View {
 
     let mot: MotClass
 
-    @State var isDGExpanded: Bool = false
+    @State private var isDGExpanded: Bool = false
 
     var body: some View {
 

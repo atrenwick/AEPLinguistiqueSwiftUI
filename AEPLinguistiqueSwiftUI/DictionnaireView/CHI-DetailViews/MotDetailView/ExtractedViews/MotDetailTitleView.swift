@@ -11,7 +11,7 @@ struct MotDetailTitleView: View {
 
     let mot: MotClass
 
-    let pickerValue: Int
+    let selectedSection: MotDetailSection
 
     var body: some View {
 
@@ -19,27 +19,27 @@ struct MotDetailTitleView: View {
             if !mot.prefixes.isEmpty {
                 ForEach(mot.prefixes) { pf in
                     Text(pf.core)
-                        .font(pickerValue == 0 ? .headline : .body)
-                        .fontWeight(pickerValue == 0 ? .heavy : .light)
-                        .foregroundStyle(pickerValue == 0 ? .violet100 : .violet50)
+                        .font(selectedSection == .prefixes ? .headline : .body)
+                        .fontWeight(selectedSection == .prefixes ? .heavy : .light)
+                        .foregroundStyle(selectedSection == .prefixes ? .violet100 : .violet50)
                     Text(" + ")
                 }
             }
 
             if let rootMot = mot.radical {
                 Text(rootMot)
-                    .font(pickerValue == 1 ? .headline : .body)
-                    .fontWeight(pickerValue == 1 ? .heavy : .light)
-                    .foregroundStyle(pickerValue == 1 ? .bleuIndigo100 : .bleuIndigo50)
+                    .font(selectedSection == .radical ? .headline : .body)
+                    .fontWeight(selectedSection == .radical ? .heavy : .light)
+                    .foregroundStyle(selectedSection == .radical ? .bleuIndigo100 : .bleuIndigo50)
             }
 
             if !mot.suffixes.isEmpty {
                 ForEach(mot.suffixes) { af in
                     Text(" + ")
                     Text(af.core)
-                        .font(pickerValue == 2 ? .headline : .body)
-                        .fontWeight(pickerValue == 2 ? .heavy : .light)
-                        .foregroundStyle(pickerValue == 2 ? .violet100 : .violet50)
+                        .font(selectedSection == .suffixes ? .headline : .body)
+                        .fontWeight(selectedSection == .suffixes ? .heavy : .light)
+                        .foregroundStyle(selectedSection == .suffixes ? .violet100 : .violet50)
                 }
             }
         }
@@ -48,5 +48,5 @@ struct MotDetailTitleView: View {
 }
 
 #Preview {
-    MotDetailTitleView(mot: SampleData.coloriage, pickerValue: 1)
+    MotDetailTitleView(mot: SampleData.coloriage, selectedSection: .radical)
 }

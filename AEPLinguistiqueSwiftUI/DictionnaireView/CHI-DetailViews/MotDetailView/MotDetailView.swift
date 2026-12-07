@@ -8,98 +8,105 @@
 import SwiftUI
 
 struct MotDetailView: View {
-    
-    @State private var mdvm = MotDetailViewModel()
-    
-    let mot: MotClass
-    
-    @State private var pickerValue: Int = 1
-    @State private var selectedExemple: String? = nil
-    
-    
+
+    @State private var mdvm: MotDetailViewModel
+
+    init(mot: MotClass) {
+        _mdvm = State(initialValue: MotDetailViewModel(mot: mot))
+    }
+
     var body: some View {
-        
-        NavigationStack{
-            
-            ScrollView {
-                
-                VStack(spacing: 40) {
-                    
-                    VStack {
-                        MotDetailTitleView(mot: mot, pickerValue: pickerValue)
-                        
-                        Picker("", selection: $pickerValue) {
-                            if !mot.prefixes.isEmpty {
-                                Image(systemName: "arrow.backward.to.line").tag(0)
-                            }
-                            Image(systemName: "target").tag(1)
-                            if !mot.suffixes.isEmpty {
-                                Image(systemName: "arrow.forward.to.line").tag(2)
-                            }
-                        }.pickerStyle(.segmented)
-                        
-                        switch pickerValue {
-                        case 0:
-                            ForEach(mot.prefixes) { pf in
-                                AffixeDGView(affixe: pf)
-                            }
-                            
-                        case 1:
-                            ForEach(mdvm.getArrayOfParents(mot: mot)) { par in
-                                Image(systemName: "arrow.down")
-                                    .foregroundStyle(.gray.opacity(0.7))
-                                    .padding(.vertical, 10)
-                                MotParentDGView(mot: par)
-                                
-                            }
-                            
+
+        ScrollView {
+
+            VStack(spacing: 40) {
+
+                VStack {
+                    MotDetailTitleView(
+                        mot: mdvm.mot,
+                        selectedSection: mdvm.selectedSection
+                    )
+
+                    Picker("", selection: $mdvm.selectedSection) {
+                        ForEach(mdvm.availableSections) { section in
+                            Image(systemName: section.rawValue)
+                        }
+                    }.pickerStyle(.segmented)
+
+                    switch mdvm.selectedSection {
+                    case .prefixes:
+                        ForEach(mdvm.mot.prefixes) { pf in
+                            AffixeDGView(
+                                affixe: pf,
+                                formattedCore: mdvm.formatAffixe(pf)
+                            )
+                        }
+
+                    case .radical:
+                        ForEach(mdvm.parents) { par in
                             Image(systemName: "arrow.down")
                                 .foregroundStyle(.gray.opacity(0.7))
                                 .padding(.vertical, 10)
-                            
-                            RacineParentView(racine: mot.racineMorph!)
-                            
-                        case 2:
-                            ForEach(mot.suffixes) { sf in
-                                AffixeDGView(affixe: sf)
-                            }
-                            
-                        default:
-                            Text("baba")
+                            MotParentDGView(
+                                mot: par,
+                                partieDiscours: mdvm.formatPartieDiscours(
+                                    for: mdvm.mot
+                                )
+                            )
+
                         }
-                        
+
+                        if let racine = mdvm.mot.racineMorph {
+                            Image(systemName: "arrow.down")
+                                .foregroundStyle(.gray.opacity(0.7))
+                                .padding(.vertical, 10)
+                            RacineParentView(racine: racine)
+                        }
+
+                    case .suffixes:
+                        ForEach(mdvm.mot.suffixes) { sf in
+                            AffixeDGView(
+                                affixe: sf,
+                                formattedCore: mdvm.formatAffixe(sf)
+                            )
+                        }
                     }
-                    
-                    if let exemple = selectedExemple {
-                        Text("« " + exemple + " »")
-                            .foregroundStyle(.gray)
-                            .italic()
-                    }
-                    
-                    MotsApparentesDGView(mot: mot)
-                    
-                    DefinitionDGView(mot: mot)
-                    
-                    Button {
-                        // TODO: Button action
-                    } label: {
-                        Text("Apprendre ce mot")
-                    }
-                    .buttonStyle(.borderedProminent)
-                    
-                    Spacer()
-                    
                 }
-                .padding(.horizontal)
-                .navigationTitle(mot.formeDico)
-                .toolbarTitleDisplayMode(.inline)
-                .onAppear { selectedExemple = mot.exemples.randomElement() }
+                if let exemple = mdvm.selectedExemple {
+                    Text("« " + exemple + " »")
+                        .foregroundStyle(.gray)
+                        .italic()
+                }
+
+                MotsApparentesDGView(mot: mdvm.mot)
+
+                DefinitionDGView(
+                    mot: mdvm.mot,
+                    partieDiscours: mdvm.formatPartieDiscours(for: mdvm.mot)
+                )
+
+                Button {
+                    // TODO: Button action
+                } label: {
+                    Text("Apprendre ce mot")
+                }
+                .buttonStyle(.borderedProminent)
+
+                Spacer()
+
             }
+            .padding(.horizontal)
+            
+
         }
+        .navigationTitle(mdvm.mot.formeDico)
+        .toolbarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
-    MotDetailView(mot: SampleData.mecontentement)
-        .background(.fauxBlanc100)
+    NavigationStack {
+        MotDetailView(mot: SampleData.mecontentement)
+            .background(.fauxBlanc100)
+    }
 }

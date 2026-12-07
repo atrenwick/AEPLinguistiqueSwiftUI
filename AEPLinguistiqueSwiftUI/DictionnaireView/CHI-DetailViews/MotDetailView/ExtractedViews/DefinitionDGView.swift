@@ -7,30 +7,18 @@
 
 import SwiftUI
 
-func getPartieDiscours(mot: MotClass) -> String {
-    var definitionText: String = mot.partieDiscours.rawValue
-    if let nom = mot as? NomClass {
-        definitionText += " " + nom.genre.rawValue
-    }
-    
-    if let verbe = mot as? VerbeClass {
-        definitionText += " " + verbe.groupe.rawValue
-    }
-    
-    return definitionText
-}
-
 struct DefinitionDGView: View {
     
     let mot: MotClass
+    let partieDiscours: String
     
-    @State var isDGExpanded: Bool = false
+    @State private var isDGExpanded: Bool = false
     
     var body: some View {
         
         DisclosureGroup(isExpanded: $isDGExpanded) {
             
-            Text(getPartieDiscours(mot: mot))
+            Text(partieDiscours)
                 .padding(.bottom)
                 .foregroundStyle(.gray)
                 .italic()
@@ -65,5 +53,5 @@ struct DefinitionDGView: View {
 }
 
 #Preview {
-    DefinitionDGView(mot: SampleData.coloriage)
+    DefinitionDGView(mot: SampleData.coloriage, partieDiscours: "blabla")
 }

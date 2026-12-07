@@ -10,20 +10,23 @@ import SwiftUI
 struct MotParentDGView: View {
 
     let mot: MotClass
+    let partieDiscours: String
     
-    @State var isDGExpanded: Bool = false
+    @State private var isDGExpanded: Bool = false
     
     var body: some View {
         
             DisclosureGroup(isExpanded: $isDGExpanded) {
                 
-                Text(getPartieDiscours(mot: mot))
+                Text(partieDiscours)
                     .padding(.bottom)
                     .foregroundStyle(.gray)
                     .italic()
                     .font(.callout)
                 
-                Text(mot.definitions[0])
+                if let firstDef = mot.definitions.first {
+                    Text(firstDef)
+                }
                 
                 NavigationLink {
                     MotDetailView(mot: mot)
@@ -58,5 +61,5 @@ struct MotParentDGView: View {
 }
 
 #Preview {
-    MotParentDGView(mot: SampleData.colorer)
+    MotParentDGView(mot: SampleData.colorer, partieDiscours: "blabla")
 }

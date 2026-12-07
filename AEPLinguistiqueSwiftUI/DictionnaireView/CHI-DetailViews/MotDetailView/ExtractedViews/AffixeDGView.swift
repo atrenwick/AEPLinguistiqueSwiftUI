@@ -10,8 +10,9 @@ import SwiftUI
 struct AffixeDGView: View {
     
     let affixe: AffixeClass
+    let formattedCore: String
     
-    @State var isDGExpanded: Bool = false
+    @State private var isDGExpanded: Bool = false
     
     var body: some View {
     
@@ -29,9 +30,7 @@ struct AffixeDGView: View {
         } label: {
             
             HStack(alignment: .bottom){
-                let ac = affixe.core
-                
-                Text(affixe.type == .prefixe ? ac + "-" : "-" + ac)
+                Text(formattedCore)
                     .bold()
                     .tint(.violet100)
                     .padding(.trailing)
@@ -59,5 +58,5 @@ struct AffixeDGView: View {
 }
 
 #Preview {
-    AffixeDGView(affixe: SampleData.colorisation.suffixes[0])
+    AffixeDGView(affixe: SampleData.colorisation.suffixes[0], formattedCore: SampleData.colorisation.suffixes[0].core)
 }
