@@ -29,7 +29,7 @@ struct AffixeDGView: View {
         } label: {
             
             HStack(alignment: .bottom){
-                var ac = affixe.core
+                let ac = affixe.core
                 
                 Text(affixe.type == .prefixe ? ac + "-" : "-" + ac)
                     .bold()

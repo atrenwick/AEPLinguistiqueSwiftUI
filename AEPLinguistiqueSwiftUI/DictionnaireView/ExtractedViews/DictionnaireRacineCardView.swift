@@ -14,9 +14,12 @@ struct DictionnaireRacineCardView: View {
     var body: some View {
         
         HStack{
-            Text(racine.core + "   ")
+            Text(racine.core)
+                .padding(.trailing)
                 .bold()
             Text(racine.origine)
+                .foregroundStyle(.gray)
+                .italic()
             
             Spacer()
             

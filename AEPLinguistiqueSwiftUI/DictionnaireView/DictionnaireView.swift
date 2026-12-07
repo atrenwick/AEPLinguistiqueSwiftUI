@@ -9,13 +9,9 @@ import SwiftUI
 
 struct DictionnaireView: View {
 
-//    @Environment(DictionnaireViewModel.self) var dvm
-    
     @State private var dvm = DictionnaireViewModel()
 
     var body: some View {
-
-        @Bindable var dvm = dvm
 
         NavigationStack {
 
@@ -30,10 +26,8 @@ struct DictionnaireView: View {
                     )
                     .padding(.vertical)
 
-                    if dvm.isSearchEmpty {
-                        DictionnaireUnavailableView(searchState: .noSearch)
-                    } else if dvm.searchResults.isEmpty {
-                        DictionnaireUnavailableView(searchState: .noMatch)
+                    if let state = dvm.unavailableState {
+                        DictionnaireUnavailableView(searchState: state)
                     } else {
                         ScrollView {
                             LazyVStack {
@@ -42,9 +36,14 @@ struct DictionnaireView: View {
                                     case .mot(let mot):
                                         NavigationLink {
                                             MotDetailView(mot: mot)
-                                            
+
                                         } label: {
-                                            DictionnaireMotCardView(mot: mot)
+                                            DictionnaireMotCardView(
+                                                motTitle:
+                                                    dvm.motCardTitleFormat(
+                                                        for: mot
+                                                    )
+                                            )
                                         }
                                     case .racine(let racine):
                                         DictionnaireRacineCardView(
@@ -68,12 +67,5 @@ struct DictionnaireView: View {
 }
 
 #Preview {
-    TabView {
-        Tab("Recherche", systemImage: "magnifyingglass") {
-            NavigationStack {
-                DictionnaireView()
-                    .environment(DictionnaireViewModel())
-            }
-        }
-    }
+    DictionnaireView()
 }

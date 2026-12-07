@@ -9,7 +9,7 @@ import SwiftUI
 
 struct DictionnairePickerView: View {
 
-    @Binding var pickerValue: Int
+    @Binding var pickerValue: DictionnaireFilter
     @Binding var isToggleSelected: Bool
 
     var body: some View {
@@ -19,9 +19,9 @@ struct DictionnairePickerView: View {
                 Text("Mots / Racines")
                 Spacer()
                 Picker("", selection: $pickerValue) {
-                    Text("Totalité").tag(0)
-                    Text("Mots").tag(1)
-                    Text("Racines").tag(2)
+                    ForEach(DictionnaireFilter.allCases){filter in
+                        Text(filter.rawValue)
+                    }
                 }
             }
 
@@ -50,7 +50,7 @@ struct DictionnairePickerView: View {
 
 #Preview {
     DictionnairePickerView(
-        pickerValue: .constant(0),
+        pickerValue: .constant(.totalite),
         isToggleSelected: .constant(true)
     )
 }

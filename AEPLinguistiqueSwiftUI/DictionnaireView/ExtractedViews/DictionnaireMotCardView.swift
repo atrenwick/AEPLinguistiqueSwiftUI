@@ -9,24 +9,13 @@ import SwiftUI
 
 struct DictionnaireMotCardView: View {
 
-    let mot: MotClass
+    let motTitle: String
 
     var body: some View {
 
         HStack {
-            if let nom = mot as? NomClass {
-                Text(nom.formeDico + ", " + nom.formePlu)
-                    .bold()
-            } else if let adj = mot as? AdjectifClass {
-                Text(
-                    adj.formeDico != adj.formeFem
-                        ? adj.formeDico + ", " + adj.formeFem : adj.formeDico
-                )
+            Text(motTitle)
                 .bold()
-            } else {
-                Text(mot.formeDico)
-                    .bold()
-            }
 
             Spacer()
 
@@ -46,5 +35,5 @@ struct DictionnaireMotCardView: View {
 }
 
 #Preview {
-    DictionnaireMotCardView(mot: SampleData.coloriage)
+    DictionnaireMotCardView(motTitle: "bob")
 }

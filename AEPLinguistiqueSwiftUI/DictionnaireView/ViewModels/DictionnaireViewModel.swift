@@ -21,10 +21,18 @@ enum DictionnaireSearchResult: Identifiable {
     }
 }
 
+enum DictionnaireFilter: String, CaseIterable, Identifiable {
+    case totalite = "Totalité"
+    case mots = "Mots"
+    case racines = "Racines"
+
+    var id: Self { self }
+}
+
 @Observable
 final class DictionnaireViewModel {
 
-    var pickerValue: Int = 0
+    var pickerValue: DictionnaireFilter = .totalite
     var isToggleSelected: Bool = false
     var searchedString: String = ""
 
@@ -35,6 +43,22 @@ final class DictionnaireViewModel {
     var isSearchEmpty: Bool {
         trimmedSearch.isEmpty
     }
+    
+    func motCardTitleFormat(for mot: MotClass) -> String {
+        var returnText: String = ""
+        
+        if let nom = mot as? NomClass {
+            returnText = nom.formeDico + ", " + nom.formePlu
+        } else if let adj = mot as? AdjectifClass {
+            returnText = adj.formeDico != adj.formeFem
+            ? adj.formeDico + ", " + adj.formeFem : adj.formeDico
+        } else {
+            returnText = mot.formeDico
+        }
+        
+        return returnText
+        
+    }
 
     var searchResults: [DictionnaireSearchResult] {
         guard !isSearchEmpty else {
@@ -43,7 +67,7 @@ final class DictionnaireViewModel {
 
         var results: [DictionnaireSearchResult] = []
 
-        if pickerValue == 0 || pickerValue == 1 {
+        if pickerValue == .totalite || pickerValue == .mots {
             let matchingMots = SampleData.allMots
                 .filter { $0.formeDico.localizedStandardContains(trimmedSearch) }
                 .map { DictionnaireSearchResult.mot($0) }
@@ -51,7 +75,7 @@ final class DictionnaireViewModel {
             results.append(contentsOf: matchingMots)
         }
 
-        if pickerValue == 0 || pickerValue == 2 {
+        if pickerValue == .totalite || pickerValue == .racines {
             let matchingRacines = SampleData.allRacines
                 .filter { $0.core.localizedStandardContains(trimmedSearch) }
                 .map { DictionnaireSearchResult.racine($0) }
@@ -60,5 +84,11 @@ final class DictionnaireViewModel {
         }
 
         return results
+    }
+    
+    var unavailableState: ContentUnavailableDisplay? {
+        if isSearchEmpty { return .noSearch }
+        if searchResults.isEmpty { return .noMatch }
+        return nil
     }
 }
