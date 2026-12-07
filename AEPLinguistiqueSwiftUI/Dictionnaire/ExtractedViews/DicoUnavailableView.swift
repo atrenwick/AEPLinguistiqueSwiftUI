@@ -1,12 +1,14 @@
 //
-//  DictionnaireUnavailableView.swift
+//  DicoUnavailableView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Apprenant 26 on 02/12/2026.
 //
+// ROMAIN CONFRERE
 
-import Foundation
 import SwiftUI
+
+// MARK: - Display Model
 
 enum ContentUnavailableDisplay {
     case noSearch, noMatch
@@ -43,7 +45,9 @@ enum ContentUnavailableDisplay {
     }
 }
 
-struct DictionnaireUnavailableView: View {
+// MARK: - View
+
+struct DicoUnavailableView: View {
 
     let searchState: ContentUnavailableDisplay
 
@@ -57,5 +61,5 @@ struct DictionnaireUnavailableView: View {
 }
 
 #Preview {
-    DictionnaireUnavailableView(searchState: .noSearch)
+    DicoUnavailableView(searchState: .noSearch)
 }

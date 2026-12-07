@@ -1,13 +1,14 @@
 //
-//  DictionnairePickerView.swift
+//  DicoPickerView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Apprenant 26 on 30/11/2026.
 //
+// ROMAIN CONFRERE
 
 import SwiftUI
 
-struct DictionnairePickerView: View {
+struct DicoPickerView: View {
 
     @Binding var pickerValue: DictionnaireFilter
     @Binding var isToggleSelected: Bool
@@ -19,21 +20,19 @@ struct DictionnairePickerView: View {
                 Text("Mots / Racines")
                 Spacer()
                 Picker("", selection: $pickerValue) {
-                    ForEach(DictionnaireFilter.allCases){filter in
+                    ForEach(DictionnaireFilter.allCases) { filter in
                         Text(filter.rawValue)
                     }
                 }
             }
 
-            Divider()
-
-            HStack {
-                Toggle(
-                    "Afficher concepts proches",
-                    isOn: $isToggleSelected
-                )
-                .tint(.jade100)
-            }
+            // TODO: Check if usable
+            //            Divider()
+            //                Toggle(
+            //                    "Afficher concepts proches",
+            //                    isOn: $isToggleSelected
+            //                )
+            //                .tint(.jade100)
 
         }
         .padding()
@@ -41,15 +40,15 @@ struct DictionnairePickerView: View {
         .clipShape(RoundedRectangle(cornerRadius: 15))
         .shadow(
             color: .black.opacity(0.15),
-            radius: CGFloat(15),
-            x: CGFloat(5),
-            y: CGFloat(5)
+            radius: 15,
+            x: 5,
+            y: 5
         )
     }
 }
 
 #Preview {
-    DictionnairePickerView(
+    DicoPickerView(
         pickerValue: .constant(.totalite),
         isToggleSelected: .constant(true)
     )

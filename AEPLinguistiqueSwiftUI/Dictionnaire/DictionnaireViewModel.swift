@@ -4,8 +4,11 @@
 //
 //  Created by Apprenant 26 on 02/12/2026.
 //
+// ROMAIN CONFRERE
 
 import Foundation
+
+// MARK: - Search types
 
 enum DictionnaireSearchResult: Identifiable {
     case mot(MotClass)
@@ -32,32 +35,22 @@ enum DictionnaireFilter: String, CaseIterable, Identifiable {
 @Observable
 final class DictionnaireViewModel {
 
-    var pickerValue: DictionnaireFilter = .totalite
-    var isToggleSelected: Bool = false
-    var searchedString: String = ""
+    // MARK: - Stored Properties
 
-    var trimmedSearch: String {
+    var pickerValue: DictionnaireFilter = .totalite
+    var searchedString: String = ""
+    
+    // TODO: Check is usable
+    var isToggleSelected: Bool = false
+
+    // MARK: - Computed Properties
+
+    private var trimmedSearch: String {
         searchedString.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
-    var isSearchEmpty: Bool {
+    private var isSearchEmpty: Bool {
         trimmedSearch.isEmpty
-    }
-    
-    func motCardTitleFormat(for mot: MotClass) -> String {
-        var returnText: String = ""
-        
-        if let nom = mot as? NomClass {
-            returnText = nom.formeDico + ", " + nom.formePlu
-        } else if let adj = mot as? AdjectifClass {
-            returnText = adj.formeDico != adj.formeFem
-            ? adj.formeDico + ", " + adj.formeFem : adj.formeDico
-        } else {
-            returnText = mot.formeDico
-        }
-        
-        return returnText
-        
     }
 
     var searchResults: [DictionnaireSearchResult] {
@@ -69,7 +62,9 @@ final class DictionnaireViewModel {
 
         if pickerValue == .totalite || pickerValue == .mots {
             let matchingMots = SampleData.allMots
-                .filter { $0.formeDico.localizedStandardContains(trimmedSearch) }
+                .filter {
+                    $0.formeDico.localizedStandardContains(trimmedSearch)
+                }
                 .map { DictionnaireSearchResult.mot($0) }
 
             results.append(contentsOf: matchingMots)
@@ -85,10 +80,27 @@ final class DictionnaireViewModel {
 
         return results
     }
-    
+
     var unavailableState: ContentUnavailableDisplay? {
         if isSearchEmpty { return .noSearch }
         if searchResults.isEmpty { return .noMatch }
         return nil
     }
+
+    // MARK: - Formatting methods
+
+    // Nom -> singulier, pluriel
+    // Adjectif -> masculin, féminin
+    // Autre -> formeDico
+    func motCardTitleFormat(for mot: MotClass) -> String {
+        if let nom = mot as? NomClass {
+            return nom.formeDico + ", " + nom.formePlu
+        } else if let adj = mot as? AdjectifClass {
+            return adj.formeDico != adj.formeFem
+                ? adj.formeDico + ", " + adj.formeFem : adj.formeDico
+        } else {
+            return mot.formeDico
+        }
+    }
+
 }
