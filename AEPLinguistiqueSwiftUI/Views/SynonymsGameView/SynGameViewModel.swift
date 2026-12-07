@@ -9,7 +9,9 @@ import Foundation
 
 /// sysnonym game view model : instance methods pour le jeu + static methods pour la préparation des données au préalable d'un tour
 @Observable
-class SynGameViewModel{
+class SynGameViewModel: MinuteurHelper{
+    var timerTask: Task<Void, Never>?
+    
     // show-hide bools
     var showCorrectLabel: Bool
     var showIncorrectChoice: Bool
@@ -19,20 +21,15 @@ class SynGameViewModel{
     var showTimeup: Bool = false
 
     // timer::
-    private var timerGeneration = 0
-    private var isPaused: Bool
-    private var timeExpired: Bool
+    internal var timerGeneration = 0
+    internal var isPaused: Bool
+    internal var timeExpired: Bool
     var duration: Double = 5.0
     var tStep: Double = 0.01
-    private var tRemaining: Double = 0.0
-    private var currentPercentage: Double = 0.0
+    internal var tRemaining: Double = 0.0
+    internal var currentPercentage: Double = 0.0
     var cgfFraction: CGFloat { CGFloat(currentPercentage) / CGFloat(100)}
-    var timeRemainingString: String {
-        let tidyValue = tRemaining > 0 ? tRemaining : 0
-        return Duration.seconds(tidyValue).formatted(
-            .units(allowed: [.seconds], width: .narrow, fractionalPart: .show(length: 2))
-        )
-    }
+//    var timeRemainingString: String
 
     // scorekeeping + results
     var currentScore: Int
@@ -43,7 +40,7 @@ class SynGameViewModel{
     // data for the round
     var selectedItem: PreparedSynonym?
     var dataForRound: SynonymGameDataForOneRound
-
+//previ:
     init(
         showCorrectLabel: Bool? = nil,
         showIncorrectChoice: Bool? = nil,
@@ -54,9 +51,11 @@ class SynGameViewModel{
         showTimeup: Bool? = false,
         showCorrectOverlay: Bool? = nil,
         showIncorrectOverlay: Bool? = nil,
-        timeRemaining: Int? = nil,
+        tRemaining: Int? = nil,
         isPaused: Bool? = nil,
         timeExpired: Bool? = nil,
+        isScoreUptoDate: Bool? = nil,
+
         alertMessage: String? = nil,
         dataForRound: SynonymGameDataForOneRound = SynGameViewModel.prepareOneSynGameRound()[0]
     ) {
@@ -74,91 +73,18 @@ class SynGameViewModel{
         self.isPaused = false
         self.alertMessage = nil
         self.dataForRound = dataForRound
-    }
-    
-    private var timerTask: Task<Void, Never>?
-
-    
-    func runTimer(_ duration: Int){
-        stopTimer() // stop a timer if one is running
-        timerTask?.cancel() // stop a timer task if there is one
-        timerGeneration += 1
-        self.duration = Double(duration)
-        let myGeneration = timerGeneration
-        self.tRemaining = self.duration
-        timerTask = Task { [weak self] in
-            while let self, !Task.isCancelled {
-                do { try await Task.sleep(for: .seconds(self.tStep)) }
-                catch { return }          // cancelled: exit, don't continue
-                
-                // Re-check after waking: only the current generation may act.
-                guard !Task.isCancelled, self.timerGeneration == myGeneration else { return }
-                
-                updateTime()
-                if self.tRemaining <= 0 {
-                    self.timeExpired = true
-                    return
-                }
-            }
-        }
-    }
-    
-//    func runTimerv1(){
-//        print("pressed")
-//        stopTimer() //
-//        timerTask?.cancel() // stop a timer task if there is one
-//        timerGeneration += 1
-//        let myGeneration = timerGeneration
-//        timeRemaining = 5
-//
-//        timerTask = Task { [weak self] in
-//            while let self, !Task.isCancelled {
-//                do { try await Task.sleep(for: .seconds(1)) }
-//                catch { return }          // cancelled: exit, don't continue
-//
-//                // Re-check after waking: only the current generation may act.
-//                guard !Task.isCancelled, self.timerGeneration == myGeneration else { return }
-//
-//                self.timeRemaining -= 1
-//                if self.timeRemaining <= 0 {
-//                    self.timeExpired = true
-//                    self.showTimeup = true
-//                    return
-//                }
-//            }
-//        }
-////        timeExpired = true
-//    }
-    func updatePercentage() {
-        let inputT = tRemaining
-        let newT = inputT - tStep
-        let newFraction = Double(newT) / Double(duration)
-        let newPercentComplete = newFraction * 100
-        let percentRemaining = 100 - newPercentComplete
-        currentPercentage = percentRemaining.rounded()
-    }
-    
-    func updateTime(){
-        self.tRemaining -= self.tStep
-    }
-    
-    func readtRemaining()-> TimeInterval{
-        self.tRemaining
-    }
-    
-    func readTimeExpired()-> Bool {
-        self.timeExpired
-    }
-    
-    func togglePauseTimer(){
-        isPaused.toggle()
-    }
-    
-    func stopTimer(){
-        print("Killing timer task")
-        timerTask?.cancel()
+        self.showExplanation = false
+        self.timerGeneration = 0
+        self.duration = 5.0
+        self.tStep = 0.01
+//        self.timeRemainingString = ""
+        self.isScoreUptoDate = true
 
     }
+
+
+
+    
     static func prepareSynonyms(synList: [SynonymPair], intrus: SynonymPair)-> SynonymGameDataForOneRound{
         // create array with trailing closure syntax
         var preparedSyns: [PreparedSynonym] = synList.map { PreparedSynonym(word: $0.form, isIntrus: false, synPair: $0) }
@@ -199,31 +125,6 @@ class SynGameViewModel{
         let dataForRound = SynGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
         return [dataForRound]
     }
-//    static func prepareOneSynGameRoundDataV1() -> [SynonymGameDataForOneRound] {
-//        guard let randomPick = SynonymTarget.allCases.randomElement()
-//        else { return []}
-//        print("random pick ==\(randomPick)")
-//        /// filter array to getSYNPairs for the random pick
-//        let synList = testDataVersion2
-//            .filter {$0.syn == randomPick}
-//        let targetPOS = synList[0].pos
-//        let targetLevel = synList[0].level
-//        print("synlist == \(synList)")
-//        /// get an intrus from the test array
-//        guard let newIntrus = testDataVersion2
-//            .filter( {$0.syn != randomPick} )
-//            .filter( {$0.pos == synList[0].pos})
-//            .filter( {$0.level == synList[0].level})
-//            .randomElement() //.form
-//        else { return []}
-//
-//        let dataForRound = SynGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
-//
-//        return [dataForRound]
-//
-//
-//    }
-
         
     func bold(_ inputStr: String) -> AttributedString {
         var attribStr = AttributedString(inputStr)
@@ -278,37 +179,7 @@ class SynGameViewModel{
         return sentence
     }
     
-//    // reacto to user selection of one of the main buttons
-//    func synGameMainButtonOnPressV1(prepSyn: PreparedSynonym) {
-//        let selectedItem: PreparedSynonym = prepSyn
-//        let messageToReturn: String?
-//        self.isPaused = true
-//        stopTimer()
-//        // if time is up, say so in message
-//        if timeExpired {
-//            isScoreUptoDate = true
-//            setIncorrectChoiceValues()
-//            messageToReturn = "Temps écoulé…"
-//        }
-//        // time is not up, so evaluate whether correct target identified
-//        else if selectedItem.isIntrus && !isScoreUptoDate {
-//            //success case : show correct label and toggle bool to stop multiple score updates
-//            self.showCorrectLabel = true
-//            self.showCorrectOverlay = true
-//            self.currentScore += 1
-//            self.currentStreak += 1
-//            messageToReturn = nil
-//            isScoreUptoDate = true
-//
-//        } else {
-//            // fail case :: incorrect choice made
-//            setIncorrectChoiceValues()
-//            messageToReturn = nil
-//
-//        }
-//        // return message to show in view
-//        self.alertMessage = messageToReturn
-//    }
+
 //
     func synGameMainButtonOnPress(prepSyn: PreparedSynonym) {
         /// nice simple names
@@ -359,15 +230,6 @@ class SynGameViewModel{
         print(messageToReturn ?? "nil")
     }
     
-        //old
-//    func setIncorrectChoiceValues(){
-//        self.currentStreak = 0
-//        self.showCorrectLabel = true
-//        self.showIncorrectChoice = true
-//        self.showExplanation = true
-//        self.isScoreUptoDate = true
-////        self.showIncorrectOverlay = true
-//    }
     //new version
     func setIncorrectChoiceValues(){
         if !isScoreUptoDate{
@@ -408,26 +270,7 @@ class SynGameViewModel{
         self.isScoreUptoDate = false
         self.runTimer(getTvalue(data: newData[0]))
     }
-    //    func prepareNextRoundOld()  {
-//        let newData = SynGameViewModel.prepareOneSynGameRoundData()
-//        if newData.isEmpty {
-//            self.dataForRound = self.bootstrapData
-//        } else {
-//            self.dataForRound = newData[0]
-//        }
-//
-//        self.showIncorrectChoice = false
-//        self.showCorrectLabel = false
-//        self.showExplanation = false
-//        self.showCorrectOverlay = false
-//        self.showIncorrectOverlay = false
-//        self.stopTimer()
-//        print("timer stopped")
-//        self.timeExpired = false
-////        self.isScoreUptoDate = false
-//        self.runTimer()
-//        self.isScoreUptoDate = false
-//    }
+    
 
     //done
     let bootstrapData = prepareSynonyms(synList:
@@ -439,24 +282,7 @@ class SynGameViewModel{
         , intrus: SynonymPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe)
     )
     
-    //done
-    func waitToHideTimeup() async {
-        
-        do {
-            try await Task.sleep(for: .seconds(2))
-            showTimeup = false
-        } catch {
-            return
-        }
-
-    }
-
-    func getTvalue(data: SynonymGameDataForOneRound)-> Int {
-        if data.preparedSyns[0].synPair.level == .easy {
-            return 5
-        } else {
-            return 10
-        }
-    }
 
 }
+
+

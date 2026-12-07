@@ -8,12 +8,18 @@
 import SwiftUI
 
 struct MinuteurProgressView: View {
-    @Environment(SynGameViewModel.self) internal var sgvm
+    @Environment(SynGameViewModel.self) internal var sgvm: SynGameViewModel?
+    @Environment(MorphoForgeViewModel.self) internal var mfvm: MorphoForgeViewModel?
     let myColor: Color = .green
     let myLineWidth: CGFloat = CGFloat(5)
     let showTime = true
     let timerVoffset: CGFloat
+    
     var body: some View {
+        if let vm = (sgvm as (any MinuteurHelper)?) ?? mfvm{
+        
+        
+        
         VStack{
             // main stack of superposed Circles and timer
             ZStack{
@@ -22,7 +28,7 @@ struct MinuteurProgressView: View {
                         Circle()
                             .stroke(Color.green.opacity(0.2), lineWidth: myLineWidth)
                         Circle()
-                            .trim(from: 0.0, to: min(1.0, sgvm.cgfFraction))
+                            .trim(from: 0.0, to: min(1.0, vm.cgfFraction))
                             .stroke(
                                 .green,
                                 style: StrokeStyle(lineWidth: myLineWidth, lineCap: .round),
@@ -31,7 +37,7 @@ struct MinuteurProgressView: View {
                 }.scaleEffect(1.0) // orig = 5.5
                     .rotationEffect(.degrees(270))
                     .offset(x: 0, y:(15 + 50 - timerVoffset))
-                Text(sgvm.timeRemainingString)
+                Text(vm.timeRemainingString)
                     .font(.system(size: 12)) // orig= 36
                     .foregroundStyle(.black)
                     .fontWeight(.semibold)
@@ -42,12 +48,16 @@ struct MinuteurProgressView: View {
                 maxHeight: 60
             )
         }
-        .onChange(of: sgvm.readtRemaining()){
-            withAnimation(.linear(duration: TimeInterval(sgvm.tStep))){
-                sgvm.updatePercentage()
+        .onChange(of: vm.readtRemaining()){
+            withAnimation(.linear(duration: TimeInterval(vm.tStep))){
+                vm.updatePercentage()
             }
         }
-        .environment(sgvm)
+        
+        }
+        else {
+            Text("Errror")
+        }
     }
 }
 
