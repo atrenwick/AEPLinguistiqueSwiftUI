@@ -16,7 +16,12 @@ struct FlashcardView2: View {
     @State private var viewModel = FlashcardViewModel()
 
     @State private var cardOffset: CGSize = .zero
-
+   
+    @State private var rotationAngle: Double = 0
+    @AppStorage("showPhonetics") private var showPhonetics = true
+    
+    
+    
     var body: some View {
 
         ZStack(alignment: .top) {
@@ -32,10 +37,12 @@ struct FlashcardView2: View {
                     answers: viewModel.answers
                 )
 
-                Text("Trouve la définition")
-                    .font(.title2)
-                    .fontWeight(.semibold)
-                    .padding(.bottom, 8)
+                if !viewModel.isSessionFinished {
+                    Text(viewModel.isFlipped ? "Solution" : "Trouve la définition")
+                        .font(.title2)
+                        .fontWeight(.semibold)
+                        .padding(.bottom, 8)
+                }
 
                 // Bilan de fin de session
 
@@ -57,8 +64,29 @@ struct FlashcardView2: View {
                         isSpeaking: viewModel.isSpeaking,
                         playAudio: viewModel.playAudio,
                         isFlipped: $viewModel.isFlipped,
-                        showHint: $viewModel.showHint
+                        showHint: $viewModel.showHint,
+                        flipCard: {
+                            withAnimation(.easeIn(duration: 0.25)) {
+                                rotationAngle = 90
+                            } completion: {
+                                viewModel.isFlipped.toggle()
+                                viewModel.showHint = false
+                                rotationAngle = -90
+
+                                withAnimation(.easeOut(duration: 0.25)) {
+                                    rotationAngle = 0
+                                }
+                            }
+                        }
                     )
+                    .contentShape(Rectangle())
+                    
+                    .rotation3DEffect(
+                        .degrees(rotationAngle),
+                        axis: (x: 0, y: 1, z: 0),
+                        perspective: 0.0
+                    )
+                    .scaleEffect(rotationAngle == 0 ? 1.0 : 0.9)
                     .rotationEffect(.degrees(cardOffset.width / 20))
                     .offset(x: cardOffset.width)
                     .gesture(
@@ -72,7 +100,7 @@ struct FlashcardView2: View {
 
                                     viewModel.answers[viewModel.currentCard] = true
 
-                                    withAnimation {
+                                    withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = 600
                                     } completion: {
                                         cardOffset = .zero
@@ -83,7 +111,7 @@ struct FlashcardView2: View {
 
                                     viewModel.answers[viewModel.currentCard] = false
 
-                                    withAnimation {
+                                    withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = -600
                                     } completion: {
                                         cardOffset = .zero
@@ -107,10 +135,30 @@ struct FlashcardView2: View {
                         isSpeaking: viewModel.isSpeaking,
                         playAudio: viewModel.playAudio
                     )
-                    .onTapGesture {
-                        viewModel.isFlipped.toggle()
-                        viewModel.showHint = false
-                    }
+                    .contentShape(Rectangle())
+                    .simultaneousGesture(
+                        TapGesture(count: 2)
+                            .onEnded {
+                                withAnimation(.easeIn(duration: 0.25)) {
+                                    rotationAngle = 90
+                                } completion: {
+                                    viewModel.isFlipped.toggle()
+                                    viewModel.showHint = false
+                                    rotationAngle = -90
+
+                                    withAnimation(.easeOut(duration: 0.25)) {
+                                        rotationAngle = 0
+                                    }
+                                }
+                            }
+                    )
+                    
+                    .rotation3DEffect(
+                        .degrees(rotationAngle),
+                        axis: (x: 0, y: 1, z: 0),
+                        perspective: 0.0
+                    )
+                    .scaleEffect(rotationAngle == 0 ? 1.0 : 0.9)
                     .rotationEffect(.degrees(cardOffset.width / 20))
                     .offset(x: cardOffset.width)
                     .gesture(
@@ -124,7 +172,7 @@ struct FlashcardView2: View {
 
                                     viewModel.answers[viewModel.currentCard] = true
 
-                                    withAnimation {
+                                    withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = 600
                                     } completion: {
                                         cardOffset = .zero
@@ -134,10 +182,10 @@ struct FlashcardView2: View {
                                 } else if cardOffset.width < -100 {
 
                                     viewModel.answers[viewModel.currentCard] = false
-
-                                    withAnimation {
+                                    
+                                    withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = -600
-                                    } completion: {
+                                    }completion: {
                                         cardOffset = .zero
                                         viewModel.nextCard()
                                     }
@@ -151,7 +199,7 @@ struct FlashcardView2: View {
                     )
                 }
             }
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 24)
             .frame(maxHeight: .infinity, alignment: .top)
         }
         .navigationTitle("Flashcards")

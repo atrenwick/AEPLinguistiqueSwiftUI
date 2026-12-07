@@ -16,27 +16,71 @@ struct FlashcardResultView: View {
 
     var body: some View {
 
-        VStack(spacing: 24) {
+        VStack(spacing: 16) {
 
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 60))
-                .foregroundStyle(.jade100)
+            // Titre du bilan
+            HStack(spacing: 12) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 32))
+                    .foregroundStyle(.jade100)
 
-            Text("Session terminée !")
-                .font(.title)
-                .fontWeight(.bold)
-
-            Text("Mots connus : \(knownWordsCount)")
-                .foregroundStyle(.jade100)
-
-            Text("Mots à réviser : \(reviewWordsCount)")
-                .foregroundStyle(.red)
-
-            ForEach(wordsToReview) { word in
-                Text(word.formeDico)
-                    .font(.title3)
+                Text("Session terminée !")
+                    .font(.title2)
+                    .fontWeight(.bold)
             }
 
+            // Résultats
+            HStack(spacing: 32) {
+
+                VStack(spacing: 8) {
+                    Text("\(knownWordsCount)")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+
+                    Text("Mots connus")
+                        .font(.subheadline)
+                }
+                .foregroundStyle(.jade100)
+
+                VStack(spacing: 8) {
+                    Text("\(reviewWordsCount)")
+                        .font(.largeTitle)
+                        .fontWeight(.bold)
+
+                    Text("À réviser")
+                        .font(.subheadline)
+                }
+                .foregroundStyle(.red)
+            }
+
+            Divider()
+
+            // Liste des mots à réviser
+            if !wordsToReview.isEmpty {
+
+                VStack(alignment: .leading, spacing: 8) {
+
+                    Text("Mots à réviser")
+                        .font(.headline)
+                        .padding(.bottom, 4)
+
+                    ForEach(wordsToReview) { word in
+                        Text("• \(word.formeDico)")
+                            .font(.title3)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+
+            } else {
+
+                Text("Bravo ! Aucun mot à réviser.")
+                    .font(.headline)
+                    .foregroundStyle(.jade100)
+            }
+
+            Spacer(minLength: 0)
+
+            // Bouton nouvelle session
             Button {
                 restartSession()
             } label: {
@@ -54,6 +98,8 @@ struct FlashcardResultView: View {
                 )
             }
         }
+        .padding(.vertical, 16)
+        .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
         .frame(height: 470)
     }

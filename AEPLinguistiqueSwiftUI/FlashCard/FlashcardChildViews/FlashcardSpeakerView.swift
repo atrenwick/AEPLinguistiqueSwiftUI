@@ -11,9 +11,16 @@ struct FlashcardSpeakerView: View {
 
     let isSpeaking: Bool
     let playAudio: () -> Void
+    var isLightBackground = false
 
     private var speakerOnColor: Color {
-        isSpeaking ? .jade100 : .fauxBlanc100
+        if isSpeaking {
+            return .jade100
+        } else if isLightBackground {
+            return .navy100
+        } else {
+            return .fauxBlanc100
+        }
     }
 
     var body: some View {
