@@ -7,26 +7,21 @@
 
 import SwiftUI
 
-struct RacineParentDGView: View {
+struct RacineParentView: View {
 
     let racine: RacineMorphClass
     
-    @State var isDGExpanded: Bool = false
-    
     var body: some View {
         
-        DisclosureGroup(isExpanded: $isDGExpanded) {
-            
+        
+        VStack(spacing: 5){
+            Text(racine.core)
+                .bold()
+                .foregroundStyle(.bleuIndigo100)
             Text(racine.origine)
                 .foregroundStyle(.gray)
                 .italic()
                 .font(.callout)
-            
-        } label: {
-            Spacer()
-            Text(racine.core)
-                .bold()
-                .tint(.bleuIndigo100)
         }
         .padding()
         .background(.bleuIndigo15)
@@ -37,12 +32,10 @@ struct RacineParentDGView: View {
             x: CGFloat(5),
             y: CGFloat(5)
         )
-        .frame(width: 200)
-        
         
     }
 }
 
 #Preview {
-    RacineParentDGView(racine: SampleData.racineColor)
+    RacineParentView(racine: SampleData.racineColor)
 }

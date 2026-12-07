@@ -16,6 +16,7 @@ struct MotDetailView: View {
     @State private var pickerValue: Int = 1
     @State private var selectedExemple: String? = nil
     
+    
     var body: some View {
         
         NavigationStack{
@@ -40,31 +41,27 @@ struct MotDetailView: View {
                         switch pickerValue {
                         case 0:
                             ForEach(mot.prefixes) { pf in
-                                Text(pf.core)
-                                ForEach(pf.sens, id: \.self) { pfs in
-                                    Text(pfs)
-                                }
+                                AffixeDGView(affixe: pf)
                             }
                             
                         case 1:
                             ForEach(mdvm.getArrayOfParents(mot: mot)) { par in
                                 Image(systemName: "arrow.down")
+                                    .foregroundStyle(.gray.opacity(0.7))
                                     .padding(.vertical, 10)
                                 MotParentDGView(mot: par)
                                 
                             }
                             
                             Image(systemName: "arrow.down")
+                                .foregroundStyle(.gray.opacity(0.7))
                                 .padding(.vertical, 10)
                             
-                            RacineParentDGView(racine: mot.racineMorph!)
+                            RacineParentView(racine: mot.racineMorph!)
                             
                         case 2:
                             ForEach(mot.suffixes) { sf in
-                                Text(sf.core)
-                                ForEach(sf.sens, id: \.self) { sfs in
-                                    Text(sfs)
-                                }
+                                AffixeDGView(affixe: sf)
                             }
                             
                         default:

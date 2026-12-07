@@ -13,6 +13,10 @@ func getPartieDiscours(mot: MotClass) -> String {
         definitionText += " " + nom.genre.rawValue
     }
     
+    if let verbe = mot as? VerbeClass {
+        definitionText += " " + verbe.groupe.rawValue
+    }
+    
     return definitionText
 }
 
@@ -35,7 +39,7 @@ struct DefinitionDGView: View {
             
             ForEach(mot.definitions, id:\.self){def in
                 HStack{
-                    Text("- " + def)
+                    Text("• " + def)
                     Spacer()
                 }
             }
