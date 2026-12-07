@@ -1,11 +1,14 @@
 //
-//  MotDetailModelView.swift
+//  MotDetailViewModel.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Apprenant 26 on 04/12/2026.
 //
+// ROMAIN CONFRERE
 
 import Foundation
+
+// MARK: - Section Type
 
 enum MotDetailSection: String, Identifiable {
     case prefixes = "arrow.backward.to.line"
@@ -18,7 +21,20 @@ enum MotDetailSection: String, Identifiable {
 @Observable
 final class MotDetailViewModel {
 
+    // MARK: - Properties
+
+    let mot: MotClass
+    let selectedExemple: String?
     var selectedSection: MotDetailSection = .radical
+
+    // MARK: - Init
+
+    init(mot: MotClass) {
+        self.mot = mot
+        self.selectedExemple = mot.exemples.randomElement()
+    }
+
+    // MARK: - Computed properties
 
     var availableSections: [MotDetailSection] {
         var array: [MotDetailSection] = []
@@ -35,13 +51,7 @@ final class MotDetailViewModel {
         return array
     }
 
-    let mot: MotClass
-    let selectedExemple: String?
-
-    init(mot: MotClass) {
-        self.mot = mot
-        self.selectedExemple = mot.exemples.randomElement()
-    }
+    // MARK: - Function for root chain
 
     var parents: [MotClass] {
         var result: [MotClass] = []
@@ -54,20 +64,22 @@ final class MotDetailViewModel {
 
         return result
     }
-    
+
+    // MARK: - Formatting
+
     func formatPartieDiscours(for mot: MotClass) -> String {
         var definitionText: String = mot.partieDiscours.rawValue
         if let nom = mot as? NomClass {
             definitionText += " " + nom.genre.rawValue
         }
-        
+
         if let verbe = mot as? VerbeClass {
             definitionText += " " + verbe.groupe.rawValue
         }
-        
+
         return definitionText
     }
-    
+
     func formatAffixe(_ affixe: AffixeClass) -> String {
         affixe.type == .prefixe ? "\(affixe.core)-" : "-\(affixe.core)"
     }
