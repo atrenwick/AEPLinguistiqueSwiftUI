@@ -34,7 +34,7 @@ struct MainTabView: View {
             }
             
             Tab("Paramètres", systemImage: "gear", value: AppTab.settings) {
-                Text("Paramètres") // replace with SettingsView()
+                SettingsView()
             }
         }
         .tint(.bleuIndigo100)
