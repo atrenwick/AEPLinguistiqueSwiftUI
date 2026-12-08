@@ -10,7 +10,6 @@ import SwiftUI
 struct MinuteurProgressView: View {
     @Environment(SynGameViewModel.self) internal var sgvm: SynGameViewModel?
     @Environment(MorphoForgeViewModel.self) internal var mfvm: MorphoForgeViewModel?
-    let myColor: Color = .green
     let myLineWidth: CGFloat = CGFloat(5)
     let showTime = true
     let timerVoffset: CGFloat
@@ -26,11 +25,11 @@ struct MinuteurProgressView: View {
                 Group{
                     GeometryReader { geometry in
                         Circle()
-                            .stroke(Color.green.opacity(0.2), lineWidth: myLineWidth)
+                            .stroke(Color.accent.opacity(0.2), lineWidth: myLineWidth)
                         Circle()
                             .trim(from: 0.0, to: min(1.0, vm.cgfFraction))
                             .stroke(
-                                .green,
+                                .accent,
                                 style: StrokeStyle(lineWidth: myLineWidth, lineCap: .round),
                             )
                     }
@@ -39,7 +38,7 @@ struct MinuteurProgressView: View {
                     .offset(x: 0, y:(15 + 50 - timerVoffset))
                 Text(vm.timeRemainingString)
                     .font(.system(size: 12)) // orig= 36
-                    .foregroundStyle(.black)
+//                    .foregroundStyle(.black)
                     .fontWeight(.semibold)
                     .offset(x: 0, y:0) // orig = -520
             }
