@@ -12,9 +12,6 @@ import Foundation
 class MorphoForgeViewModel: MinuteurHelper {
     
     var timerTask: Task<Void, Never>?
-    
-    
-    
     internal var cgfFraction: CGFloat
     internal var currentScore: Int
     internal var currentStreak: Int
@@ -53,5 +50,4 @@ class MorphoForgeViewModel: MinuteurHelper {
         self.isPaused = false
         self.alertMessage = nil
     }
-    
 }

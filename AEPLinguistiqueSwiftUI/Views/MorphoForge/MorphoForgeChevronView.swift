@@ -54,22 +54,14 @@ struct MorphoForgeChevronView: View{
         )
         .gesture(
             DragGesture(coordinateSpace: .global)
+                // draggable
                 .onChanged { currOffset = $0.translation}
 
             .onEnded { value in
-                
-                let side: Side? =
-                    leftFrame.insetBy(dx: -40, dy: -40).contains(value.location) ? .left :
-                    rightFrame.insetBy(dx: -40, dy: -40).contains(value.location) ? .right : nil
-
-                if let side {
-                    savedOffset.width = (currOffset.width + 0)
-                    savedOffset.height = (currOffset.height - 200)
-                    //                    onDrop(side)                         // parent decides if it's the right piece for that side
-                } else {
+                    // return to start position
                     withAnimation(.spring) { currOffset = .zero }
                 }
-            }
+
             )
     }
 }
