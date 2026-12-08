@@ -10,8 +10,6 @@ import Foundation
 @Observable
 final class DashboardViewModel {
     var stats = DashboardStatsModel(
-        userName: "Alex",
-        streakDays: 12,
         wordOfTheDay: "BRONTOSAURE",
         morphemes: [
             MorphemePart(morpheme: "brontē", meaning: "tonnerre"),

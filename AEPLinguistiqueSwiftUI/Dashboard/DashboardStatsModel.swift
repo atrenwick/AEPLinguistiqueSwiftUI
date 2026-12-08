@@ -14,8 +14,6 @@ struct MorphemePart: Identifiable {
 }
 
 struct DashboardStatsModel {
-    let userName: String
-    let streakDays: Int
     let wordOfTheDay: String
     let morphemes: [MorphemePart]
     let learnedWordsCount: Int

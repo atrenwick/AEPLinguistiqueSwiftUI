@@ -8,7 +8,11 @@
 import SwiftUI
 
 struct DashboardView: View {
+    
+    @Environment(UserProfile.self) private var userProfile
     @State private var viewModel = DashboardViewModel()
+    
+    // MARK: - Body
     
     var body: some View {
         NavigationStack {
@@ -18,39 +22,10 @@ struct DashboardView: View {
                 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
-                        // top header: avatar, greeting & streak
-                        HStack(spacing: 12) {
-                            Image(systemName: "person.crop.circle.fill")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 38, height: 38)
-                                .foregroundStyle(.navy100)
-                            
-                            Text("Bonjour, \(viewModel.stats.userName) !")
-                                .font(.headline)
-                                .fontWeight(.bold)
-                                .foregroundStyle(.navy100)
-                            
-                            Spacer()
-                            
-                            HStack(spacing: 5) {
-                                Image(systemName: "flame.fill")
-                                    .font(.caption)
-                                    .foregroundStyle(.orange)
-                                
-                                Text("\(viewModel.stats.streakDays) j")
-                                    .font(.caption)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(.navy100)
-                            }
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
-                            .background(.white, in: Capsule())
-                            .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
-                        }
+
+                        DashboardHeaderView(avatarName: userProfile.avatarName, userName: userProfile.userName, streakDays: userProfile.streakDays)
                         .padding(.top, 8)
                         
-                        // card 1: word of the day
                         WordOfTheDayCardView(
                             word: viewModel.stats.wordOfTheDay,
                             morphemes: viewModel.stats.morphemes,
@@ -59,40 +34,7 @@ struct DashboardView: View {
                             }
                         )
                         
-                        // card 2: statistics
-                        VStack(alignment: .leading, spacing: 18) {
-                            Text("Vos statistiques")
-                                .font(.headline)
-                                .fontWeight(.bold)
-                                .foregroundStyle(.navy100)
-                            
-                            HStack(spacing: 12) {
-                                StatCircularProgressView(
-                                    valueText: "\(viewModel.stats.learnedWordsCount)",
-                                    label: "mots appris",
-                                    progress: viewModel.learnedWordsProgress,
-                                    ringColor: .bleuIndigo100
-                                )
-                                
-                                StatCircularProgressView(
-                                    valueText: "\(viewModel.stats.retentionPercent)%",
-                                    label: "rétention",
-                                    progress: viewModel.retentionProgress,
-                                    ringColor: .jade100
-                                )
-                                
-                                StatCircularProgressView(
-                                    valueText: "\(viewModel.stats.rootsCount)",
-                                    label: "racines",
-                                    progress: viewModel.rootsProgress,
-                                    ringColor: .violet100
-                                )
-                            }
-                        }
-                        .padding(20)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .background(.white, in: RoundedRectangle(cornerRadius: 18))
-                        .shadow(color: .black.opacity(0.07), radius: 10, x: 0, y: 4)
+                        userStatistics
                         
                         // card 3: daily challenge
                         Button(action: {
@@ -132,22 +74,47 @@ struct DashboardView: View {
             }
         }
     }
+    
+    // MARK: - Subviews
+    
+    private var userStatistics: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Vos statistiques")
+                .font(.headline)
+                .fontWeight(.bold)
+                .foregroundStyle(.navy100)
+            
+            HStack(spacing: 12) {
+                StatCircularProgressView(
+                    valueText: "\(userProfile.masteredWords.count)/\(userProfile.studyingWords.count)",
+                    label: "Mots appris",
+                    progress: Double(userProfile.masteredWords.count) / Double(max(userProfile.studyingWords.count, 1)),
+                    ringColor: .bleuIndigo100
+                )
+                
+                StatCircularProgressView(
+                    valueText: "\(viewModel.stats.retentionPercent)%",
+                    label: "Rétention",
+                    progress: viewModel.retentionProgress,
+                    ringColor: .jade100
+                )
+                
+                StatCircularProgressView(
+                    valueText: "\(userProfile.masteredRootsCount)/\(userProfile.studyingRootsCount)",
+                    label: "Racines",
+                    progress: Double(userProfile.masteredRootsCount) / Double(max(userProfile.studyingRootsCount, 1)),
+                    ringColor: .violet100
+                )
+            }
+        }
+        .padding(20)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(.white, in: RoundedRectangle(cornerRadius: 18))
+        .shadow(color: .black.opacity(0.07), radius: 10, x: 0, y: 4)
+    }
 }
 
 #Preview {
-    TabView {
-        Tab("Tableau de bord", systemImage: "gauge") {
-            DashboardView()
-        }
-        Tab("Jeux", systemImage: "gamecontroller") {
-            GamesListView()
-        }
-        Tab("Recherche", systemImage: "magnifyingglass") {
-            Text("Dictionnaire")
-        }
-        Tab("Paramètres", systemImage: "gear") {
-            Text("Paramètres")
-        }
-    }
-    .tint(.bleuIndigo100)
+    DashboardView()
+        .environment(UserProfile())
 }

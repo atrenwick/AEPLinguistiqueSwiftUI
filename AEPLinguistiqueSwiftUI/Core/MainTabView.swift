@@ -22,6 +22,7 @@ struct MainTabView: View {
     // MARK: - Properties
 
     @State private var selectedTab: AppTab = .dashboard
+    @State private var userProfile = UserProfile()
 
     // MARK: - Body
 
@@ -51,6 +52,7 @@ struct MainTabView: View {
                 SettingsView()
             }
         }
+        .environment(userProfile)
     }
 }
 

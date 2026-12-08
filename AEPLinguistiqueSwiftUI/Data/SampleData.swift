@@ -179,6 +179,7 @@ struct SampleData {
         exemples: [
             "Les premiers rayons du soleil colorent les nuages."
         ],
+        isStudying: true,
         groupe: .g1
     )
 
@@ -199,6 +200,7 @@ struct SampleData {
         exemples: [
             "Il aime colorier des cartes géographiques."
         ],
+        isStudying: true,
         groupe: .g1
     )
 
@@ -331,7 +333,7 @@ struct SampleData {
         exemples: [
             "Mon petit frère aime faire des coloriages."
         ],
-        isLearned: true,
+        isStudying: true,
         genre: .masculin,
         formePlu: "coloriages"
     )
@@ -466,6 +468,7 @@ struct SampleData {
             "Elle aime écrire des nouvelles le matin.",
             "Peux-tu écrire ton prénom ici ?",
         ],
+        isStudying: true,
         groupe: .g3
     )
 
@@ -488,7 +491,7 @@ struct SampleData {
         exemples: [
             "La réécriture du deuxième chapitre a pris trois jours."
         ],
-        isLearned: true,
+        isStudying: true,
         genre: .feminin,
         formePlu: "réécritures"
     )

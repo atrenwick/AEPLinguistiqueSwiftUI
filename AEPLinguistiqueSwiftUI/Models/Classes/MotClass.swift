@@ -55,7 +55,11 @@ class MotClass: Identifiable {
     var exemples: [String] = []
 
     // Bool pour intégrer à la liste d'apprentissage de l'user
-    var isLearned: Bool = false
+    var isStudying: Bool = false
+    
+    // Score d'apprentissage du mot + Bool (>= 3, le mot est appris)
+    var correctAnswersCount: Int = 0
+    var isMastered: Bool { correctAnswersCount >= 3 }
 
     init(
         formeDico: String,
@@ -72,7 +76,7 @@ class MotClass: Identifiable {
         motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
-        isLearned: Bool = false
+        isStudying: Bool = false
     ) {
         self.formeDico = formeDico
         self.radical = radical
@@ -88,7 +92,7 @@ class MotClass: Identifiable {
         self.motsApparentesWO = motsApparentesWO
         self.note = note
         self.exemples = exemples
-        self.isLearned = isLearned
+        self.isStudying = isStudying
     }
 }
 
@@ -122,7 +126,7 @@ class NomClass: MotClass, Pluriel {
         motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
-        isLearned: Bool = false,
+        isStudying: Bool = false,
         genre: GenreEnum,
         formePlu: String
     ) {
@@ -143,7 +147,7 @@ class NomClass: MotClass, Pluriel {
             motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
-            isLearned: isLearned
+            isStudying: isStudying
         )
     }
 }
@@ -169,7 +173,7 @@ class AdjectifClass: MotClass, Pluriel {
         motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
-        isLearned: Bool = false,
+        isStudying: Bool = false,
         formePlu: String,
         formeFem: String,
         formeFemPlu: String
@@ -192,7 +196,7 @@ class AdjectifClass: MotClass, Pluriel {
             motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
-            isLearned: isLearned
+            isStudying: isStudying
         )
     }
 }
@@ -214,7 +218,7 @@ class VerbeClass: MotClass {
         motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
-        isLearned: Bool = false,
+        isStudying: Bool = false,
         groupe: GroupeVerbalEnum
     ) {
         self.groupe = groupe
@@ -233,7 +237,7 @@ class VerbeClass: MotClass {
             motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
-            isLearned: isLearned
+            isStudying: isStudying
         )
     }
 }
