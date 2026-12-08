@@ -12,12 +12,12 @@ struct SynGameMainButtonTextView: View{
 
     let prepSyn: PreparedSynonym
     var body: some View {
-#if DEBUG
+        if sgvm.devtrue {
         Text("->\(prepSyn.isIntrus)")
             .fontWeight(.bold)
             .font(.system(size: 24))
             .foregroundStyle(prepSyn.isIntrus ? .black : .red)
-#endif
+    }
         Text(prepSyn.word)
             .fontWeight(.bold)
             .font(.system(size: 36))

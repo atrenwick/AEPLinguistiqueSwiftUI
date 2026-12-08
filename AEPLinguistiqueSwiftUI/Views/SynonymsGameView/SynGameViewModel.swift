@@ -10,8 +10,11 @@ import Foundation
 /// sysnonym game view model : instance methods pour le jeu + static methods pour la préparation des données au préalable d'un tour
 @Observable
 class SynGameViewModel: MinuteurHelper{
+
+    var level: SynonymLevel
     var timerTask: Task<Void, Never>?
-    
+    let devtrue: Bool = false
+    let demotrue: Bool = true
     // show-hide bools
     var showCorrectLabel: Bool
     var showIncorrectChoice: Bool
@@ -42,6 +45,7 @@ class SynGameViewModel: MinuteurHelper{
     var dataForRound: SynonymGameDataForOneRound
 //previ:
     init(
+        level: SynonymLevel,
         showCorrectLabel: Bool? = nil,
         showIncorrectChoice: Bool? = nil,
         selectedItem: PreparedSynonym? = nil,
@@ -55,10 +59,10 @@ class SynGameViewModel: MinuteurHelper{
         isPaused: Bool? = nil,
         timeExpired: Bool? = nil,
         isScoreUptoDate: Bool? = nil,
-
         alertMessage: String? = nil,
-        dataForRound: SynonymGameDataForOneRound = SynGameViewModel.prepareOneSynGameRound()[0]
     ) {
+        print("init class SGVM")
+        self.level = level
         self.showCorrectLabel = false
         self.showIncorrectChoice = false
         self.selectedItem = nil
@@ -72,17 +76,23 @@ class SynGameViewModel: MinuteurHelper{
         self.showExplanation = false
         self.isPaused = false
         self.alertMessage = nil
-        self.dataForRound = dataForRound
+        self.dataForRound = Self.prepareOneSynGameRound(level: level)[0]
+
         self.showExplanation = false
         self.timerGeneration = 0
         self.duration = 5.0
-        self.tStep = 0.01
-//        self.timeRemainingString = ""
+        self.tStep = 0.1
         self.isScoreUptoDate = true
 
     }
 
-
+    var liveData: [SynonymPair] {
+        if self.level == .easy {
+            return testDataVersion2.filter {$0.level == .easy}
+        } else {
+            return testDataVersion2
+        }
+    }
 
     
     static func prepareSynonyms(synList: [SynonymPair], intrus: SynonymPair)-> SynonymGameDataForOneRound{
@@ -98,9 +108,16 @@ class SynGameViewModel: MinuteurHelper{
             intrusID: intrusID
         )
     }
-    static func prepareOneSynGameRound(data: [SynonymPair]? = nil) -> [SynonymGameDataForOneRound] {
+    static func prepareOneSynGameRound(level: SynonymLevel, data: [SynonymPair]? = nil) -> [SynonymGameDataForOneRound] {
         // get a random target from the enum
-        guard let randomPick = SynonymTarget.allCases.randomElement()
+        let candidates: [SynonymTarget]
+        if level == .easy {
+            candidates = SynonymTarget.allCases.filter {$0.level == .easy}
+        } else {
+            candidates = SynonymTarget.allCases
+        }
+        guard let randomPick = candidates.randomElement()
+//        guard let randomPick = SynonymTarget.allCases.randomElement()
         else { return []}
 
         let inputArray: [SynonymPair] = data ?? testDataVersion2
@@ -159,21 +176,26 @@ class SynGameViewModel: MinuteurHelper{
             intrusSyns = testDataVersion2.filter {$0.syn == intrus.synPair.syn}
         }
         var sentence = formatWordsForExplanation(groupItems.map(\.word))
+        
+        // build first part of sentence : describe the target group
         if intrus.synPair.pos == .nom {
             sentence += AttributedString(" sont des types de ")
             sentence += bold(groupGeneric)
         } else {
             sentence += AttributedString(" sont synonymes ")
         }
+        
+        // conjunction to join first part of sent with second
         sentence += AttributedString(" alors que ")
         sentence += bold(intrus.synPair.form)
 
+        // build second part of sentence : describe the intruder
         if intrus.synPair.pos == .nom{
         sentence += AttributedString(" est un type de ")
             sentence += bold(intrus.synPair.syn.rawValue)
         } else {
             sentence += AttributedString(" a pour synonymes ")
-            var synList = formatWordsForExplanation(intrusSyns.map(\.form) )
+            let synList = formatWordsForExplanation(intrusSyns.filter {$0.form != intrus.word}.map(\.form) )
             sentence += synList
         }
         return sentence
@@ -247,9 +269,9 @@ class SynGameViewModel: MinuteurHelper{
     func prepareNextRound(data: [SynonymPair]?)  {
         var newData: [SynonymGameDataForOneRound] = []
         if let data {
-            newData.append(contentsOf: SynGameViewModel.prepareOneSynGameRound(data: data))
+            newData.append(contentsOf: SynGameViewModel.prepareOneSynGameRound(level: level, data: data))
         } else {
-            newData.append(contentsOf: SynGameViewModel.prepareOneSynGameRound())
+            newData.append(contentsOf: SynGameViewModel.prepareOneSynGameRound(level: level))
         }
         
         
@@ -284,5 +306,3 @@ class SynGameViewModel: MinuteurHelper{
     
 
 }
-
-

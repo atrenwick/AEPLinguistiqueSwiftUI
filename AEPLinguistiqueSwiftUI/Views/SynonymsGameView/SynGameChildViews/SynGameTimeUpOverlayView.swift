@@ -14,7 +14,7 @@ struct SynGameTimeUpOverlayView: View{
             Image(systemName: "stopwatch")
                 .font(.system(size: 36))
                 .foregroundStyle(.gray)
-            Text("Time up !")
+            Text("Temps écoulé !")
                 .font(.system(size: 24))
                 .padding(.top, 20)
         }
