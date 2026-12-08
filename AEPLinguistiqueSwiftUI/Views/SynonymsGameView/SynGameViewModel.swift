@@ -81,7 +81,7 @@ class SynGameViewModel: MinuteurHelper{
         self.showExplanation = false
         self.timerGeneration = 0
         self.duration = 5.0
-        self.tStep = 0.1
+        self.tStep = 0.01
         self.isScoreUptoDate = true
 
     }

@@ -24,7 +24,6 @@ struct SynGameLauncherView: View{
                             Button{
                                 sgvm = SynGameViewModel(level: level)
                             } label: {
-                                
                                 Text(level.displayName)
                                     .fontWeight(.bold)
                                     .font(.system(size: 36))
@@ -36,7 +35,6 @@ struct SynGameLauncherView: View{
                             .padding(.horizontal, 60)
                             .tint(.violet100)
                         }
-                        
                 }
             }
         }

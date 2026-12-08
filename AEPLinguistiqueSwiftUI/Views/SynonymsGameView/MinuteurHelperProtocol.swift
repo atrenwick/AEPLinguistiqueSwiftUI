@@ -26,7 +26,7 @@ extension MinuteurHelper{
     var timeRemainingString: String {
         let tidyValue = tRemaining > 0 ? tRemaining : 0
         return Duration.seconds(tidyValue).formatted(
-            .units(allowed: [.seconds], width: .narrow, fractionalPart: .show(length: 2))
+            .units(allowed: [.seconds], width: .narrow, fractionalPart: .show(length: 3))
         )
     }
     //
@@ -54,7 +54,6 @@ extension MinuteurHelper{
         let percentRemaining = 100 - newPercentComplete
         currentPercentage = percentRemaining.rounded()
     }
-
     
     func runTimer(_ duration: Int){
         stopTimer() // stop a timer if one is running
@@ -83,12 +82,10 @@ extension MinuteurHelper{
     func stopTimer(){
         print("Killing timer task")
         timerTask?.cancel()
-
     }
 
     //done
     func waitToHideTimeup() async {
-        
         do {
             try await Task.sleep(for: .seconds(2))
             showTimeup = false
@@ -105,5 +102,4 @@ extension MinuteurHelper{
             return 10
         }
     }
-
 }

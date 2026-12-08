@@ -16,11 +16,9 @@ struct MinuteurProgressView: View {
     
     var body: some View {
         if let vm = (sgvm as (any MinuteurHelper)?) ?? mfvm{
-        
-        
-        
-        VStack{
-            // main stack of superposed Circles and timer
+
+            VStack{
+                // main stack of superposed Circles and timer
             ZStack{
                 Group{
                     GeometryReader { geometry in
@@ -38,7 +36,6 @@ struct MinuteurProgressView: View {
                     .offset(x: 0, y:(15 + 50 - timerVoffset))
                 Text(vm.timeRemainingString)
                     .font(.system(size: 12)) // orig= 36
-//                    .foregroundStyle(.black)
                     .fontWeight(.semibold)
                     .offset(x: 0, y:0) // orig = -520
             }
@@ -48,6 +45,8 @@ struct MinuteurProgressView: View {
             )
         }
         .onChange(of: vm.readtRemaining()){
+            print("\(vm.tStep) :: \(vm.readtRemaining())")
+            
             withAnimation(.linear(duration: TimeInterval(vm.tStep))){
                 vm.updatePercentage()
             }
