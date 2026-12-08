@@ -15,93 +15,123 @@ struct FlashcardResultView: View {
     let restartSession: () -> Void
 
     var body: some View {
-
-        VStack(spacing: 16) {
-
-            // Titre du bilan
-            HStack(spacing: 12) {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 32))
-                    .foregroundStyle(.jade100)
-
-                Text("Session terminée !")
-                    .font(.title2)
-                    .fontWeight(.bold)
-            }
-
-            // Résultats
-            HStack(spacing: 32) {
-
-                VStack(spacing: 8) {
-                    Text("\(knownWordsCount)")
-                        .font(.largeTitle)
+        ZStack (alignment: .top) {
+            Color(.systemGray6)
+            .ignoresSafeArea()
+            VStack(spacing: 24) {
+               
+                // Titre du bilan
+                HStack(spacing: 12) {
+                    
+                    Image(systemName: "checkmark.circle.fill")
+                          .font(.system(size: 44))
+                          .foregroundStyle(.jade100)
+                    
+                    Text("Session terminée !")
+                        .font(.title)
                         .fontWeight(.bold)
-
-                    Text("Mots connus")
-                        .font(.subheadline)
+                        .foregroundStyle(.navy100)
                 }
-                .foregroundStyle(.jade100)
+                .padding(.top, 16)
+                
+                // Résultats
+                HStack(spacing: 16) {
 
-                VStack(spacing: 8) {
-                    Text("\(reviewWordsCount)")
-                        .font(.largeTitle)
-                        .fontWeight(.bold)
+                    // Mots connus
+                    VStack(spacing: 8) {
+                        Text("\(knownWordsCount)")
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                            .foregroundStyle(.violet100)
 
-                    Text("À réviser")
-                        .font(.subheadline)
-                }
-                .foregroundStyle(.red)
-            }
-
-            Divider()
-
-            // Liste des mots à réviser
-            if !wordsToReview.isEmpty {
-
-                VStack(alignment: .leading, spacing: 8) {
-
-                    Text("Mots à réviser")
-                        .font(.headline)
-                        .padding(.bottom, 4)
-
-                    ForEach(wordsToReview) { word in
-                        Text("• \(word.formeDico)")
-                            .font(.title3)
+                        Text("Mots connus")
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                            .foregroundStyle(.navy100)
                     }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
+                    .background(
+                        .fauxBlanc100,
+                        in: RoundedRectangle(cornerRadius: 16)
+                    )
+
+                    // Mots à réviser
+                    VStack(spacing: 8) {
+                        Text("\(reviewWordsCount)")
+                            .font(.largeTitle)
+                            .fontWeight(.bold)
+                            .foregroundStyle(.red)
+
+                        Text("À réviser")
+                            .font(.subheadline)
+                            .fontWeight(.medium)
+                            .foregroundStyle(.navy100)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 20)
+                    .background(
+                        .fauxBlanc100,
+                        in: RoundedRectangle(cornerRadius: 16)
+                    )
+                }.padding(.horizontal, 16)
+                
+                Divider()
+                
+                // Liste des mots à réviser
+                if !wordsToReview.isEmpty {
+                    
+                    VStack(alignment: .leading, spacing: 8) {
+                        
+                        Text("À réviser")
+                            .font(.title)
+                            .fontWeight(.semibold)
+                            .foregroundStyle(.violet100)
+                            .padding(.bottom, 4)
+                        
+                        ForEach(wordsToReview) { word in
+                            Text("\(word.formeDico)")
+                                .font(.title2)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 90)
+                    
+                } else {
+                    
+                    Text("Bravo ! Aucun mot à réviser.")
+                        .font(.headline)
+                        .foregroundStyle(.jade100)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
-            } else {
-
-                Text("Bravo ! Aucun mot à réviser.")
-                    .font(.headline)
-                    .foregroundStyle(.jade100)
-            }
-
-            Spacer(minLength: 0)
-
-            // Bouton nouvelle session
-            Button {
-                restartSession()
-            } label: {
-                HStack(spacing: 8) {
-                    Image(systemName: "arrow.clockwise")
-                    Text("Nouvelle session")
+                
+                Spacer(minLength: 0)
+                Divider()
+                
+                // Bouton nouvelle session
+                Button {
+                    restartSession()
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "arrow.clockwise")
+                        Text("Nouvelle session")
+                    }
+                    .fontWeight(.semibold)
+                    
+                    .foregroundStyle(.violet100)
+                    .fontWeight(.semibold)
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 14)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12)
+                            .stroke(.violet100, lineWidth: 1.5)
+                    )
                 }
-                .fontWeight(.semibold)
-                .foregroundStyle(.jade100)
-                .padding(.horizontal, 24)
-                .padding(.vertical, 14)
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12)
-                        .stroke(.jade100, lineWidth: 1.5)
-                )
             }
+            .padding(.horizontal, 4)
+            .padding(.bottom, 24)
+            .frame(maxWidth: .infinity)
+            
         }
-        .padding(.vertical, 16)
-        .padding(.horizontal, 16)
-        .frame(maxWidth: .infinity)
-        .frame(height: 470)
     }
 }
 

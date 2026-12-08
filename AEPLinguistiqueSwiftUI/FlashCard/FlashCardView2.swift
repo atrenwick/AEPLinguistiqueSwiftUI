@@ -198,40 +198,35 @@ struct FlashcardView2: View {
                             }
                     )
                 }
+                // Indications de swipe
+                if !viewModel.isSessionFinished {
+                    HStack {
+                        Label("À réviser", systemImage: "arrow.left")
+                            .foregroundStyle(.red)
+
+                        Spacer()
+
+                        HStack(spacing: 6) {
+                            Text("Je connais")
+                            Image(systemName: "arrow.right")
+                        }
+                        .foregroundStyle(.jade100)
+                    }
+                    .font(.subheadline)
+                    .fontWeight(.semibold)
+                    .padding(.top, 16)
+                }
             }
             .padding(.horizontal, 24)
             .frame(maxHeight: .infinity, alignment: .top)
         }
-        .navigationTitle("Flashcards")
+        .navigationTitle(viewModel.isSessionFinished ? "Bilan" : "Flashcards")
+        .toolbarTitleDisplayMode(.inline)
     }
 }
 
 #Preview {
-    TabView {
-
-        Tab("Tableau de bord", systemImage: "gauge") {
-            NavigationStack {
-                FlashcardView2()
-            }
-        }
-
-        Tab("Jeux", systemImage: "gamecontroller") {
-            NavigationStack {
-                FlashcardView2()
-            }
-        }
-
-        Tab("Recherche", systemImage: "magnifyingglass") {
-            NavigationStack {
-                FlashcardView2()
-            }
-        }
-
-        Tab("Paramètres", systemImage: "gear") {
-            NavigationStack {
-                FlashcardView2()
-            }
-        }
+    NavigationStack {
+        FlashcardView2()
     }
-    .tint(.green)
 }
