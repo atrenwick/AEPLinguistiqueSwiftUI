@@ -10,6 +10,7 @@ import Foundation
 
 @Observable
 class MorphoForgeViewModel: MinuteurHelper {
+    
     var timerTask: Task<Void, Never>?
     
     
@@ -40,7 +41,6 @@ class MorphoForgeViewModel: MinuteurHelper {
         isPaused: Bool? = nil,
         timeExpired: Bool? = nil,
         alertMessage: String? = nil,
-
     ) {
         self.cgfFraction = .zero
         self.currentScore = 0
@@ -52,7 +52,6 @@ class MorphoForgeViewModel: MinuteurHelper {
         self.timeExpired = false
         self.isPaused = false
         self.alertMessage = nil
-        self.isScoreUptoDate = true
     }
     
 }
