@@ -12,7 +12,7 @@ import Foundation
 class MotClass: Identifiable {
     let id = UUID()
 
-    // Forme ditionnaire = mot de base
+    // Forme dictionnaire = mot de base
     var formeDico: String
     
     // Radical à afficher dans MotDetail
@@ -36,7 +36,7 @@ class MotClass: Identifiable {
     // Définition, dans le cas où plusieurs définitions
     var definitions: [String]
 
-    // Array pour les mots apparantés français
+    // Array pour les mots apparentés français
     var motsApparentesFR: [MotClass] = []
 
     // Array pour les synonymes
@@ -45,7 +45,7 @@ class MotClass: Identifiable {
     // Array pour les antonymes
     var antonymes: [MotClass] = []
 
-    // Array pour les mots apparantés étrangés
+    // Array pour les mots apparentés étrangers
     var motsApparentesWO: [String] = []
 
     // Note pour infos qui rentrent pas dans les variables au-dessus
@@ -56,6 +56,15 @@ class MotClass: Identifiable {
 
     // Bool pour intégrer à la liste d'apprentissage de l'user
     var isStudying: Bool = false
+
+    // Transcription phonétique (API)
+    var phonetique: String? = nil
+
+    // Thème ou catégorie sémantique (ex. "Nature et environnement", "Chapeau")
+    var categorie: String? = nil
+
+    // Niveau de difficulté pour les mini-jeux
+    var niveau: SynonymLevel? = nil
     
     // Score d'apprentissage du mot + Bool (>= 3, le mot est appris)
     var correctAnswersCount: Int = 0
@@ -76,7 +85,10 @@ class MotClass: Identifiable {
         motsApparentesWO: [String] = [],
         note: String = "",
         exemples: [String] = [],
-        isStudying: Bool = false
+        isStudying: Bool = false,
+        phonetique: String? = nil,
+        categorie: String? = nil,
+        niveau: SynonymLevel? = nil
     ) {
         self.formeDico = formeDico
         self.radical = radical
@@ -93,6 +105,9 @@ class MotClass: Identifiable {
         self.note = note
         self.exemples = exemples
         self.isStudying = isStudying
+        self.phonetique = phonetique
+        self.categorie = categorie
+        self.niveau = niveau
     }
 }
 
@@ -128,7 +143,10 @@ class NomClass: MotClass, Pluriel {
         exemples: [String] = [],
         isStudying: Bool = false,
         genre: GenreEnum,
-        formePlu: String
+        formePlu: String,
+        phonetique: String? = nil,
+        categorie: String? = nil,
+        niveau: SynonymLevel? = nil
     ) {
         self.genre = genre
         self.formePlu = formePlu
@@ -147,7 +165,10 @@ class NomClass: MotClass, Pluriel {
             motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
-            isStudying: isStudying
+            isStudying: isStudying,
+            phonetique: phonetique,
+            categorie: categorie,
+            niveau: niveau
         )
     }
 }
@@ -176,7 +197,10 @@ class AdjectifClass: MotClass, Pluriel {
         isStudying: Bool = false,
         formePlu: String,
         formeFem: String,
-        formeFemPlu: String
+        formeFemPlu: String,
+        phonetique: String? = nil,
+        categorie: String? = nil,
+        niveau: SynonymLevel? = nil
     ) {
         self.formePlu = formePlu
         self.formeFem = formeFem
@@ -196,7 +220,10 @@ class AdjectifClass: MotClass, Pluriel {
             motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
-            isStudying: isStudying
+            isStudying: isStudying,
+            phonetique: phonetique,
+            categorie: categorie,
+            niveau: niveau
         )
     }
 }
@@ -219,7 +246,10 @@ class VerbeClass: MotClass {
         note: String = "",
         exemples: [String] = [],
         isStudying: Bool = false,
-        groupe: GroupeVerbalEnum
+        groupe: GroupeVerbalEnum,
+        phonetique: String? = nil,
+        categorie: String? = nil,
+        niveau: SynonymLevel? = nil
     ) {
         self.groupe = groupe
         super.init(
@@ -237,7 +267,10 @@ class VerbeClass: MotClass {
             motsApparentesWO: motsApparentesWO,
             note: note,
             exemples: exemples,
-            isStudying: isStudying
+            isStudying: isStudying,
+            phonetique: phonetique,
+            categorie: categorie,
+            niveau: niveau
         )
     }
 }
