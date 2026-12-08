@@ -28,7 +28,7 @@ struct MainTabView: View {
     var body: some View {
         TabView(selection: $selectedTab) {
             Tab(
-                "Tableau de bord",
+                "Dashboard",
                 systemImage: "gauge",
                 value: AppTab.dashboard
             ) {
