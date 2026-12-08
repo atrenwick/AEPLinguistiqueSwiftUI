@@ -19,7 +19,7 @@ struct FlashcardFrontView: View {
 
     let flipCard: () -> Void
     
-    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 34.0
+    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 40.0
     
     private var hintColor: Color {
         showHint ? .jade100 : .fauxBlanc100
@@ -32,7 +32,7 @@ struct FlashcardFrontView: View {
             HStack {
                 
                 Text(currentWord.partieDiscours.rawValue)
-                    .font(.title2)
+                    .font(.title3)
                     .foregroundStyle(.fauxBlanc100)
                 
                 Spacer()
@@ -50,12 +50,12 @@ struct FlashcardFrontView: View {
             
             
             Text(currentWord.formeDico.isEmpty ? "Mot indisponible" : currentWord.formeDico)
-                .font(.system(size: wordSize, weight: .semibold, design: .serif))
+                .font(.system(size: wordSize, weight: .semibold, design: .default))
                 .fontWeight(.bold)
                 .foregroundStyle(.fauxBlanc100)
             
             Text(flashcardPhonetics[currentWord.formeDico] ?? " ")
-                .font(.title2)
+                .font(.title3)
                 .foregroundStyle(.fauxBlanc100)
                 .opacity(showPhonetics ? 1 : 0)
                 .accessibilityHidden(!showPhonetics)
@@ -92,7 +92,7 @@ struct FlashcardFrontView: View {
                         } label: {
                             HStack(spacing: 8) {
                                 Image(systemName: "lightbulb")
-                                Text("Voir l’indice")
+                                Text("indice")
                             }
                             .foregroundStyle(.fauxBlanc100)
                             .font(.title2)
@@ -106,7 +106,7 @@ struct FlashcardFrontView: View {
             }
             .padding(.vertical, 24)
             .padding(.horizontal, 12)
-            .frame(maxWidth: .infinity, minHeight: 160, alignment: .center)
+            .frame(maxWidth: .infinity, minHeight: 130, alignment: .center)
             .background(
                 .fauxBlanc100.opacity(0.2),
                 in: RoundedRectangle(cornerRadius: 12)
@@ -122,7 +122,7 @@ struct FlashcardFrontView: View {
 
             HStack(spacing: 8) {
                 Image(systemName: "hand.tap.fill")
-                Text("2 fois pour voir le verso")
+                Text("2 taps · retourner")
             }
             
             .font(.title3)
@@ -133,11 +133,11 @@ struct FlashcardFrontView: View {
             
         } //Fin vignette
         
-        .padding(.top, 12)
+        .padding(.top, 16)
         .padding(.bottom, 32)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
-        .frame(height: 470, alignment: .top)
+        .frame(height: 440, alignment: .top)
         
         // Fond dégradé
         .background {

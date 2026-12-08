@@ -16,7 +16,7 @@ struct SettingsView: View {
     @State private var remindersEnabled = false
     @State private var vibrationEnabled = true
     @AppStorage("showPhonetics") private var showPhonetics = true
-    
+    @State private var showAbout = false
     
     var body: some View {
         ZStack{
@@ -131,16 +131,22 @@ struct SettingsView: View {
                         .fontWeight(.semibold)
                         .foregroundStyle(.violet100)
                     
-                    HStack{
-                        Image(systemName:"info.circle" )
-                            .font(.system(size: 20))
-                              .frame(width: 28)
-                        Text("À propos")
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .font(.system(size: 14))
-                            .foregroundStyle(.violet100)
+                    Button {
+                        showAbout = true
+                    } label: {
+                        HStack {
+                            Image(systemName: "info.circle")
+                                .font(.system(size: 20))
+                                .frame(width: 28)
+                            Text("À propos")
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 14))
+                                .foregroundStyle(.violet100)
+                        }
+                        .contentShape(Rectangle())
                     }
+                    .buttonStyle(.plain)
                     Divider()
                     HStack{
                         Image(systemName:"square.stack" )
@@ -165,6 +171,10 @@ struct SettingsView: View {
     }// Fin du ZStack
         .navigationTitle("Paramètres")
         .navigationBarTitleDisplayMode(.large)
+        .sheet(isPresented: $showAbout) {
+            AboutView()
+                .presentationDragIndicator(.visible)
+        }
     
 }
 }
@@ -177,32 +187,27 @@ struct SettingsView: View {
 }
 
 
-#Preview {
-    TabView {
+#Preview("Avec TabBar") {
+    TabView(selection: .constant(3)) {
 
-        Tab("Tableau de bord", systemImage: "gauge") {
-            NavigationStack {
-                FlashcardView2()
-            }
+        Tab("Tableau de bord", systemImage: "gauge", value: 0) {
+            FlashcardView2()
         }
 
-        Tab("Jeux", systemImage: "gamecontroller") {
-            NavigationStack {
-                FlashcardView2()
-            }
+        Tab("Jeux", systemImage: "gamecontroller", value: 1) {
+            FlashcardView2()
         }
 
-        Tab("Recherche", systemImage: "magnifyingglass") {
-            NavigationStack {
-                FlashcardView2()
-            }
+        Tab("Recherche", systemImage: "magnifyingglass", value: 2) {
+            FlashcardView2()
         }
 
-        Tab("Paramètres", systemImage: "gear") {
+        Tab("Paramètres", systemImage: "gear", value: 3) {
             NavigationStack {
-                FlashcardView2()
+                SettingsView()
             }
         }
     }
-    .tint(.green)
+    .tint(.jade100)
 }
+

@@ -14,7 +14,7 @@ struct FlashcardBackView: View {
     let playAudio: () -> Void
     @AppStorage("showPhonetics") private var showPhonetics = true
 
-    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 34.0
+    @ScaledMetric(relativeTo: .largeTitle) private var wordSize = 40.0
 
     var body: some View {
 
@@ -25,7 +25,7 @@ struct FlashcardBackView: View {
             HStack {
                 
                 Text(currentWord.partieDiscours.rawValue)
-                    .font(.title2)
+                    .font(.title3)
                     .foregroundStyle(.fauxBlanc100)
                 
                 Spacer()
@@ -44,7 +44,7 @@ struct FlashcardBackView: View {
                 .font(.system(
                     size: wordSize,
                     weight: .semibold,
-                    design: .serif
+                    design: .default
                 ))
                 .fontWeight(.bold)
                 .foregroundStyle(.fauxBlanc100)
@@ -52,7 +52,7 @@ struct FlashcardBackView: View {
             // Phonétique
             
             Text(flashcardPhonetics[currentWord.formeDico] ?? " ")
-                .font(.title2)
+                .font(.title3)
                 .foregroundStyle(.fauxBlanc100)
                 .opacity(showPhonetics ? 1 : 0)
                 .accessibilityHidden(!showPhonetics)
@@ -68,22 +68,27 @@ struct FlashcardBackView: View {
                   
                     .fontWeight(.semibold)
                     .tracking(1)
-                    .foregroundStyle(.jade100)
+                    .foregroundStyle(.violet100)
                 
                 Text(currentWord.definitions.first ?? "")
                    
                     .fontWeight(.medium)
                     .foregroundStyle(.navy100)
                     .lineLimit(nil)
+                    .lineSpacing(-2)
                     .fixedSize(horizontal: false, vertical: true)
                     .layoutPriority(1)
+                    .frame(maxWidth: .infinity, alignment: .leading)
             }
-             .padding(.vertical, 8)
+             .padding(.vertical, 12)
             .padding(.horizontal, 12)
             .font(.title2)
             .fontWeight(.bold)
-            .frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
+            .frame(maxWidth: .infinity, minHeight: 130, alignment: .leading)
             
+          
+          
+           
             
             // Background de l'encart de définition
             .background(
@@ -92,13 +97,13 @@ struct FlashcardBackView: View {
             )
             .overlay(
                 RoundedRectangle(cornerRadius: 12)
-                    .stroke(.fauxBlanc100.opacity(0.6), lineWidth: 0.6)
+                    .stroke(.fauxBlanc100.opacity(0.35), lineWidth: 0.6)
             )
             .compositingGroup()
-            .shadow(   color: .fauxBlanc100.opacity(0.80),
-                       radius: 5,
+            .shadow(   color: .fauxBlanc100.opacity(0.5),
+                       radius: 3,
                        x: 0,
-                       y: 3)
+                       y: 2)
             
             // Exemple
             
@@ -106,29 +111,30 @@ struct FlashcardBackView: View {
                 
                 Text("Exemple")
                     .font(.title2)
-                    .fontWeight(.semibold)
-                    .tracking(2)
-                    .foregroundStyle(.jade100)
+                    .fontWeight(.bold)
+                    .tracking(1)
+                    .foregroundStyle(.fauxBlanc100)
                 
                 Text(currentWord.exemples.first ?? "Aucun exemple disponible.")
                     .font(.title2)
                     .foregroundStyle(.fauxBlanc100)
                     .lineLimit(nil)
+                    .lineSpacing(-2)
                     .fixedSize(horizontal: false, vertical: true)
                     .layoutPriority(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 16)
+            .padding(.horizontal, 12)
             .padding(.top, 8)
             
             
         } //Fin de la vignette
         
-        .padding(.top, 12)
+        .padding(.top, 16)
         .padding(.bottom, 32)
         .padding(.horizontal, 16)
         .frame(maxWidth: .infinity)
-        .frame(height: 470, alignment: .top)
+        .frame(height: 440, alignment: .top)
         
         
       
