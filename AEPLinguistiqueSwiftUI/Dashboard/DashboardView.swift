@@ -26,13 +26,15 @@ struct DashboardView: View {
                         DashboardHeaderView(avatarName: userProfile.avatarName, userName: userProfile.userName, streakDays: userProfile.streakDays)
                         .padding(.top, 8)
                         
-                        WordOfTheDayCardView(
-                            word: viewModel.stats.wordOfTheDay,
-                            morphemes: viewModel.stats.morphemes,
-                            onExploreTap: {
-                                viewModel.showOriginAlert = true
-                            }
-                        )
+//                        WordOfTheDayCardView(
+//                            word: viewModel.stats.wordOfTheDay,
+//                            morphemes: viewModel.stats.morphemes,
+//                            onExploreTap: {
+//                                viewModel.showOriginAlert = true
+//                            }
+//                        )
+                        
+                        MotDuJourCardView(mot: SampleData.indescriptible)
                         
                         userStatistics
                         
