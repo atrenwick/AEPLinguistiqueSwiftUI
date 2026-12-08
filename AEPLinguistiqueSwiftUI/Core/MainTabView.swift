@@ -4,10 +4,11 @@
 //
 //  Created by genia on 2026-12-04.
 //
+// Polished by RC on 2026-12-08
 
 import SwiftUI
 
-import SwiftUI
+// MARK: - Tab Type
 
 enum AppTab: Hashable {
     case dashboard
@@ -17,27 +18,39 @@ enum AppTab: Hashable {
 }
 
 struct MainTabView: View {
+
+    // MARK: - Properties
+
     @State private var selectedTab: AppTab = .dashboard
-    
+
+    // MARK: - Body
+
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab("Tableau de bord", systemImage: "gauge", value: AppTab.dashboard) {
+            Tab(
+                "Tableau de bord",
+                systemImage: "gauge",
+                value: AppTab.dashboard
+            ) {
                 DashboardView()
             }
-            
+
             Tab("Jeux", systemImage: "gamecontroller", value: AppTab.games) {
                 GamesListView()
             }
-            
-            Tab("Recherche", systemImage: "magnifyingglass", value: AppTab.dictionary) {
+
+            Tab(
+                "Recherche",
+                systemImage: "magnifyingglass",
+                value: AppTab.dictionary
+            ) {
                 DictionnaireView()
             }
-            
+
             Tab("Paramètres", systemImage: "gear", value: AppTab.settings) {
                 SettingsView()
             }
         }
-//        .tint(.bleuIndigo100)
     }
 }
 

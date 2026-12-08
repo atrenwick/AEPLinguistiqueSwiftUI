@@ -20,10 +20,6 @@ struct DictionnaireView: View {
 
         NavigationStack {
 
-            // TODO: Enlever Zstack + couleur après installation TabView
-            ZStack {
-                Color.fauxBlanc100.ignoresSafeArea()
-
                 VStack {
                     DicoPickerView(
                         pickerValue: $dvm.pickerValue,
@@ -43,7 +39,6 @@ struct DictionnaireView: View {
                 .padding(.horizontal)
                 .navigationTitle("Recherche")
                 .searchable(text: $dvm.searchedString, prompt: "Rechercher")
-            }
         }
     }
     
