@@ -11,29 +11,17 @@ import SwiftUI
 struct DicoPickerView: View {
 
     @Binding var pickerValue: DictionnaireFilter
-    @Binding var isToggleSelected: Bool
 
     var body: some View {
 
-        VStack {
-            HStack {
-                Text("Mots / Racines")
-                Spacer()
-                Picker("", selection: $pickerValue) {
-                    ForEach(DictionnaireFilter.allCases) { filter in
-                        Text(filter.rawValue)
-                    }
+        HStack {
+            Text("Mots / Racines")
+            Spacer()
+            Picker("", selection: $pickerValue) {
+                ForEach(DictionnaireFilter.allCases) { filter in
+                    Text(filter.rawValue)
                 }
             }
-
-            // TODO: Check if usable
-            //            Divider()
-            //                Toggle(
-            //                    "Afficher concepts proches",
-            //                    isOn: $isToggleSelected
-            //                )
-            //                .tint(.jade100)
-
         }
         .padding()
         .background(.white)
@@ -49,7 +37,6 @@ struct DicoPickerView: View {
 
 #Preview {
     DicoPickerView(
-        pickerValue: .constant(.totalite),
-        isToggleSelected: .constant(true)
+        pickerValue: .constant(.totalite)
     )
 }

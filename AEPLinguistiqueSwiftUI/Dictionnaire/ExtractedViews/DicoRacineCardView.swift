@@ -25,6 +25,7 @@ struct DicoRacineCardView: View {
             Spacer()
             
             Image(systemName: "chevron.right")
+                .hidden() // Could not link it to child view
         }
         .foregroundStyle(Color.violet100)
         .padding()

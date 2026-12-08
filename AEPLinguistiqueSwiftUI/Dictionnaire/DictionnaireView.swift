@@ -11,40 +11,38 @@ import SwiftUI
 struct DictionnaireView: View {
 
     // MARK: - Properties
-    
+
     @State private var dvm = DictionnaireViewModel()
 
     // MARK: - Body
-    
+
     var body: some View {
 
         NavigationStack {
 
-                VStack {
-                    DicoPickerView(
-                        pickerValue: $dvm.pickerValue,
-                        isToggleSelected: $dvm.isToggleSelected
-                    )
-                    .padding(.vertical)
+            VStack {
+                DicoPickerView(
+                    pickerValue: $dvm.pickerValue
+                )
+                .padding(.vertical)
 
-                    if let state = dvm.unavailableState {
-                        DicoUnavailableView(searchState: state)
-                    } else {
-                        resultsList
-                    }
-
-                    Spacer()
-
+                if let state = dvm.unavailableState {
+                    DicoUnavailableView(searchState: state)
+                } else {
+                    resultsList
                 }
-                .padding(.horizontal)
-                .navigationTitle("Recherche")
-                .searchable(text: $dvm.searchedString, prompt: "Rechercher")
+
+                Spacer()
+
+            }
+            .padding(.horizontal)
+            .navigationTitle("Recherche")
+            .searchable(text: $dvm.searchedString, prompt: "Rechercher")
         }
     }
-    
-    
+
     // MARK: - Subviews
-    
+
     private var resultsList: some View {
         ScrollView {
             LazyVStack {
@@ -63,7 +61,7 @@ struct DictionnaireView: View {
                             )
                         }
                     case .racine(let racine):
-                        
+
                         // TODO: Add link here
                         DicoRacineCardView(
                             racine: racine
@@ -74,8 +72,6 @@ struct DictionnaireView: View {
         }
     }
 }
-
-
 
 #Preview {
     DictionnaireView()

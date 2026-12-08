@@ -40,9 +40,6 @@ final class DictionnaireViewModel {
     var pickerValue: DictionnaireFilter = .totalite
     var searchedString: String = ""
     
-    // TODO: Check is usable
-    var isToggleSelected: Bool = false
-
     // MARK: - Computed Properties
 
     private var trimmedSearch: String {
