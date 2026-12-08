@@ -11,11 +11,24 @@ import Foundation
 // MARK: - Section Type
 
 enum MotDetailSection: String, Identifiable {
-    case prefixes = "arrow.backward.to.line"
-    case radical = "target"
-    case suffixes = "arrow.forward.to.line"
+    case prefixes = "préfixe"
+    case radical = "base"
+    case suffixes = "suffixe"
 
     var id: Self { self }
+
+    var logo: String {
+        switch self {
+        case .prefixes:
+            return "arrow.backward.to.line"
+
+        case .radical:
+            return "target"
+
+        case .suffixes:
+            return "arrow.forward.to.line"
+        }
+    }
 }
 
 @Observable

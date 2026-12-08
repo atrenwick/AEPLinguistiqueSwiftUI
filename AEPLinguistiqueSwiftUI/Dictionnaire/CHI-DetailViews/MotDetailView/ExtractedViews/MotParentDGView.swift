@@ -4,6 +4,7 @@
 //
 //  Created by Apprenant 26 on 04/12/2026.
 //
+// ROMAIN CONFRERE
 
 import SwiftUI
 
@@ -31,15 +32,14 @@ struct MotParentDGView: View {
                 NavigationLink {
                     MotDetailView(mot: mot)
                 } label: {
-                    Image(systemName: "sparkle.magnifyingglass")
-                        .bold()
-                        .foregroundStyle(.jade100)
-                        .padding(.top)
+                    HStack{
+                        Image(systemName: "sparkle.magnifyingglass")
+                        Text("Aller à la définition")
+                    }
+                    .bold()
+                    .foregroundStyle(.jade100)
+                    .padding(.top)
                 }
-                
-                
-                
-                
                 
             } label: {
                 Text(mot.formeDico)
@@ -51,9 +51,9 @@ struct MotParentDGView: View {
             .clipShape(RoundedRectangle(cornerRadius: 15))
             .shadow(
                 color: .black.opacity(0.15),
-                radius: CGFloat(15),
-                x: CGFloat(5),
-                y: CGFloat(5)
+                radius: 15,
+                x: 5,
+                y: 5
             )
             .frame(width: 300)
             
@@ -61,5 +61,5 @@ struct MotParentDGView: View {
 }
 
 #Preview {
-    MotParentDGView(mot: SampleData.colorer, partieDiscours: "blabla")
+    MotParentDGView(mot: SampleData.colorer, partieDiscours: "verbe 1er groupe")
 }

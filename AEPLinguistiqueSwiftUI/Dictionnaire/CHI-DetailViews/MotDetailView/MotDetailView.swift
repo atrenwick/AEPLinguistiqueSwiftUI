@@ -56,7 +56,7 @@ struct MotDetailView: View {
         }
         .safeAreaPadding(.bottom, 24)
         .navigationTitle(mdvm.mot.formeDico)
-        .toolbarTitleDisplayMode(.inline)
+        .toolbarTitleDisplayMode(.large)
     }
     
     
@@ -70,10 +70,11 @@ struct MotDetailView: View {
                 mot: mdvm.mot,
                 selectedSection: mdvm.selectedSection
             )
+            .padding(.vertical)
 
             Picker("", selection: $mdvm.selectedSection) {
                 ForEach(mdvm.availableSections) { section in
-                    Image(systemName: section.rawValue)
+                    Text(section.rawValue.capitalized)
                 }
             }.pickerStyle(.segmented)
 
@@ -115,7 +116,7 @@ struct MotDetailView: View {
     }
     
     private var downArrow: some View {
-        Image(systemName: "arrow.down")
+        Image(systemName: "guidepoint.vertical")
             .foregroundStyle(.gray.opacity(0.7))
             .padding(.vertical, 10)
     }
@@ -123,7 +124,7 @@ struct MotDetailView: View {
 
 #Preview {
     NavigationStack {
-        MotDetailView(mot: SampleData.mecontentement)
+        MotDetailView(mot: SampleData.coloriage)
             .background(.fauxBlanc100)
     }
 }

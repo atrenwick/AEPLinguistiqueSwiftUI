@@ -37,10 +37,10 @@ enum ContentUnavailableDisplay {
         switch self {
         case .noSearch:
             return
-                "Saisissez un mot ou une racine dans la barre ci-dessus pour lancer la recherche."
+                "Saisis un mot ou une racine dans la barre ci-dessus pour lancer la recherche."
 
         case .noMatch:
-            return "Désolé, aucun mot ne semble correspondre à votre recherche."
+            return "Désolé, aucun mot ne semble correspondre à ta recherche."
         }
     }
 }

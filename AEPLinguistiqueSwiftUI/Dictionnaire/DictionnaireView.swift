@@ -42,7 +42,7 @@ struct DictionnaireView: View {
                 }
                 .padding(.horizontal)
                 .navigationTitle("Recherche")
-                .searchable(text: $dvm.searchedString)
+                .searchable(text: $dvm.searchedString, prompt: "Rechercher")
             }
         }
     }

@@ -37,7 +37,7 @@ struct MainTabView: View {
                 SettingsView()
             }
         }
-        .tint(.bleuIndigo100)
+//        .tint(.bleuIndigo100)
     }
 }
 
