@@ -22,7 +22,7 @@ struct MorphoForgeGameViewInfoBarView: View {
             /// afficher le nombre de réponss correctes consecutives
             VStack{
                 Text(String(mfvm.currentStreak))
-                Text("Streak")
+                Text("Séries")
             }
             Spacer()
             MinuteurProgressView(timerVoffset: timerVoffset)

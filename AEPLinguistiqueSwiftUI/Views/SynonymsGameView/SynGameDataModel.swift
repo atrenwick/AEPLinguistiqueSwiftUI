@@ -54,6 +54,15 @@ enum SynonymLevel: String, Identifiable, CaseIterable{
     var id: Self {self}
     case easy
     case hard
+    
+    var displayName: String {
+        switch self {
+        case .easy:
+            "Facile"
+        case .hard:
+            "Difficile"
+        }
+    }
 }
 
 struct SynonymPair {
@@ -89,29 +98,37 @@ enum SynonymTarget: String, Identifiable, CaseIterable {
     case esoteric = "Récondite"
     case obstinate = "Récalcitrant"
     
+    var level: SynonymLevel {
+        switch self {
+        case .house, .hat, .shoe, .fruit, .crocodylidae : return .easy
+        default: return .hard
+        
+        }
+    }
+    
 }
 
-let testDataArray = [
-    SynonymPair(pos: .nom, level: .easy, form: "Maison", syn: .house),
-    SynonymPair(pos: .nom, level: .easy, form: "Appartement", syn: .house),
-    SynonymPair(pos: .nom, level: .easy, form: "Hôtel", syn: .house),
-
-    SynonymPair(pos: .nom, level: .easy, form: "Képi", syn: .hat),
-    SynonymPair(pos: .nom, level: .easy, form: "Casquette", syn: .hat),
-    SynonymPair(pos: .nom, level: .easy, form: "Haut de forme", syn: .hat),
-
-    SynonymPair(pos: .nom, level: .easy, form: "Chaussure", syn: .shoe),
-    SynonymPair(pos: .nom, level: .easy, form: "Mule", syn: .shoe),
-    SynonymPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe),
-
-    SynonymPair(pos: .nom, level: .easy, form: "Banane", syn: .fruit),
-    SynonymPair(pos: .nom, level: .easy, form: "Melon", syn: .fruit),
-    SynonymPair(pos: .nom, level: .easy, form: "Fraise", syn: .fruit),
-
-    SynonymPair(pos: .nom, level: .easy, form: "Alligator", syn: .crocodylidae),
-    SynonymPair(pos: .nom, level: .easy, form: "Caïman", syn: .crocodylidae),
-    SynonymPair(pos: .nom, level: .easy, form: "Crocodile", syn: .crocodylidae)
-]
+//let testDataArray = [
+//    SynonymPair(pos: .nom, level: .easy, form: "Maison", syn: .house),
+//    SynonymPair(pos: .nom, level: .easy, form: "Appartement", syn: .house),
+//    SynonymPair(pos: .nom, level: .easy, form: "Hôtel", syn: .house),
+//
+//    SynonymPair(pos: .nom, level: .easy, form: "Képi", syn: .hat),
+//    SynonymPair(pos: .nom, level: .easy, form: "Casquette", syn: .hat),
+//    SynonymPair(pos: .nom, level: .easy, form: "Haut de forme", syn: .hat),
+//
+//    SynonymPair(pos: .nom, level: .easy, form: "Chaussure", syn: .shoe),
+//    SynonymPair(pos: .nom, level: .easy, form: "Mule", syn: .shoe),
+//    SynonymPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe),
+//
+//    SynonymPair(pos: .nom, level: .easy, form: "Banane", syn: .fruit),
+//    SynonymPair(pos: .nom, level: .easy, form: "Melon", syn: .fruit),
+//    SynonymPair(pos: .nom, level: .easy, form: "Fraise", syn: .fruit),
+//
+//    SynonymPair(pos: .nom, level: .easy, form: "Alligator", syn: .crocodylidae),
+//    SynonymPair(pos: .nom, level: .easy, form: "Caïman", syn: .crocodylidae),
+//    SynonymPair(pos: .nom, level: .easy, form: "Crocodile", syn: .crocodylidae)
+//]
 
 
 let testDataVersion2 = [

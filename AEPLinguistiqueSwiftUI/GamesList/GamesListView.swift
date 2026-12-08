@@ -119,9 +119,9 @@ struct GamesListView: View {
                 .font(.title2)
                 .foregroundStyle(.navy100)
         case .synonyms:
-            SynonymesView()
+            SynGameLauncherView()
 //            if let round = SynonymGameViewModel.prepareOneSynGameRound().first {
-//                SynonymesView(dataForRound: round)
+//                SynGameMainView(dataForRound: round)
 //            } else {
 //                Text("Synonymes")
 //            }

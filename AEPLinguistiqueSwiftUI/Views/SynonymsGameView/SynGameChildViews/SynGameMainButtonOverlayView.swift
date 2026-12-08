@@ -11,30 +11,47 @@ struct SynGameMainButtonOverlayView: View{
     var body: some View{
         
         switch isCorrect {
-            case true:
-                Image(systemName: "checkmark.seal.fill")
-                    .font(.system(size: 36))
-                    .foregroundStyle(.white)
-                    .padding(4)
-                    .background(Circle().fill(.green))
-                    .overlay(
-                        Circle()
-                            .strokeBorder(.white, lineWidth: 1)
-                    )
-                    .offset(x: -30, y: -8)
-
-            default:
-                Text("X")
-                    .font(.system(size: 48))
-                    .foregroundStyle(.white)
-                    .padding(4)
-                    .background(Circle().fill(.red))
-                    .overlay(
-                        Circle()
-                            .strokeBorder(.white, lineWidth: 1)
-                    )
-                    .offset(x: -30, y: -8)
-
+        case true:
+            Image(systemName: "checkmark.seal.fill")
+                .font(.system(size: 36))
+                .foregroundStyle(.white)
+                .padding(4)
+                .background(Circle().fill(.green))
+                .overlay(
+                    Circle()
+                        .strokeBorder(.white, lineWidth: 1)
+                )
+                .offset(x: -30, y: -8)
+        case false:
+            Image(systemName: "xmark.square")
+                .font(.system(size: 36))
+                .foregroundStyle(.white)
+                .padding(4)
+                .background(RoundedRectangle(cornerRadius: 8).fill(.red))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 8)
+                        .strokeBorder(.white, lineWidth: 1)
+                )
+                .offset(x: -40, y: 0)
+                .frame(width: 30, height: 30)
+            
+            //            default:
+            //                Text("X")
+            //                    .font(.system(size: 48))
+            //                    .foregroundStyle(.white)
+            //                    .padding(4)
+            //                    .background(Circle().fill(.red))
+            //                    .overlay(
+            //                        Circle()
+            //                            .strokeBorder(.white, lineWidth: 1)
+            //                    )
+            //                    .offset(x: -30, y: -8)
+            
         }
+        
     }
+}
+
+#Preview {
+    SynGameMainButtonOverlayView(isCorrect: false) 
 }

@@ -21,12 +21,26 @@ struct SynGameNextButtonView: View {
             print("pairs :: \(pairs.count)")
             print(dbFound)
             print("\(arrayFromAuto.count)")
-            sgvm.prepareNextRound(data: pairs.map {$0.toStruct} )
+            if pairs.count > 0{
+                print("loading from db")
+                sgvm.prepareNextRound(data: pairs.map {$0.toStruct} )}
+            else {
+                print("loading from saved")
+                sgvm.prepareNextRound(data: sgvm.liveData)
+            }
+
+            
         } label: {
-            Text("Next")
+            Text("Suivant")
         }
         .buttonStyle(.borderedProminent)
-        .tint(.green)
+        .tint(.accent)
     }
     
+}
+#Preview{
+    @Previewable @State var sgvmPreview: SynGameViewModel = SynGameViewModel(level: .easy)
+    
+    SynGameNextButtonView().modelContainer(for: PersistedSynonymPair.self, inMemory: true)
+        .environment(sgvmPreview)
 }

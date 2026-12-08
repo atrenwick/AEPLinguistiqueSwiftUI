@@ -14,7 +14,7 @@ protocol MinuteurHelper: AnyObject {
     var duration: TimeInterval {get set }
     var currentPercentage: Double { get set }
     var cgfFraction: CGFloat { get }
-    var timeRemainingString: String { get }
+//    var timeRemainingString: String { get set }
     var timerTask: Task<Void, Never>? {get set }
     var timerGeneration: Int { get set }
     var showTimeup: Bool { get set }

@@ -1,5 +1,5 @@
 //
-//  SynonymesView.swift
+//  SynGameMainView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-11-30.
@@ -14,13 +14,14 @@ enum DataSource: String, Identifiable, CaseIterable {
     case auto
 }
 
-struct SynonymesView: View {
+struct SynGameMainView: View {
 /*
  load from environment cf state when integrated into tab bar
  @Environment(SynonymGameViewModel.self) internal var model
 */
+    @Environment(SynGameViewModel.self) internal var sgvm
     @Environment(\.modelContext) private var dbContext
-    @State var sgvm: SynGameViewModel = SynGameViewModel()
+//    @State var sgvm: SynGameViewModel = SynGameViewModel()
 //    @State var dataForRound: SynonymGameDataForOneRound
     @Query private var pairs: [PersistedSynonymPair]
     var dbFound: Bool { pairs.count > 0 }
@@ -30,13 +31,14 @@ struct SynonymesView: View {
     
     let timerVoffset: CGFloat = CGFloat(65)
     var body: some View {
+        @Bindable var sgvm = sgvm
         NavigationStack{
             ZStack{
-                Color.bleuIndigo100.ignoresSafeArea()
-
+                Color.bleuIndigo15.opacity(0.5).ignoresSafeArea()
                 VStack{
                     //MARK : Main content
                     SynGameInfoBarView(timerVoffset: timerVoffset)
+                        .padding(10)
                     ForEach(sgvm.dataForRound.preparedSyns){prepSyn in
                         SynGameMainButtonView(prepSyn: prepSyn)
                     }
@@ -46,7 +48,7 @@ struct SynonymesView: View {
                 
                 .toolbar{
                     // montrer un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
-                    if !dbFound {
+                    if (!dbFound && !sgvm.demotrue) {
                         ToolbarItem(placement: .topBarLeading){
                             SynGameToolbarLoadDBButtonView()
                         }
@@ -63,6 +65,7 @@ struct SynonymesView: View {
                 }
             }.environment(sgvm)
                 .onAppear {
+//                    SynGameDiffChooserView()
                     sgvm.runTimer(sgvm.getTvalue(data: sgvm.dataForRound))
                 }
             
@@ -81,16 +84,7 @@ struct SynonymesView: View {
 
 
 #Preview {
-    SynonymesView()
+    @Previewable @State var previewSgvm: SynGameViewModel = SynGameViewModel(level: .easy)
+    SynGameMainView().environment(previewSgvm)
 }
-
-//{
-//    //delay 3 adn flip bool
-//    do {
-//        sgvm.showTimeup = false
-//    }
-//    catch { return }          // cancelled: exit, don't continue
-//    
-//    
-//}
 

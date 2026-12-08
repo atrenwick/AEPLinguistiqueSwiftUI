@@ -21,7 +21,7 @@ struct SynGameInfoBarView: View {
             /// afficher le nombre de réponss correctes consecutives
             VStack{
                 Text(String(sgvm.currentStreak))
-                Text("Streak")
+                Text("Série")
             }
             Spacer()
             MinuteurProgressView(timerVoffset: timerVoffset)
@@ -30,7 +30,7 @@ struct SynGameInfoBarView: View {
 }
 
 #Preview{
-    @Previewable @State var sgm: SynGameViewModel = SynGameViewModel()
+    @Previewable @State var sgm: SynGameViewModel = SynGameViewModel(level: .easy)
     SynGameInfoBarView(timerVoffset: CGFloat(10) ).environment(sgm)
     
 }

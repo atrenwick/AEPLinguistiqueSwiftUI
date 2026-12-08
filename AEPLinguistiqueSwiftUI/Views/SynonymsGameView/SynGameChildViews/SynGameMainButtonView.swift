@@ -22,6 +22,7 @@ struct SynGameMainButtonView: View{
         }
         
         .buttonStyle(.glassProminent)
+        .tint(.violet100)
             .padding(20)
             .opacity(!sgvm.readTimeExpired() ? 1.0 : 0.6)
 
