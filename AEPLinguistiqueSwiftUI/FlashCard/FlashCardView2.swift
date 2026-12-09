@@ -200,18 +200,40 @@ struct FlashcardView2: View {
                 }
                 // Indications de swipe
                 if !viewModel.isSessionFinished {
-                    HStack {
-                        Label("À réviser", systemImage: "arrow.left")
-                            .foregroundStyle(.red)
-
+                    HStack (alignment: .center){
+                        
+                        //Swipe à gauche
+                        HStack(spacing: 8){
+                            Image(systemName: "arrow.uturn.left")
+                            
+                            VStack(alignment: .leading, spacing: 4) {
+                             
+                                Text("À réviser")
+                                    .font(
+                                        .subheadline)
+                                    .fontWeight(.semibold)
+                                 //Text("Glisser à gauche")
+                            }
+                        }
                         Spacer()
 
-                        HStack(spacing: 6) {
-                            Text("Je connais")
-                            Image(systemName: "arrow.right")
+                    //Swipe droit
+                    HStack(spacing: 8){
+                        
+                        VStack(alignment: .trailing, spacing: 4) {
+                           
+                            Text("Acquis")
+                                .font(
+                                .subheadline)
+                                .fontWeight(.semibold)
+                             //Text("Glisser à droite")
                         }
-                        .foregroundStyle(.jade100)
+                        Image(systemName: "arrow.uturn.right")
+                        .foregroundStyle(.violet100)
                     }
+             
+                    }
+                    .foregroundStyle(.violet100)
                     .font(.subheadline)
                     .fontWeight(.semibold)
                     .padding(.top, 16)
