@@ -63,7 +63,7 @@ struct MotsApparentesDGView: View {
             Text("Mots français")
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading) {
                 ForEach(mot.motsApparentesFR) { motApp in
-                    Text("- " + motApp.formeDico.capitalized)
+                    Text("• " + motApp.formeDico.capitalized)
                         .font(.body)
                 }
             }
@@ -75,7 +75,7 @@ struct MotsApparentesDGView: View {
             Text("Mots étrangers")
             LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading) {
                 ForEach(mot.motsApparentesWO, id:\.self) { motApp in
-                    Text("- " + motApp)
+                    Text("• " + motApp)
                         .font(.body)
                 }
             }

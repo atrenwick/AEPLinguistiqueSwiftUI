@@ -34,6 +34,17 @@ struct DashboardView: View {
             } message: {
                 Text(dvm.wordOfTheDayText)
             }
+        }
+    }
+    
+    // MARK: - Subviews
+    
+    private var userStatistics: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Vos statistiques")
+                .font(.headline)
+                .fontWeight(.bold)
+                .foregroundStyle(.navy100)
             
             // Daily challenge alert
             .alert(dvm.dailyChallengeNamestring, isPresented: $dvm.showChallengeAlert) {

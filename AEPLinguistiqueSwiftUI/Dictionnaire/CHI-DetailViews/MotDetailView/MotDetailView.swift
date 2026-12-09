@@ -13,6 +13,7 @@ struct MotDetailView: View {
     
     // MARK: - Properties + Init
     
+    @Environment(UserProfile.self) private var userProfile
     @State private var mdvm: MotDetailViewModel
     
     init(mot: MotClass) {
@@ -42,12 +43,25 @@ struct MotDetailView: View {
                     partieDiscours: mdvm.formatPartieDiscours(for: mdvm.mot)
                 )
 
-                Button {
-                    // TODO: Add to learning-list
-                } label: {
-                    Text("Apprendre ce mot")
+                if userProfile.isStudying(mdvm.mot) {
+                    Button(role: .destructive) {
+                        withAnimation {
+                            userProfile.toggleStudying(mdvm.mot)
+                        }
+                    } label: {
+                        Label("Retirer de ma liste", systemImage: "checkmark.circle.fill")
+                    }
+                    .buttonStyle(.bordered)
+                } else {
+                    Button {
+                        withAnimation {
+                            userProfile.toggleStudying(mdvm.mot)
+                        }
+                    } label: {
+                        Label("Apprendre ce mot", systemImage: "plus.circle")
+                    }
+                    .buttonStyle(.borderedProminent)
                 }
-                .buttonStyle(.borderedProminent)
 
             }
             .padding(.horizontal)
@@ -117,7 +131,7 @@ struct MotDetailView: View {
     
     private var downArrow: some View {
         Image(systemName: "guidepoint.vertical")
-            .foregroundStyle(.gray.opacity(0.7))
+            .foregroundStyle(.gray.opacity(0.4))
             .padding(.vertical, 10)
     }
 }
@@ -125,6 +139,7 @@ struct MotDetailView: View {
 #Preview {
     NavigationStack {
         MotDetailView(mot: SampleData.coloriage)
+            .environment(UserProfile())
             .background(.fauxBlanc100)
     }
 }
