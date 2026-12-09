@@ -18,6 +18,7 @@ struct AboutView: View {
                 // Version de l'application
                 Text("Version 1.0")
                     .font(.title3)
+                    .fontWeight(.semibold)
                     .foregroundStyle(.violet100)
 
                 // Présentation de l'application
@@ -30,31 +31,31 @@ struct AboutView: View {
                 // Équipe
                 VStack(spacing: 12) {
                     Text("L’équipe de développement")
-                        .font(.title2)
                         .fontWeight(.semibold)
-                        .foregroundStyle(.violet100)
-                    Text("Eugenia [Nom]")
-                    Text("Fabienne [Nom]")
-                    Text("Adam Nom]")
-                    Text("Romain Nom]")
-                }
-               
+                        
+                    Text("Eugenia Kozyreva")
+                    Text("Fabienne Bernard")
+                    Text("Adam Renwick")
+                    Text("Romain Confrere")
+                }.font(.title2)
+                    
+                    .foregroundStyle(.violet100)
 
                 Divider()
 
                 // Contexte du projet
                 VStack(spacing: 8) {
                     Text("Projet réalisé dans le cadre du programme")
-                        .font(.subheadline)
+                       
 
                     Text("Extended Apple Foundation Program")
-                        .fontWeight(.semibold)
+                        
 
                     Text("Simplon · Décembre 2026")
-                        .font(.subheadline)
+                        
                 }
                 .multilineTextAlignment(.center)
-
+                .font(.subheadline)
                 Spacer()
             }
             .foregroundStyle(.navy100)

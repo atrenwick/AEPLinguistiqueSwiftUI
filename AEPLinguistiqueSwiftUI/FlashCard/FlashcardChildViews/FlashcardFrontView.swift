@@ -69,13 +69,13 @@ struct FlashcardFrontView: View {
                     VStack(alignment: .leading, spacing: 8) {
                         
                         Text("Synonyme")
-                            .font(.title3)
+                            .font(.title2)
                             .fontWeight(.semibold)
                             .tracking(2)
                             .foregroundStyle(.jade100)
                         
                         Text(currentWord.synonymes.first?.formeDico ?? "Aucun synonyme disponible.")
-                            .font(.title3)
+                            .font(.title2)
                             .fontWeight(.medium)
                             .foregroundStyle(.fauxBlanc100)
                     }
