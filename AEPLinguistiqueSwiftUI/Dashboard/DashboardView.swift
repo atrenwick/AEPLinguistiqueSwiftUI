@@ -21,7 +21,7 @@ struct DashboardView: View {
                     .ignoresSafeArea()
                 
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 20) {
+                    VStack(alignment: .center, spacing: 20) {
 
                         DashboardHeaderView(avatarName: userProfile.avatarName, userName: userProfile.userName, streakDays: userProfile.streakDays)
                         .padding(.top, 8)
@@ -37,6 +37,23 @@ struct DashboardView: View {
                         MotDuJourCardView(mot: SampleData.indescriptible)
                         
                         userStatistics
+                        
+                        HStack{
+                            Text("Lancer une session de révision !")
+                        }
+                        .foregroundStyle(.fauxBlanc100)
+                        .bold()
+                        .padding()
+                        .frame(width: 300, height: 75)
+                        .background(LinearGradient(
+                            colors: [.violet100.opacity(0.85),
+                                     .violet100,
+                                     .bleuIndigo100],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ))
+                        .clipShape(RoundedRectangle(cornerRadius: 15))
+                            
                         
                         // card 3: daily challenge
                         Button(action: {
@@ -64,11 +81,11 @@ struct DashboardView: View {
                     .padding(.bottom, 24)
                 }
             }
-            .alert("Origine : \(viewModel.stats.wordOfTheDay)", isPresented: $viewModel.showOriginAlert) {
-                Button("OK", role: .cancel) { }
-            } message: {
-                Text("Du grec ancien brontē (tonnerre) et sauros (lézard).")
-            }
+//            .alert("Origine : \(viewModel.stats.wordOfTheDay)", isPresented: $viewModel.showOriginAlert) {
+//                Button("OK", role: .cancel) { }
+//            } message: {
+//                Text("Du grec ancien brontē (tonnerre) et sauros (lézard).")
+//            }
             .alert("Défi du jour", isPresented: $viewModel.showChallengeAlert) {
                 Button("Commencer", role: .cancel) { }
             } message: {
