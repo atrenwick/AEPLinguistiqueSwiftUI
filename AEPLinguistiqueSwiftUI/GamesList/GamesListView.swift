@@ -115,9 +115,10 @@ struct GamesListView: View {
         case .flashcards:
             FlashcardView2()
         case .morphoForge:
-            Text("Morpho-Forge (à venir)")
-                .font(.title2)
-                .foregroundStyle(.navy100)
+            MorphoForgeGameView()
+//            Text("Morpho-Forge (à venir)")
+//                .font(.title2)
+//                .foregroundStyle(.navy100)
         case .synonyms:
             SynGameLauncherView()
 //            if let round = SynonymGameViewModel.prepareOneSynGameRound().first {

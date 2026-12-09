@@ -19,7 +19,7 @@ struct MorphoForgeGameView: View {
 
     var body: some View {
         VStack{
-            MorphoForgeGameViewInfoBarView(timerVoffset: CGFloat(65))
+//            MorphoForgeGameViewInfoBarView(timerVoffset: CGFloat(65))
                     
             Spacer()
             
@@ -32,7 +32,7 @@ struct MorphoForgeGameView: View {
 
                 RoundedRectangle(cornerRadius: 24)
                     .fill(.clear)
-                    .frame(width: .infinity, height: 200)
+                    .frame(height: 200)
                     .overlay(
                         RoundedRectangle(cornerRadius: 24).stroke(
                             .green,
