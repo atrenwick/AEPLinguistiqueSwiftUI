@@ -121,14 +121,9 @@ struct GamesListView: View {
 //                .font(.title2)
 //                .foregroundStyle(.navy100)
         case .synonyms:
-            Text("L'Intrus (à venir)")
+            Text("Synonymes (à venir)")
                 .font(.title2)
                 .foregroundStyle(.navy100)
-//            if let round = IntrusGameViewModel.prepareOneIntrusGameRound().first {
-//                IntrusGameMainView(dataForRound: round)
-//            } else {
-//                Text("Synonymes")
-//            }
         case .intruder:
             IntrusGameLauncherView()
         }
