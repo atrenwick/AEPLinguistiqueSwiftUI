@@ -95,7 +95,7 @@ extension MinuteurHelper{
 
     }
 
-    func getTvalue(data: SynonymGameDataForOneRound)-> Int {
+    func getTvalue(data: IntrusGameDataForOneRound)-> Int {
         if data.preparedSyns[0].synPair.level == .easy {
             return 5
         } else {

@@ -75,7 +75,7 @@ struct GamesListView: View {
                         HStack(spacing: 16) {
                             Image(systemName: "trophy.fill")
                                 .font(.title2)
-                                .foregroundStyle(.jade100)
+                                .foregroundStyle(.white)
                             
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Tournoi hebdomadaire")
@@ -120,16 +120,16 @@ struct GamesListView: View {
 //                .font(.title2)
 //                .foregroundStyle(.navy100)
         case .synonyms:
-            SynGameLauncherView()
-//            if let round = SynonymGameViewModel.prepareOneSynGameRound().first {
-//                SynGameMainView(dataForRound: round)
+            Text("L'Intrus (à venir)")
+                .font(.title2)
+                .foregroundStyle(.navy100)
+//            if let round = IntrusGameViewModel.prepareOneIntrusGameRound().first {
+//                IntrusGameMainView(dataForRound: round)
 //            } else {
 //                Text("Synonymes")
 //            }
         case .intruder:
-            Text("L'Intrus (à venir)")
-                .font(.title2)
-                .foregroundStyle(.navy100)
+            IntrusGameLauncherView()
         }
     }
 }

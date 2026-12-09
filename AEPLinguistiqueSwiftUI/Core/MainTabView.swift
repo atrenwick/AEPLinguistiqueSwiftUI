@@ -31,7 +31,7 @@ enum AppTab: String, Identifiable, CaseIterable, Hashable {
         switch self {
             case .dashboard: "Dashboard"
             case .games: "Jeux"
-            case .dictionary: "Recherche"
+            case .dictionary: "Dictionnaire"
             case .settings: "Paramètres"
         }
     }
@@ -74,4 +74,5 @@ struct MainTabView: View {
 #Preview {
     MainTabView()
 }
+
 

@@ -13,10 +13,10 @@ struct AEPLinguistiqueSwiftUIApp: App {
 
     // MARK: - Properties & Init
 
-    let sgContainer: ModelContainer  // container for data for Synonymes game
+    let igContainer: ModelContainer  // container for data for Intrus game
 
     init() {
-        sgContainer = Self.makeSgContainer()
+        igContainer = Self.makeIgContainer()
     }
 
     // MARK: - Body
@@ -24,15 +24,15 @@ struct AEPLinguistiqueSwiftUIApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-        }.modelContainer(sgContainer)
+        }.modelContainer(igContainer)
 
     }
 
     // MARK: - Persistence Setup
 
     // si le container pour le jeu de synonymes existe, prépare-le pour l'init ci-dessus ; si le container n'existe pas, crée-le
-    private static func makeSgContainer() -> ModelContainer {
-        let schema = Schema([PersistedSynonymPair.self])
+    private static func makeIgContainer() -> ModelContainer {
+        let schema = Schema([PersistedIntrusPair.self])
         let fm = FileManager.default
 
         do {
@@ -42,14 +42,14 @@ struct AEPLinguistiqueSwiftUIApp: App {
                 appropriateFor: nil,
                 create: true
             )
-            let destination = appSupport.appending(path: "synonymsData.store")
+            let destination = appSupport.appending(path: "intrusData.store")
             if fm.fileExists(atPath: destination.path) {
                 print("Found db in bundle")
             }
             // First launch only: seed from the bundled store if there is one.
             if !fm.fileExists(atPath: destination.path),
                 let bundled = Bundle.main.url(
-                    forResource: "synonymsData",
+                    forResource: "intrusData",
                     withExtension: "store"
                 )
             {

@@ -1,26 +1,26 @@
 //
-//  SynGameInfoBarView.swift
+//  IntrusGameInfoBarView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-11-30.
 //
 
 import SwiftUI
-struct SynGameInfoBarView: View {
-    @Environment(SynGameViewModel.self) internal var sgvm
+struct IntrusGameInfoBarView: View {
+    @Environment(IntrusGameViewModel.self) internal var igvm
     let timerVoffset: CGFloat
 
     var body: some View{
         /// afficher le score
         HStack{
             VStack{
-                Text(String(sgvm.currentScore))
+                Text(String(igvm.currentScore))
                 Text("Score")
             }
             Spacer()
             /// afficher le nombre de réponss correctes consecutives
             VStack{
-                Text(String(sgvm.currentStreak))
+                Text(String(igvm.currentStreak))
                 Text("Série")
             }
             Spacer()
@@ -30,7 +30,7 @@ struct SynGameInfoBarView: View {
 }
 
 #Preview{
-    @Previewable @State var sgm: SynGameViewModel = SynGameViewModel(level: .easy)
-    SynGameInfoBarView(timerVoffset: CGFloat(10) ).environment(sgm)
+    @Previewable @State var sgm: IntrusGameViewModel = IntrusGameViewModel(level: .easy)
+    IntrusGameInfoBarView(timerVoffset: CGFloat(10) ).environment(sgm)
     
 }

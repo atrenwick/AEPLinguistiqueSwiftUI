@@ -1,5 +1,5 @@
 //
-//  SynGameNextButtonView.swift
+//  IntrusGameNextButtonView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-12-04.
@@ -7,12 +7,12 @@
 
 import SwiftUI
 import SwiftData
-struct SynGameNextButtonView: View {
-    @Environment(SynGameViewModel.self) internal var sgvm
+struct IntrusGameNextButtonView: View {
+    @Environment(IntrusGameViewModel.self) internal var igvm
     @Environment(\.modelContext) private var dbContext
-    @Query private var pairs: [PersistedSynonymPair]
+    @Query private var pairs: [PersistedIntrusPair]
     var dbFound: Bool { pairs.count > 0 }
-    var arrayFromAuto: [SynonymPair] {
+    var arrayFromAuto: [IntrusPair] {
         pairs.map { $0.toStruct}
     }
 
@@ -23,10 +23,10 @@ struct SynGameNextButtonView: View {
             print("\(arrayFromAuto.count)")
             if pairs.count > 0{
                 print("loading from db25")
-                sgvm.prepareNextRound(data: pairs.map {$0.toStruct} )}
+                igvm.prepareNextRound(data: pairs.map {$0.toStruct} )}
             else {
                 print("loading from saved28")
-                sgvm.prepareNextRound(data: sgvm.liveData)
+                igvm.prepareNextRound(data: igvm.liveData)
             }
 
             
@@ -39,8 +39,8 @@ struct SynGameNextButtonView: View {
     
 }
 #Preview{
-    @Previewable @State var sgvmPreview: SynGameViewModel = SynGameViewModel(level: .easy)
+    @Previewable @State var igvmPreview: IntrusGameViewModel = IntrusGameViewModel(level: .easy)
     
-    SynGameNextButtonView().modelContainer(for: PersistedSynonymPair.self, inMemory: true)
-        .environment(sgvmPreview)
+    IntrusGameNextButtonView().modelContainer(for: PersistedIntrusPair.self, inMemory: true)
+        .environment(igvmPreview)
 }

@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MinuteurProgressView: View {
-    @Environment(SynGameViewModel.self) internal var sgvm: SynGameViewModel?
+    @Environment(IntrusGameViewModel.self) internal var igvm: IntrusGameViewModel?
     @Environment(MorphoForgeViewModel.self) internal var mfvm: MorphoForgeViewModel?
     let myLineWidth: CGFloat = CGFloat(5)
     let showTime = true
@@ -16,7 +16,7 @@ struct MinuteurProgressView: View {
     let timerVerbose = false
     
     var body: some View {
-        if let vm = (sgvm as (any MinuteurHelper)?) ?? mfvm{
+        if let vm = (igvm as (any MinuteurHelper)?) ?? mfvm{
 
             VStack{
                 // main stack of superposed Circles and timer

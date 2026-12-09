@@ -1,5 +1,5 @@
 //
-//  SynGameMainView.swift
+//  IntrusGameMainView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-11-30.
@@ -8,27 +8,27 @@
 import SwiftUI
 import SwiftData
 
-struct SynGameMainView: View {
-    @Environment(SynGameViewModel.self) internal var sgvm
+struct IntrusGameMainView: View {
+    @Environment(IntrusGameViewModel.self) internal var igvm
     @Environment(\.modelContext) private var dbContext
-    @Query private var pairs: [PersistedSynonymPair]
+    @Query private var pairs: [PersistedIntrusPair]
     var dbFound: Bool { pairs.count > 0 }
-    var arrayFromAuto: [SynonymPair] {
+    var arrayFromAuto: [IntrusPair] {
         pairs.map { $0.toStruct}
     }
     
     let timerVoffset: CGFloat = CGFloat(65)
     var body: some View {
-        @Bindable var sgvm = sgvm
+        @Bindable var igvm = igvm
         NavigationStack{
             ZStack{
                 Color.bleuIndigo15.opacity(0.5).ignoresSafeArea()
                 VStack{
                     //MARK : Main content
-                    SynGameInfoBarView(timerVoffset: timerVoffset)
+                    IntrusGameInfoBarView(timerVoffset: timerVoffset)
                         .padding(10)
-                    ForEach(sgvm.dataForRound.preparedSyns){prepSyn in
-                        SynGameMainButtonView(prepSyn: prepSyn)
+                    ForEach(igvm.dataForRound.preparedSyns){prepSyn in
+                        IntrusGameMainButtonView(prepSyn: prepSyn)
                     }
                 }
                 .navigationTitle("Chercher l'intrus")
@@ -36,31 +36,31 @@ struct SynGameMainView: View {
                 
                 .toolbar{
                     // bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
-                    if (!dbFound && !sgvm.demotrue) {
+                    if (!dbFound && !igvm.demotrue) {
                         ToolbarItem(placement: .topBarLeading){
-                            SynGameToolbarLoadDBButtonView()
+                            IntrusGameToolbarLoadDBButtonView()
                         }
                     }
                     
                     //MARK: bouton pour Next round
                     ToolbarItem(placement: .topBarTrailing){
-                        SynGameNextButtonView()
+                        IntrusGameNextButtonView()
                     }
                 }
-                .sheet(isPresented: $sgvm.showExplanation ){
-                    SynGameExplanationSheetView(dataForRound: sgvm.dataForRound)
+                .sheet(isPresented: $igvm.showExplanation ){
+                    IntrusGameExplanationSheetView(dataForRound: igvm.dataForRound)
                         .presentationDetents([.fraction(0.25)])
                 }
-            }.environment(sgvm)
+            }.environment(igvm)
                 .onAppear {
-                    sgvm.runTimer(sgvm.getTvalue(data: sgvm.dataForRound))
+                    igvm.runTimer(igvm.getTvalue(data: igvm.dataForRound))
                 }
             
             // timeup overlay::
                 .overlay(alignment: .center){
-                    if sgvm.readTimeExpired() {
-                        SynGameTimeUpOverlayView()
-                            .task { await sgvm.waitToHideTimeup()}
+                    if igvm.readTimeExpired() {
+                        IntrusGameTimeUpOverlayView()
+                            .task { await igvm.waitToHideTimeup()}
                     }
                 }
         }
@@ -68,6 +68,6 @@ struct SynGameMainView: View {
 }
 
 #Preview {
-    @Previewable @State var previewSgvm: SynGameViewModel = SynGameViewModel(level: .easy)
-    SynGameMainView().environment(previewSgvm)
+    @Previewable @State var previewigvm: IntrusGameViewModel = IntrusGameViewModel(level: .easy)
+    IntrusGameMainView().environment(previewigvm)
 }

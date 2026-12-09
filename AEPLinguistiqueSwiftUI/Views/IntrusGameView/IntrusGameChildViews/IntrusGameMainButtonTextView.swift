@@ -1,4 +1,4 @@
-//  SynGameMainButtonTextView.swift
+//  IntrusGameMainButtonTextView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-12-02.
@@ -7,12 +7,12 @@
 
 import SwiftUI
 
-struct SynGameMainButtonTextView: View{
-    @Environment(SynGameViewModel.self) internal var sgvm
+struct IntrusGameMainButtonTextView: View{
+    @Environment(IntrusGameViewModel.self) internal var igvm
 
     let prepSyn: PreparedSynonym
     var body: some View {
-        if sgvm.devtrue {
+        if igvm.devtrue {
         Text("->\(prepSyn.isIntrus)")
             .fontWeight(.bold)
             .font(.system(size: 24))

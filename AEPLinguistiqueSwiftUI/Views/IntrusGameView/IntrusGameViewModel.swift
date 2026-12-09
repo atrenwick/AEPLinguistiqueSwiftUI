@@ -9,7 +9,7 @@ import Foundation
 
 /// sysnonym game view model : instance methods pour le jeu + static methods pour la préparation des données au préalable d'un tour
 @Observable
-class SynGameViewModel: MinuteurHelper{
+class IntrusGameViewModel: MinuteurHelper{
     // MARK:  class properties
     var level: SynonymLevel
     var timerTask: Task<Void, Never>?
@@ -41,7 +41,7 @@ class SynGameViewModel: MinuteurHelper{
 
     // data for the round
     var selectedItem: PreparedSynonym?
-    var dataForRound: SynonymGameDataForOneRound
+    var dataForRound: IntrusGameDataForOneRound
 
     init(
         level: SynonymLevel,
@@ -60,7 +60,7 @@ class SynGameViewModel: MinuteurHelper{
         isScoreUptoDate: Bool? = nil,
         alertMessage: String? = nil,
     ) {
-        print("init class SGVM")
+        print("init class igvm")
         self.level = level
         self.showCorrectLabel = false
         self.showIncorrectChoice = false
@@ -75,7 +75,7 @@ class SynGameViewModel: MinuteurHelper{
         self.showExplanation = false
         self.isPaused = false
         self.alertMessage = nil
-        self.dataForRound = Self.prepareOneSynGameRound(level: level)[0]
+        self.dataForRound = Self.prepareOneIntrusGameRound(level: level)[0]
 
         self.showExplanation = false
         self.timerGeneration = 0
@@ -86,7 +86,7 @@ class SynGameViewModel: MinuteurHelper{
     }
     // MARK: calculated properties
     /// filter data to easy if selected in UI
-    var liveData: [SynonymPair] {
+    var liveData: [IntrusPair] {
         if self.level == .easy {
             return testDataVersion2.filter {$0.level == .easy}
         } else {
@@ -96,7 +96,7 @@ class SynGameViewModel: MinuteurHelper{
 
     // MARK: class methods
     /// prepare for synonym game by getting synonyms of the random form and an intruder to find
-    static func prepareSynonyms(synList: [SynonymPair], intrus: SynonymPair)-> SynonymGameDataForOneRound{
+    static func prepareSynonyms(synList: [IntrusPair], intrus: IntrusPair)-> IntrusGameDataForOneRound{
         // create array with trailing closure syntax
         var preparedSyns: [PreparedSynonym] = synList.map { PreparedSynonym(word: $0.form, isIntrus: false, synPair: $0) }
         
@@ -104,14 +104,14 @@ class SynGameViewModel: MinuteurHelper{
         let intrusID = intrusPrepared.id
         preparedSyns.append(intrusPrepared)
         
-        return SynonymGameDataForOneRound(
+        return IntrusGameDataForOneRound(
             preparedSyns: preparedSyns.shuffled(),
             intrusID: intrusID
         )
     }
     
     /// run all the steps to prepare data for 1 round of the synonym game
-    static func prepareOneSynGameRound(level: SynonymLevel, data: [SynonymPair]? = nil) -> [SynonymGameDataForOneRound] {
+    static func prepareOneIntrusGameRound(level: SynonymLevel, data: [IntrusPair]? = nil) -> [IntrusGameDataForOneRound] {
         // get a random target from the enum
         let candidates: [SynonymTarget]
         if level == .easy {
@@ -123,7 +123,7 @@ class SynGameViewModel: MinuteurHelper{
         else { return []}
 
         /// determine which data source to use : swift data if on iPhone, testDataVersion2 for Canvas + Simulator
-        let inputArray: [SynonymPair] = data ?? testDataVersion2
+        let inputArray: [IntrusPair] = data ?? testDataVersion2
         if data != nil {
             print("loading from swiftdata: count = \(inputArray.count)")
         } else {
@@ -142,7 +142,7 @@ class SynGameViewModel: MinuteurHelper{
             .randomElement() //get a random one
 
                 else { return []}
-        let dataForRound = SynGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
+        let dataForRound = IntrusGameViewModel.prepareSynonyms(synList: synList, intrus: newIntrus)
         return [dataForRound]
     }
     
@@ -168,7 +168,7 @@ class SynGameViewModel: MinuteurHelper{
     }
 
     /// build the explanantion of the answer
-    func explainSynonyms(dataForRound: SynonymGameDataForOneRound)-> AttributedString {
+    func explainSynonyms(dataForRound: IntrusGameDataForOneRound)-> AttributedString {
         /// get data
         guard dataForRound.preparedSyns.count >= 3 else { return "Oops, there was an error"}
         
@@ -179,7 +179,7 @@ class SynGameViewModel: MinuteurHelper{
         // ensure there is 1 intruder only, get its synonyms
         guard dataForRound.preparedSyns.filter({$0.isIntrus}).count == 1 else {return "There was an error"}
         let intrus: PreparedSynonym = dataForRound.preparedSyns.filter { $0.isIntrus}[0]
-        var intrusSyns: [SynonymPair] = []
+        var intrusSyns: [IntrusPair] = []
         // if the intruder is an adjective or an adverb, get its synonyms
         if intrus.synPair.pos != .nom {
             intrusSyns = testDataVersion2.filter {$0.syn == intrus.synPair.syn}
@@ -212,7 +212,7 @@ class SynGameViewModel: MinuteurHelper{
     }
 
     // when the user taps one of the main buttons, do the following
-    func synGameMainButtonOnPress(prepSyn: PreparedSynonym) {
+    func IntrusGameMainButtonOnPress(prepSyn: PreparedSynonym) {
         if devtrue{
             print("###########################   main button press")
         }
@@ -293,12 +293,12 @@ class SynGameViewModel: MinuteurHelper{
     }
 
     /// run all preparations for the next round : call functions to get data, set vars
-    func prepareNextRound(data: [SynonymPair]?)  {
-        var newData: [SynonymGameDataForOneRound] = []
+    func prepareNextRound(data: [IntrusPair]?)  {
+        var newData: [IntrusGameDataForOneRound] = []
         if let data {
-            newData.append(contentsOf: SynGameViewModel.prepareOneSynGameRound(level: level, data: data))
+            newData.append(contentsOf: IntrusGameViewModel.prepareOneIntrusGameRound(level: level, data: data))
         } else {
-            newData.append(contentsOf: SynGameViewModel.prepareOneSynGameRound(level: level))
+            newData.append(contentsOf: IntrusGameViewModel.prepareOneIntrusGameRound(level: level))
         }
         
         if newData.isEmpty {
@@ -322,10 +322,10 @@ class SynGameViewModel: MinuteurHelper{
     // one set of hardcoded data if needed for bootstrapping canvas/previews/sim etc
     let bootstrapData = prepareSynonyms(synList:
             [
-                SynonymPair(pos: .nom, level: .easy, form: "Képi", syn: .hat),
-                SynonymPair(pos: .nom, level: .easy, form: "Casquette", syn: .hat),
-                SynonymPair(pos: .nom, level: .easy, form: "Haut de forme", syn: .hat)
+                IntrusPair(pos: .nom, level: .easy, form: "Képi", syn: .hat),
+                IntrusPair(pos: .nom, level: .easy, form: "Casquette", syn: .hat),
+                IntrusPair(pos: .nom, level: .easy, form: "Haut de forme", syn: .hat)
             ]
-        , intrus: SynonymPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe)
+        , intrus: IntrusPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe)
     )
 }
