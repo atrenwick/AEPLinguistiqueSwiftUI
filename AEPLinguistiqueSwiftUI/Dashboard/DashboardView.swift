@@ -19,8 +19,7 @@ struct DashboardView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         // header and 3 cards
                         DashboardHeaderView()
-
-                        WordOfTheDayCardView()
+                        MotDuJourCardView()
                         DashboardUserStatisticsCardView()
                         DashboardDefiStackCardView()
                     }
@@ -34,20 +33,7 @@ struct DashboardView: View {
             } message: {
                 Text(dvm.wordOfTheDayText)
             }
-        }
-    }
-    
-    // MARK: - Subviews
-    
-    private var userStatistics: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("Vos statistiques")
-                .font(.headline)
-                .fontWeight(.bold)
-                .foregroundStyle(.navy100)
-            
-            // Daily challenge alert
-            .alert(dvm.dailyChallengeNamestring, isPresented: $dvm.showChallengeAlert) {
+            .alert("Défi du jour", isPresented: $dvm.showChallengeAlert) {
                 Button("Commencer", role: .cancel) { }
             } message: {
                 Text(dvm.dailyChallengeText)
@@ -55,9 +41,11 @@ struct DashboardView: View {
         }
         .environment(dvm)
     }
+    
+    
 }
 
 #Preview {
-    DashboardView()
-        .environment(UserProfile())
+    @Previewable @State var previewProfile: UserProfile = UserProfile()
+    DashboardView().environment(previewProfile)
 }
