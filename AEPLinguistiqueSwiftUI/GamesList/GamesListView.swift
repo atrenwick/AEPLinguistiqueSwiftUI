@@ -135,9 +135,10 @@ struct GamesListView: View {
 }
 
 #Preview {
+    @Previewable @State var previewUserProfile: UserProfile = UserProfile()
     TabView {
         Tab("Tableau de bord", systemImage: "gauge") {
-            DashboardView()
+            DashboardView().environment(previewUserProfile)
         }
         Tab("Jeux", systemImage: "gamecontroller") {
             GamesListView()

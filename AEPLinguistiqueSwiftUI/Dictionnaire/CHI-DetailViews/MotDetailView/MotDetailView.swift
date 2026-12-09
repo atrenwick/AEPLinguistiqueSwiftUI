@@ -138,7 +138,7 @@ struct MotDetailView: View {
 
 #Preview {
     NavigationStack {
-        MotDetailView(mot: SampleData.coloriage)
+        MotDetailView(mot: SampleData.mecontentement)
             .environment(UserProfile())
             .background(.fauxBlanc100)
     }

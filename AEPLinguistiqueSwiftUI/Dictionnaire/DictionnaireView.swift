@@ -36,7 +36,7 @@ struct DictionnaireView: View {
 
             }
             .padding(.horizontal)
-            .navigationTitle("Recherche")
+            .navigationTitle("Dictionnaire")
             .searchable(text: $dvm.searchedString, prompt: "Rechercher")
         }
     }
