@@ -22,10 +22,10 @@ struct SynGameNextButtonView: View {
             print(dbFound)
             print("\(arrayFromAuto.count)")
             if pairs.count > 0{
-                print("loading from db")
+                print("loading from db25")
                 sgvm.prepareNextRound(data: pairs.map {$0.toStruct} )}
             else {
-                print("loading from saved")
+                print("loading from saved28")
                 sgvm.prepareNextRound(data: sgvm.liveData)
             }
 

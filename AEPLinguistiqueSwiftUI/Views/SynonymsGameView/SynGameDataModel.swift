@@ -8,6 +8,7 @@
 import Foundation
 import SwiftData
 
+//MARK: data model for SwiftData
 @Model
 final class PersistedSynonymPair{
     var level: String
@@ -27,6 +28,7 @@ final class PersistedSynonymPair{
         self.form = form
         self.targetRawValue = targetRawValue
     }
+    // safely convert PersistedSynonymPair to SynonymPair for game
     var toStruct: SynonymPair {
         let synTarget = SynonymTarget(rawValue: targetRawValue) ?? .house
         let posOut = PartieDiscoursEnum(rawValue: pos) ?? .nom
@@ -34,22 +36,7 @@ final class PersistedSynonymPair{
         return SynonymPair(pos: posOut, level: level, form: form, syn: synTarget)
     }
 }
-
-
-/// structure qui contient les synonymes + l'intrus, mélangés,  + l'ID de l'intrus
-struct SynonymGameDataForOneRound {
-    let preparedSyns: [PreparedSynonym]
-    let intrusID: UUID
-}
-
-/// struct simple qui contient la forme écrite + la mention qu'il est i'intrus ou non
-struct PreparedSynonym:  Identifiable {
-    let id = UUID()
-    let word: String
-    let isIntrus: Bool
-    let synPair: SynonymPair
-}
-
+// MARK: Enumerations pour le jeu de synonymes + ses données
 enum SynonymLevel: String, Identifiable, CaseIterable{
     var id: Self {self}
     case easy
@@ -63,6 +50,26 @@ enum SynonymLevel: String, Identifiable, CaseIterable{
             "Difficile"
         }
     }
+}
+
+enum DataSource: String, Identifiable, CaseIterable {
+    var id: Self { self }
+    case manual // data loaded from testDataVersion2 ci-dessous, used in Canvas, simulator ??
+    case auto  // data loaded from SwiftData, for use on iPhone…
+}
+
+/// structure qui contient les synonymes + l'intrus, mélangés,  + l'ID de l'intrus
+struct SynonymGameDataForOneRound {
+    let preparedSyns: [PreparedSynonym]
+    let intrusID: UUID
+}
+
+/// struct de base p
+struct PreparedSynonym:  Identifiable {
+    let id = UUID()
+    let word: String
+    let isIntrus: Bool
+    let synPair: SynonymPair
 }
 
 struct SynonymPair {
@@ -80,6 +87,7 @@ struct SynonymPair {
         )
     }
 }
+
 enum SynonymTarget: String, Identifiable, CaseIterable {
     var id: Self { self }
     case house = "Maison"
@@ -107,29 +115,6 @@ enum SynonymTarget: String, Identifiable, CaseIterable {
     }
     
 }
-
-//let testDataArray = [
-//    SynonymPair(pos: .nom, level: .easy, form: "Maison", syn: .house),
-//    SynonymPair(pos: .nom, level: .easy, form: "Appartement", syn: .house),
-//    SynonymPair(pos: .nom, level: .easy, form: "Hôtel", syn: .house),
-//
-//    SynonymPair(pos: .nom, level: .easy, form: "Képi", syn: .hat),
-//    SynonymPair(pos: .nom, level: .easy, form: "Casquette", syn: .hat),
-//    SynonymPair(pos: .nom, level: .easy, form: "Haut de forme", syn: .hat),
-//
-//    SynonymPair(pos: .nom, level: .easy, form: "Chaussure", syn: .shoe),
-//    SynonymPair(pos: .nom, level: .easy, form: "Mule", syn: .shoe),
-//    SynonymPair(pos: .nom, level: .easy, form: "Botte", syn: .shoe),
-//
-//    SynonymPair(pos: .nom, level: .easy, form: "Banane", syn: .fruit),
-//    SynonymPair(pos: .nom, level: .easy, form: "Melon", syn: .fruit),
-//    SynonymPair(pos: .nom, level: .easy, form: "Fraise", syn: .fruit),
-//
-//    SynonymPair(pos: .nom, level: .easy, form: "Alligator", syn: .crocodylidae),
-//    SynonymPair(pos: .nom, level: .easy, form: "Caïman", syn: .crocodylidae),
-//    SynonymPair(pos: .nom, level: .easy, form: "Crocodile", syn: .crocodylidae)
-//]
-
 
 let testDataVersion2 = [
     SynonymPair(pos:.nom, level: .easy, form: "Maison", syn: .house),

@@ -8,21 +8,9 @@
 import SwiftUI
 import SwiftData
 
-enum DataSource: String, Identifiable, CaseIterable {
-    var id: Self { self }
-    case manual
-    case auto
-}
-
 struct SynGameMainView: View {
-/*
- load from environment cf state when integrated into tab bar
- @Environment(SynonymGameViewModel.self) internal var model
-*/
     @Environment(SynGameViewModel.self) internal var sgvm
     @Environment(\.modelContext) private var dbContext
-//    @State var sgvm: SynGameViewModel = SynGameViewModel()
-//    @State var dataForRound: SynonymGameDataForOneRound
     @Query private var pairs: [PersistedSynonymPair]
     var dbFound: Bool { pairs.count > 0 }
     var arrayFromAuto: [SynonymPair] {
@@ -47,7 +35,7 @@ struct SynGameMainView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 
                 .toolbar{
-                    // montrer un bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
+                    // bouton permettant pour aller à l'interface de population de la base de données pour Synonymes
                     if (!dbFound && !sgvm.demotrue) {
                         ToolbarItem(placement: .topBarLeading){
                             SynGameToolbarLoadDBButtonView()
@@ -65,7 +53,6 @@ struct SynGameMainView: View {
                 }
             }.environment(sgvm)
                 .onAppear {
-//                    SynGameDiffChooserView()
                     sgvm.runTimer(sgvm.getTvalue(data: sgvm.dataForRound))
                 }
             
@@ -77,14 +64,10 @@ struct SynGameMainView: View {
                     }
                 }
         }
-        
     } // close view
 }
-
-
 
 #Preview {
     @Previewable @State var previewSgvm: SynGameViewModel = SynGameViewModel(level: .easy)
     SynGameMainView().environment(previewSgvm)
 }
-

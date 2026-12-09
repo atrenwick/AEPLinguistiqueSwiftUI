@@ -26,7 +26,7 @@ extension MinuteurHelper{
     var timeRemainingString: String {
         let tidyValue = tRemaining > 0 ? tRemaining : 0
         return Duration.seconds(tidyValue).formatted(
-            .units(allowed: [.seconds], width: .narrow, fractionalPart: .show(length: 3))
+            .units(allowed: [.seconds], width: .narrow, fractionalPart: .show(length: 2))
         )
     }
     //

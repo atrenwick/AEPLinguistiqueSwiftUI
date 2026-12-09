@@ -13,6 +13,7 @@ struct MinuteurProgressView: View {
     let myLineWidth: CGFloat = CGFloat(5)
     let showTime = true
     let timerVoffset: CGFloat
+    let timerVerbose = false
     
     var body: some View {
         if let vm = (sgvm as (any MinuteurHelper)?) ?? mfvm{
@@ -45,7 +46,9 @@ struct MinuteurProgressView: View {
             )
         }
         .onChange(of: vm.readtRemaining()){
-            print("\(vm.tStep) :: \(vm.readtRemaining())")
+            if timerVerbose {
+                print("\(vm.tStep) :: \(vm.readtRemaining())")
+            }
             
             withAnimation(.linear(duration: TimeInterval(vm.tStep))){
                 vm.updatePercentage()

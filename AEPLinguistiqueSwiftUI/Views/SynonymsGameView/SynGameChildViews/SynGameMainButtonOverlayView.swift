@@ -16,7 +16,7 @@ struct SynGameMainButtonOverlayView: View{
                 .font(.system(size: 36))
                 .foregroundStyle(.white)
                 .padding(4)
-                .background(Circle().fill(.green))
+                .background(Circle().fill(.accent))
                 .overlay(
                     Circle()
                         .strokeBorder(.white, lineWidth: 1)
