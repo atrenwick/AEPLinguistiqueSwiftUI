@@ -8,24 +8,24 @@
 import SwiftUI
 
 struct FlashcardResultView: View {
-
+    
     let knownWordsCount: Int
     let reviewWordsCount: Int
     let wordsToReview: [MotClass]
     let restartSession: () -> Void
-
+    
     var body: some View {
         ZStack (alignment: .top) {
             Color(.systemGray6)
-            .ignoresSafeArea()
+                .ignoresSafeArea()
             VStack(spacing: 24) {
-               
+                
                 // Titre du bilan
                 HStack(spacing: 12) {
                     
                     Image(systemName: "checkmark.circle.fill")
-                          .font(.system(size: 44))
-                          .foregroundStyle(.jade100)
+                        .font(.system(size: 44))
+                        .foregroundStyle(.jade100)
                     
                     Text("Session terminée !")
                         .font(.title)
@@ -36,14 +36,14 @@ struct FlashcardResultView: View {
                 
                 // Résultats
                 HStack(spacing: 16) {
-
+                    
                     // Mots connus
                     VStack(spacing: 8) {
                         Text("\(knownWordsCount)")
                             .font(.largeTitle)
                             .fontWeight(.bold)
-                            .foregroundStyle(.violet100)
-
+                            .foregroundStyle(.jade100)
+                        
                         Text("Mots connus")
                             .font(.subheadline)
                             .fontWeight(.medium)
@@ -55,15 +55,21 @@ struct FlashcardResultView: View {
                         .fauxBlanc100,
                         in: RoundedRectangle(cornerRadius: 16)
                     )
-
+                    .shadow(
+                        color: .navy100.opacity(0.12),
+                        radius: 6,
+                        x: 0,
+                        y: 4
+                    )
+                    
                     // Mots à réviser
                     VStack(spacing: 8) {
                         Text("\(reviewWordsCount)")
                             .font(.largeTitle)
                             .fontWeight(.bold)
                             .foregroundStyle(.red)
-
-                        Text("À réviser")
+                        
+                        Text("Mots à réviser")
                             .font(.subheadline)
                             .fontWeight(.medium)
                             .foregroundStyle(.navy100)
@@ -74,9 +80,14 @@ struct FlashcardResultView: View {
                         .fauxBlanc100,
                         in: RoundedRectangle(cornerRadius: 16)
                     )
-                }.padding(.horizontal, 16)
+                    .shadow(
+                        color: .navy100.opacity(0.12),
+                        radius: 6,
+                        x: 0,
+                        y: 4
+                    )
+                }
                 
-                Divider()
                 
                 // Liste des mots à réviser
                 if !wordsToReview.isEmpty {
@@ -86,7 +97,7 @@ struct FlashcardResultView: View {
                         Text("À réviser")
                             .font(.title)
                             .fontWeight(.semibold)
-                            .foregroundStyle(.violet100)
+                            .foregroundStyle(.red)
                             .padding(.bottom, 4)
                         
                         ForEach(wordsToReview) { word in
@@ -94,8 +105,15 @@ struct FlashcardResultView: View {
                                 .font(.title2)
                         }
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding(.horizontal, 90)
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .padding(16)
+                    .background(.fauxBlanc100, in: RoundedRectangle(cornerRadius: 16))
+                    .shadow(
+                        color: .navy100.opacity(0.12),
+                        radius: 6,
+                        x: 0,
+                        y: 4
+                    )
                     
                 } else {
                     
@@ -105,7 +123,7 @@ struct FlashcardResultView: View {
                 }
                 
                 Spacer(minLength: 0)
-                Divider()
+                
                 
                 // Bouton nouvelle session
                 Button {
@@ -115,21 +133,20 @@ struct FlashcardResultView: View {
                         Image(systemName: "arrow.clockwise")
                         Text("Nouvelle session")
                     }
+                    .font(.headline)
                     .fontWeight(.semibold)
-                    
-                    .foregroundStyle(.violet100)
-                    .fontWeight(.semibold)
-                    .padding(.horizontal, 24)
-                    .padding(.vertical, 14)
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .stroke(.violet100, lineWidth: 1.5)
+                    .foregroundStyle(.fauxBlanc100)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 16)
+                    .background(
+                        .violet100, in:
+                            RoundedRectangle(cornerRadius: 12)
                     )
                 }
             }
-            .padding(.horizontal, 4)
-            .padding(.bottom, 24)
-            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 16)
+            .padding(.bottom, 80)
+            
             
         }
     }

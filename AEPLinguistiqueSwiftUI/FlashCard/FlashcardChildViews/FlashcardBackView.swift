@@ -155,22 +155,10 @@ struct FlashcardBackView: View {
                 )
         }
 
-        // Bordure lumineuse
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(.fauxBlanc100.opacity(0.35), lineWidth: 1)
-        )
-           
-    
         
         // Ombre de la grande carte au verso
         .compositingGroup()
-        .shadow(
-            color: .violet100.opacity(0.35),
-            radius: 4,
-            x: 0,
-            y: 2
-        )
+        .shadow(color: .black.opacity(0.5), radius: 8, x: 0, y: 6)
 
     }
 }
