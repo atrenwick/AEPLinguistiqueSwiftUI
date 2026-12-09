@@ -1,5 +1,5 @@
 //
-//  SynGameLauncherView.swift
+//  IntrusGameLauncherView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-12-08.
@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-struct SynGameLauncherView: View{
-    @State private var sgvm: SynGameViewModel?
+struct IntrusGameLauncherView: View{
+    @State private var igvm: IntrusGameViewModel?
     
     var body: some View {
-        if let sgvm {
-            SynGameMainView()
-                .environment(sgvm)
+        if let igvm {
+            IntrusGameMainView()
+                .environment(igvm)
         } else {
             ZStack{
                 Color.bleuIndigo15.opacity(0.5).ignoresSafeArea()
@@ -22,7 +22,7 @@ struct SynGameLauncherView: View{
                         
                         ForEach(SynonymLevel.allCases){ level in
                             Button{
-                                sgvm = SynGameViewModel(level: level)
+                                igvm = IntrusGameViewModel(level: level)
                             } label: {
                                 Text(level.displayName)
                                     .fontWeight(.bold)
@@ -41,5 +41,5 @@ struct SynGameLauncherView: View{
     }
 }
 #Preview {
-    SynGameLauncherView()
+    IntrusGameLauncherView()
 }

@@ -9,6 +9,8 @@ import Foundation
 
 @Observable
 final class DashboardViewModel {
+    
+    let wordOfTheDay: MotClass
     var stats = DashboardStatsModel(
         wordOfTheDay: "brontosaure",
         morphemes: [
@@ -48,4 +50,17 @@ final class DashboardViewModel {
     var dailyChallengeText: String {
         return "Session rapide de \(stats.dailyChallengeMinutes) minutes prête à être reliée aux mini-jeux."
     }
+    // méthodes
+    static func generateWordOfTheDay()-> MotClass {
+        SampleData.allMots.randomElement() ?? SampleData.ephemere
+    }
+    
+    init(
+        wordOfTheDay: MotClass? = nil
+    ) {
+        self.wordOfTheDay = Self.generateWordOfTheDay()
+    }
+    
+    
+    
 }

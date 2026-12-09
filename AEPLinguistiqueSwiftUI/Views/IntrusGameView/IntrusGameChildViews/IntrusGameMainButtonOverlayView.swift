@@ -1,12 +1,12 @@
 //
-//  SynGameMainButtonOverlayView.swift
+//  IntrusGameMainButtonOverlayView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-11-30.
 //
 import SwiftUI
 
-struct SynGameMainButtonOverlayView: View{
+struct IntrusGameMainButtonOverlayView: View{
     let isCorrect: Bool
     var body: some View{
         
@@ -16,7 +16,7 @@ struct SynGameMainButtonOverlayView: View{
                 .font(.system(size: 36))
                 .foregroundStyle(.white)
                 .padding(4)
-                .background(Circle().fill(.green))
+                .background(Circle().fill(.accent))
                 .overlay(
                     Circle()
                         .strokeBorder(.white, lineWidth: 1)
@@ -53,5 +53,5 @@ struct SynGameMainButtonOverlayView: View{
 }
 
 #Preview {
-    SynGameMainButtonOverlayView(isCorrect: false) 
+    IntrusGameMainButtonOverlayView(isCorrect: false) 
 }

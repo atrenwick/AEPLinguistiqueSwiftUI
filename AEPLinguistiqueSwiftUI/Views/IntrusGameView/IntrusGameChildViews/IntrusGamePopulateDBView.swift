@@ -1,5 +1,5 @@
 //
-//  SynGamePopulateDBView.swift
+//  IntrusGamePopulateDBView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-12-02.
@@ -12,10 +12,10 @@ import SwiftData
 // point sqlite3 to the main data store : foobarData.store ; it will deal with the associated temp files
 ///> ```sqlite3 pathToFolderOnMacOS/fooData.store "PRAGMA wal_checkpoint(TRUNCATE);"```
 /*
-(.venv) (base) foo@barMachine allup % sqlite3 /Users/username/Downloads/linguistique.AEPLinguistiqueSwiftUI/Library/Application\ Support/synonymsData.store "PRAGMA wal_checkpoint(TRUNCATE);"
+(.venv) (base) foo@barMachine allup % sqlite3 /Users/username/Downloads/linguistique.AEPLinguistiqueSwiftUI/Library/Application\ Support/intrusData.store "PRAGMA wal_checkpoint(TRUNCATE);"
 */
 
-struct SynGamePopulateDBView: View , dbPopulate {
+struct IntrusGamePopulateDBView: View , dbPopulate {
     @Environment(\.modelContext) var dbContext
     @State var successCount: Int = 0
     @State var myresult: String = ""
@@ -51,7 +51,7 @@ protocol dbPopulate{
 }
 
 extension dbPopulate{
-    func addAll(inputArray: [SynonymPair]){
+    func addAll(inputArray: [IntrusPair]){
         for item in inputArray{
             dbContext.insert(item.asPersistentSP)
             successCount += 1
@@ -65,5 +65,5 @@ extension dbPopulate{
 }
 //
 //#Preview {
-//    SynGamePopulateDBView()
+//    IntrusGamePopulateDBView()
 //}

@@ -1,15 +1,15 @@
 //
-//  SynGameToolbarLoadDBButtonView.swift
+//  IntrusGameToolbarLoadDBButtonView.swift
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Adam on 2026-12-04.
 //
 import SwiftUI
 
-struct SynGameToolbarLoadDBButtonView: View {
+struct IntrusGameToolbarLoadDBButtonView: View {
     var body: some View {
         NavigationLink{
-            SynGamePopulateDBView()
+            IntrusGamePopulateDBView()
         } label : {
             Text("Populate DB")
                 .foregroundStyle(.primary)

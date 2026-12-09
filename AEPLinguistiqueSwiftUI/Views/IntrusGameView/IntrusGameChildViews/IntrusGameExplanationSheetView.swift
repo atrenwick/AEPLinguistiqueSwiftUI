@@ -6,9 +6,9 @@
 
 import SwiftUI
 
-struct SynGameExplanationSheetView: View {
-    @Environment(SynGameViewModel.self) internal var sgvm
-    let dataForRound: SynonymGameDataForOneRound
+struct IntrusGameExplanationSheetView: View {
+    @Environment(IntrusGameViewModel.self) internal var igvm
+    let dataForRound: IntrusGameDataForOneRound
 
     let paddingNum : CGFloat = 14.0
     var body: some View{
@@ -18,7 +18,7 @@ struct SynGameExplanationSheetView: View {
                 .font(.system(size: 24))
                 .padding(.top, 16)
                 .padding(.bottom, 16)
-            Text(sgvm.explainSynonyms(dataForRound: dataForRound))
+            Text(igvm.explainSynonyms(dataForRound: dataForRound))
             
         }
         .padding(.horizontal, paddingNum)
