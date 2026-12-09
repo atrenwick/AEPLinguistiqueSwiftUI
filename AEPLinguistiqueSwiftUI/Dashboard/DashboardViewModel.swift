@@ -52,7 +52,9 @@ final class DashboardViewModel {
     }
     // méthodes
     static func generateWordOfTheDay()-> MotClass {
-        SampleData.allMots.randomElement() ?? SampleData.ephemere
+        SampleData.allMots
+            .filter {$0.isWotdEligible == true }
+            .randomElement() ?? SampleData.indescriptible
     }
     
     init(
