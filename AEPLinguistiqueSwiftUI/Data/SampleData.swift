@@ -454,7 +454,8 @@ struct SampleData {
         groupe: .g1,
         phonetique: "/ʁə.de.kɔ.lɔ.ʁe/",
         categorie: "Vie quotidienne",
-        niveau: .hard
+        niveau: .hard,
+        isWotdEligible: true
     )
 
     static let coloriser = VerbeClass(
@@ -648,7 +649,8 @@ struct SampleData {
         formePlu: "mécontentements",
         phonetique: "/me.kɔ̃.tɑ̃t.mɑ̃/",
         categorie: "Émotions et relations",
-        niveau: .easy
+        niveau: .easy,
+        isWotdEligible: true
     )
 
     static let merveilleux = AdjectifClass(
@@ -764,7 +766,8 @@ struct SampleData {
         formePlu: "réécritures",
         phonetique: "/ʁe.e.kʁi.tyʁ/",
         categorie: "Art, culture et patrimoine",
-        niveau: .hard
+        niveau: .hard,
+        isWotdEligible: true
     )
 
     static let indescriptible = AdjectifClass(
@@ -856,7 +859,8 @@ struct SampleData {
         formePlu: "clarifications",
         phonetique: "/kla.ʁi.fi.ka.sjɔ̃/",
         categorie: "Vie quotidienne",
-        niveau: .hard
+        niveau: .hard,
+        isWotdEligible: true
     )
 
     static let lumineux = AdjectifClass(
@@ -1149,7 +1153,8 @@ struct SampleData {
         formeFemPlu: "incontournables",
         phonetique: "/ɛ̃.kɔ̃.tuʁ.nabl/",
         categorie: "Art, culture et patrimoine",
-        niveau: .easy
+        niveau: .easy,
+        isWotdEligible: true
     )
 
     static let majestueux = AdjectifClass(
@@ -2416,7 +2421,8 @@ struct SampleData {
         formeFemPlu: "insupportables",
         phonetique: "/ɛ̃.sy.pɔʁ.tabl/",
         categorie: "Émotions et relations",
-        niveau: .easy
+        niveau: .easy,
+        isWotdEligible: true
     )
 
     static let visible = AdjectifClass(

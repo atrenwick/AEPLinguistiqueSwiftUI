@@ -10,8 +10,6 @@ import SwiftUI
 struct MotDuJourCardView: View {
     @Environment(DashboardViewModel.self) var dvm
 
-//    let mot: MotClass
-
     var body: some View {
         NavigationStack{
             VStack(spacing: 14) {

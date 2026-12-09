@@ -12,6 +12,9 @@ import Foundation
 class MotClass: Identifiable {
     let id = UUID()
 
+    // Ce mot peut-il être le mot du jour :
+    var isWotdEligible: Bool? = nil
+
     // Forme dictionnaire = mot de base
     var formeDico: String
     
@@ -88,7 +91,9 @@ class MotClass: Identifiable {
         isStudying: Bool = false,
         phonetique: String? = nil,
         categorie: String? = nil,
-        niveau: SynonymLevel? = nil
+        niveau: SynonymLevel? = nil,
+        isWotdEligible: Bool? = nil
+
     ) {
         self.formeDico = formeDico
         self.radical = radical
@@ -108,6 +113,8 @@ class MotClass: Identifiable {
         self.phonetique = phonetique
         self.categorie = categorie
         self.niveau = niveau
+        self.isWotdEligible = isWotdEligible
+
     }
 }
 
@@ -146,7 +153,9 @@ class NomClass: MotClass, Pluriel {
         formePlu: String,
         phonetique: String? = nil,
         categorie: String? = nil,
-        niveau: SynonymLevel? = nil
+        niveau: SynonymLevel? = nil,
+        isWotdEligible: Bool? = nil
+
     ) {
         self.genre = genre
         self.formePlu = formePlu
@@ -168,7 +177,9 @@ class NomClass: MotClass, Pluriel {
             isStudying: isStudying,
             phonetique: phonetique,
             categorie: categorie,
-            niveau: niveau
+            niveau: niveau,
+            isWotdEligible: isWotdEligible
+
         )
     }
 }
@@ -200,7 +211,9 @@ class AdjectifClass: MotClass, Pluriel {
         formeFemPlu: String,
         phonetique: String? = nil,
         categorie: String? = nil,
-        niveau: SynonymLevel? = nil
+        niveau: SynonymLevel? = nil,
+        isWotdEligible: Bool? = nil
+
     ) {
         self.formePlu = formePlu
         self.formeFem = formeFem
@@ -223,7 +236,9 @@ class AdjectifClass: MotClass, Pluriel {
             isStudying: isStudying,
             phonetique: phonetique,
             categorie: categorie,
-            niveau: niveau
+            niveau: niveau,
+            isWotdEligible: isWotdEligible
+
         )
     }
 }
@@ -249,7 +264,9 @@ class VerbeClass: MotClass {
         groupe: GroupeVerbalEnum,
         phonetique: String? = nil,
         categorie: String? = nil,
-        niveau: SynonymLevel? = nil
+        niveau: SynonymLevel? = nil,
+        isWotdEligible: Bool? = nil
+        
     ) {
         self.groupe = groupe
         super.init(
@@ -270,7 +287,8 @@ class VerbeClass: MotClass {
             isStudying: isStudying,
             phonetique: phonetique,
             categorie: categorie,
-            niveau: niveau
+            niveau: niveau,
+            isWotdEligible: isWotdEligible
         )
     }
 }
