@@ -3,14 +3,12 @@
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by genia on 2026-12-02.
-//
+//  Retravaillé un peu par Adam le 2026-12-08
 
 import SwiftUI
 
 struct WordOfTheDayCardView: View {
-    let word: String
-    let morphemes: [MorphemePart]
-    let onExploreTap: () -> Void
+    @Environment(DashboardViewModel.self) var dvm
     
     var body: some View {
         VStack(spacing: 16) {
@@ -19,20 +17,19 @@ struct WordOfTheDayCardView: View {
                 .fontWeight(.semibold)
                 .foregroundStyle(.navy100)
             
-            Text(word)
+            Text(dvm.stats.wordOfTheDay.uppercased())
                 .font(.title)
                 .fontWeight(.heavy)
                 .tracking(1)
                 .foregroundStyle(.navy100)
             
             HStack(spacing: 14) {
-                ForEach(morphemes) { part in
+                ForEach(dvm.stats.morphemes) { part in
                     VStack(spacing: 4) {
                         Text(part.morpheme)
                             .font(.subheadline)
                             .fontWeight(.bold)
                             .foregroundStyle(.navy100)
-                        
                         Text(part.meaning)
                             .font(.caption)
                             .foregroundStyle(.navy100.opacity(0.75))
@@ -44,7 +41,9 @@ struct WordOfTheDayCardView: View {
                 }
             }
             
-            Button(action: onExploreTap) {
+            Button{
+                dvm.showOriginAlert = true
+            } label: {
                 Text("Explorer l'origine")
                     .font(.subheadline)
                     .fontWeight(.semibold)

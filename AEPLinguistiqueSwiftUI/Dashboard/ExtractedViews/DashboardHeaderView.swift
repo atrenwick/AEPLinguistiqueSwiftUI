@@ -3,25 +3,22 @@
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by Apprenant 26 on 08/12/2026.
-//
+//  Avec quelques tweaks par Adam le même jour
 
 import SwiftUI
 
 struct DashboardHeaderView: View {
-    
-    let avatarName: String
-    let userName: String
-    let streakDays: Int
-    
+    @Environment(UserProfile.self) private var userProfile
+
     var body: some View {
         HStack(spacing: 12) {
-            Image(avatarName)
+            Image(userProfile.avatarName)
                 .resizable()
                 .scaledToFit()
                 .frame(width: 38, height: 38)
                 .foregroundStyle(.navy100)
             
-            Text("Bonjour \(userName) !")
+            Text("Bonjour \(userProfile.userName) !")
                 .font(.headline)
                 .fontWeight(.bold)
                 .foregroundStyle(.navy100)
@@ -33,7 +30,7 @@ struct DashboardHeaderView: View {
                     .font(.caption)
                     .foregroundStyle(.orange)
                 
-                Text("\(streakDays) j")
+                Text("\(userProfile.streakDays) j")
                     .font(.caption)
                     .fontWeight(.bold)
                     .foregroundStyle(.navy100)
@@ -42,10 +39,11 @@ struct DashboardHeaderView: View {
             .padding(.vertical, 6)
             .background(.white, in: Capsule())
             .shadow(color: .black.opacity(0.06), radius: 6, x: 0, y: 2)
-        }
+        }.padding(.top, 8)
     }
 }
 
 #Preview {
-    DashboardHeaderView(avatarName: "clara_pp", userName: "Clara", streakDays: 7)
+    @Previewable @State var previewUserProfile: UserProfile = UserProfile()
+    DashboardHeaderView().environment(previewUserProfile)
 }

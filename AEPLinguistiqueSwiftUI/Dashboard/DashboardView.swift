@@ -3,114 +3,46 @@
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by genia on 2026-12-02.
-//
+//  Remanié un peu par Adam le 2026-12-08
 
 import SwiftUI
 
 struct DashboardView: View {
-    
     @Environment(UserProfile.self) private var userProfile
-    @State private var viewModel = DashboardViewModel()
-    
-    // MARK: - Body
+    @State private var dvm = DashboardViewModel()
     
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.fauxBlanc100
-                    .ignoresSafeArea()
-                
+                Color.fauxBlanc100.ignoresSafeArea()
                 ScrollView {
                     VStack(alignment: .leading, spacing: 20) {
+                        // header and 3 cards
+                        DashboardHeaderView()
 
-                        DashboardHeaderView(avatarName: userProfile.avatarName, userName: userProfile.userName, streakDays: userProfile.streakDays)
-                        .padding(.top, 8)
-                        
-                        WordOfTheDayCardView(
-                            word: viewModel.stats.wordOfTheDay,
-                            morphemes: viewModel.stats.morphemes,
-                            onExploreTap: {
-                                viewModel.showOriginAlert = true
-                            }
-                        )
-                        
-                        userStatistics
-                        
-                        // card 3: daily challenge
-                        Button(action: {
-                            viewModel.showChallengeAlert = true
-                        }) {
-                            HStack {
-                                Text("Défi du jour (\(viewModel.stats.dailyChallengeMinutes) min)")
-                                    .font(.headline)
-                                    .fontWeight(.bold)
-                                    .foregroundStyle(.navy100)
-                                
-                                Spacer()
-                                
-                                Image(systemName: "chevron.right")
-                                    .font(.subheadline)
-                                    .fontWeight(.semibold)
-                                    .foregroundStyle(.navy100)
-                            }
-                            .padding(20)
-                            .background(.white, in: RoundedRectangle(cornerRadius: 18))
-                            .shadow(color: .black.opacity(0.07), radius: 10, x: 0, y: 4)
-                        }
+                        WordOfTheDayCardView()
+                        DashboardUserStatisticsCardView()
+                        DashboardDefiStackCardView()
                     }
                     .padding(.horizontal, 20)
                     .padding(.bottom, 24)
                 }
             }
-            .alert("Origine : \(viewModel.stats.wordOfTheDay)", isPresented: $viewModel.showOriginAlert) {
+            // Word of the day alert
+            .alert(dvm.wordOfTheDayOrigin, isPresented: $dvm.showOriginAlert) {
                 Button("OK", role: .cancel) { }
             } message: {
-                Text("Du grec ancien brontē (tonnerre) et sauros (lézard).")
+                Text(dvm.wordOfTheDayText)
             }
-            .alert("Défi du jour", isPresented: $viewModel.showChallengeAlert) {
+            
+            // Daily challenge alert
+            .alert(dvm.dailyChallengeNamestring, isPresented: $dvm.showChallengeAlert) {
                 Button("Commencer", role: .cancel) { }
             } message: {
-                Text("Session rapide de \(viewModel.stats.dailyChallengeMinutes) minutes prête à être reliée aux mini-jeux.")
+                Text(dvm.dailyChallengeText)
             }
         }
-    }
-    
-    // MARK: - Subviews
-    
-    private var userStatistics: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            Text("Vos statistiques")
-                .font(.headline)
-                .fontWeight(.bold)
-                .foregroundStyle(.navy100)
-            
-            HStack(spacing: 12) {
-                StatCircularProgressView(
-                    valueText: "\(userProfile.masteredWords.count)/\(userProfile.studyingWords.count)",
-                    label: "Mots appris",
-                    progress: Double(userProfile.masteredWords.count) / Double(max(userProfile.studyingWords.count, 1)),
-                    ringColor: .bleuIndigo100
-                )
-                
-                StatCircularProgressView(
-                    valueText: "\(viewModel.stats.retentionPercent)%",
-                    label: "Rétention",
-                    progress: viewModel.retentionProgress,
-                    ringColor: .jade100
-                )
-                
-                StatCircularProgressView(
-                    valueText: "\(userProfile.masteredRootsCount)/\(userProfile.studyingRootsCount)",
-                    label: "Racines",
-                    progress: Double(userProfile.masteredRootsCount) / Double(max(userProfile.studyingRootsCount, 1)),
-                    ringColor: .violet100
-                )
-            }
-        }
-        .padding(20)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.white, in: RoundedRectangle(cornerRadius: 18))
-        .shadow(color: .black.opacity(0.07), radius: 10, x: 0, y: 4)
+        .environment(dvm)
     }
 }
 

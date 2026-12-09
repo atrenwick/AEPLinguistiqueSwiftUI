@@ -5,16 +5,47 @@
 //  Created by genia on 2026-12-04.
 //
 // Polished by RC on 2026-12-08
+// And polished a bit more by AR to make tab bar with for-each
 
 import SwiftUI
 
 // MARK: - Tab Type
 
-enum AppTab: Hashable {
+enum AppTab: String, Identifiable, CaseIterable, Hashable {
+    var id: Self { self }
     case dashboard
     case games
     case dictionary
     case settings
+    
+    var image: String {
+        switch self {
+            case .dashboard: "gauge"
+            case .games: "gamecontroller"
+            case .dictionary: "magnifyingglass"
+            case .settings: "gear"
+        }
+    }
+
+    var title: String {
+        switch self {
+            case .dashboard: "Dashboard"
+            case .games: "Jeux"
+            case .dictionary: "Recherche"
+            case .settings: "Paramètres"
+        }
+    }
+    @ViewBuilder
+    var destination: some View{
+        switch self {
+            case .dashboard: DashboardView()
+            case .games: GamesListView()
+            case .dictionary: DictionnaireView()
+            case .settings: SettingsView()
+
+        }
+    }
+
 }
 
 struct MainTabView: View {
@@ -28,28 +59,12 @@ struct MainTabView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            Tab(
-                "Dashboard",
-                systemImage: "gauge",
-                value: AppTab.dashboard
-            ) {
-                DashboardView()
-            }
-
-            Tab("Jeux", systemImage: "gamecontroller", value: AppTab.games) {
-                GamesListView()
-            }
-
-            Tab(
-                "Recherche",
-                systemImage: "magnifyingglass",
-                value: AppTab.dictionary
-            ) {
-                DictionnaireView()
-            }
-
-            Tab("Paramètres", systemImage: "gear", value: AppTab.settings) {
-                SettingsView()
+            
+            ForEach(AppTab.allCases){tab in
+                Tab(
+                    tab.title,
+                    systemImage: tab.image,
+                    value: tab){tab.destination}
             }
         }
         .environment(userProfile)
@@ -59,3 +74,4 @@ struct MainTabView: View {
 #Preview {
     MainTabView()
 }
+

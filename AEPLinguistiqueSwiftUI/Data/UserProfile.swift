@@ -40,7 +40,15 @@ final class UserProfile {
     var masteredRootsCount: Int {
         Set(masteredWords.compactMap { $0.racineMorph?.core }).count
     }
-
+    
+    var rootsProgress: Double {
+        Double(masteredRootsCount) / Double(max(studyingRootsCount, 1))
+    }
+    
+    var wordsProgress: Double {
+        Double(masteredWords.count) / Double(max(studyingWords.count, 1))
+    }
+    
     // MARK: - Methods
 
     func isStudying(_ mot: MotClass) -> Bool {

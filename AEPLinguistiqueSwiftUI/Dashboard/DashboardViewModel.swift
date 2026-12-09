@@ -3,14 +3,14 @@
 //  AEPLinguistiqueSwiftUI
 //
 //  Created by genia on 2026-12-02.
-//
+//  Modifié par Adam le 08/12/2026
 
 import Foundation
 
 @Observable
 final class DashboardViewModel {
     var stats = DashboardStatsModel(
-        wordOfTheDay: "BRONTOSAURE",
+        wordOfTheDay: "brontosaure",
         morphemes: [
             MorphemePart(morpheme: "brontē", meaning: "tonnerre"),
             MorphemePart(morpheme: "sauros", meaning: "lézard")
@@ -36,5 +36,16 @@ final class DashboardViewModel {
     
     var rootsProgress: Double {
         Double(stats.rootsCount) / Double(max(stats.rootsGoal, 1))
+    }
+    var wordOfTheDayText: String {
+        return "Du grec ancien brontē (tonnerre) et sauros (lézard)."
+    }
+
+    var wordOfTheDayOrigin: String {
+        return "Origine: \(stats.wordOfTheDay)"
+    }
+    let dailyChallengeNamestring: String = "Défi du jour"
+    var dailyChallengeText: String {
+        return "Session rapide de \(stats.dailyChallengeMinutes) minutes prête à être reliée aux mini-jeux."
     }
 }
