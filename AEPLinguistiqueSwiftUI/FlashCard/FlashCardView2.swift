@@ -17,48 +17,51 @@ struct FlashcardView2: View {
 
     @State private var cardOffset: CGSize = .zero
    
+    
     @State private var rotationAngle: Double = 0
+   
+    
     @AppStorage("showPhonetics") private var showPhonetics = true
     
     
     
     var body: some View {
-
+        
         ZStack(alignment: .top) {
-
+            
             Color(.systemGray6)
                 .ignoresSafeArea()
-
+            
             VStack(alignment: .leading) {
-
+                
                 FlashcardProgressView(
                     currentCard: viewModel.currentCard,
                     totalCards: viewModel.totalCards,
                     answers: viewModel.answers
                 )
-
+                
                 if !viewModel.isSessionFinished {
                     Text(viewModel.isFlipped ? "Solution" : "Trouve la définition")
                         .font(.title2)
                         .fontWeight(.semibold)
                         .padding(.bottom, 8)
                 }
-
+                
                 // Bilan de fin de session
-
+                
                 if viewModel.isSessionFinished {
-
+                    
                     FlashcardResultView(
                         knownWordsCount: viewModel.knownWordsCount,
                         reviewWordsCount: viewModel.reviewWordsCount,
                         wordsToReview: viewModel.wordsToReview,
                         restartSession: viewModel.restartSession
                     )
-
-                // Recto de la carte
-
+                    
+                    // Recto de la carte
+                    
                 } else if viewModel.isFlipped == false {
-
+                    
                     FlashcardFrontView(
                         currentWord: viewModel.currentWord,
                         isSpeaking: viewModel.isSpeaking,
@@ -72,7 +75,7 @@ struct FlashcardView2: View {
                                 viewModel.isFlipped.toggle()
                                 viewModel.showHint = false
                                 rotationAngle = -90
-
+                                
                                 withAnimation(.easeOut(duration: 0.25)) {
                                     rotationAngle = 0
                                 }
@@ -95,29 +98,29 @@ struct FlashcardView2: View {
                                 cardOffset = value.translation
                             }
                             .onEnded { value in
-
+                                
                                 if cardOffset.width > 100 {
-
+                                    
                                     viewModel.answers[viewModel.currentCard] = true
-
+                                    
                                     withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = 600
                                     } completion: {
                                         cardOffset = .zero
                                         viewModel.nextCard()
                                     }
-
+                                    
                                 } else if cardOffset.width < -100 {
-
+                                    
                                     viewModel.answers[viewModel.currentCard] = false
-
+                                    
                                     withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = -600
                                     } completion: {
                                         cardOffset = .zero
                                         viewModel.nextCard()
                                     }
-
+                                    
                                 } else {
                                     withAnimation {
                                         cardOffset = .zero
@@ -125,11 +128,11 @@ struct FlashcardView2: View {
                                 }
                             }
                     )
-
-                // Verso de la carte
-
+                    
+                    // Verso de la carte
+                    
                 } else {
-
+                    
                     FlashcardBackView(
                         currentWord: viewModel.currentWord,
                         isSpeaking: viewModel.isSpeaking,
@@ -145,7 +148,7 @@ struct FlashcardView2: View {
                                     viewModel.isFlipped.toggle()
                                     viewModel.showHint = false
                                     rotationAngle = -90
-
+                                    
                                     withAnimation(.easeOut(duration: 0.25)) {
                                         rotationAngle = 0
                                     }
@@ -167,20 +170,20 @@ struct FlashcardView2: View {
                                 cardOffset = value.translation
                             }
                             .onEnded { value in
-
+                                
                                 if cardOffset.width > 100 {
-
+                                    
                                     viewModel.answers[viewModel.currentCard] = true
-
+                                    
                                     withAnimation(.easeOut(duration: 0.7)) {
                                         cardOffset.width = 600
                                     } completion: {
                                         cardOffset = .zero
                                         viewModel.nextCard()
                                     }
-
+                                    
                                 } else if cardOffset.width < -100 {
-
+                                    
                                     viewModel.answers[viewModel.currentCard] = false
                                     
                                     withAnimation(.easeOut(duration: 0.7)) {
@@ -189,7 +192,7 @@ struct FlashcardView2: View {
                                         cardOffset = .zero
                                         viewModel.nextCard()
                                     }
-
+                                    
                                 } else {
                                     withAnimation {
                                         cardOffset = .zero
@@ -207,31 +210,31 @@ struct FlashcardView2: View {
                             Image(systemName: "arrow.uturn.left")
                             
                             VStack(alignment: .leading, spacing: 4) {
-                             
+                                
                                 Text("À réviser")
                                     .font(
                                         .subheadline)
                                     .fontWeight(.semibold)
-                                 //Text("Glisser à gauche")
+                                //Text("Glisser à gauche")
                             }
                         }
                         Spacer()
-
-                    //Swipe droit
-                    HStack(spacing: 8){
                         
-                        VStack(alignment: .trailing, spacing: 4) {
-                           
-                            Text("Acquis")
-                                .font(
-                                .subheadline)
-                                .fontWeight(.semibold)
-                             //Text("Glisser à droite")
+                        //Swipe droit
+                        HStack(spacing: 8){
+                            
+                            VStack(alignment: .trailing, spacing: 4) {
+                                
+                                Text("Acquis")
+                                    .font(
+                                        .subheadline)
+                                    .fontWeight(.semibold)
+                                //Text("Glisser à droite")
+                            }
+                            Image(systemName: "arrow.uturn.right")
+                                .foregroundStyle(.violet100)
                         }
-                        Image(systemName: "arrow.uturn.right")
-                        .foregroundStyle(.violet100)
-                    }
-             
+                        
                     }
                     .foregroundStyle(.violet100)
                     .font(.subheadline)
@@ -244,6 +247,7 @@ struct FlashcardView2: View {
         }
         .navigationTitle(viewModel.isSessionFinished ? "Bilan" : "Flashcards")
         .toolbarTitleDisplayMode(.inline)
+        
     }
 }
 

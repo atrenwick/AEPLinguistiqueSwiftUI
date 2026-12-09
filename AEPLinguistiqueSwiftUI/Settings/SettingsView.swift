@@ -47,6 +47,8 @@ struct SettingsView: View {
                         Spacer()
                         Text("B1")
                     }
+                   
+                    
                     Divider()
                     HStack {
                         Image(systemName: "waveform")
@@ -73,10 +75,19 @@ struct SettingsView: View {
                             .labelsHidden()
                             .tint(.jade100)
                     }
+                    
                 }//Fin de la VStack d'une section
                 .padding()
-                .background(
-                    Color(.bleuIndigo15), in: RoundedRectangle(cornerRadius: 12))
+                .background {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.fauxBlanc100)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12)
+                                .fill(.bleuIndigo50.opacity(0.5))
+                        }
+                        .compositingGroup()
+                        .shadow(color: .navy100.opacity(0.20), radius: 5, x: 0, y: 4)
+                }
               
                 //Début de la VStack "Préférences"
                 VStack(alignment: .leading, spacing: 12){
@@ -120,8 +131,16 @@ struct SettingsView: View {
                     }
                 }//Fin de la VStack d'une section
                 .padding()
-                .background(
-                    Color(.bleuIndigo15), in: RoundedRectangle(cornerRadius: 12))
+                .background {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.fauxBlanc100)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12)
+                                .fill(.bleuIndigo50.opacity(0.5))
+                        }
+                        .compositingGroup()
+                        .shadow(color: .navy100.opacity(0.20), radius: 5, x: 0, y: 4)
+                }
                 
                 //Début de la VStack "Informations"
                     
@@ -161,9 +180,16 @@ struct SettingsView: View {
                     }
                 }//Fin de la VStack d'une section
                 .padding()
-                .background(
-                    Color(.bleuIndigo15), in: RoundedRectangle(cornerRadius: 12))
-                
+                .background {
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(.fauxBlanc100)
+                        .overlay {
+                            RoundedRectangle(cornerRadius: 12)
+                                .fill(.bleuIndigo50.opacity(0.5))
+                        }
+                        .compositingGroup()
+                        .shadow(color: .navy100.opacity(0.20), radius: 5, x: 0, y: 4)
+                }
             
         }//Fin de la VStack principale
             .padding()

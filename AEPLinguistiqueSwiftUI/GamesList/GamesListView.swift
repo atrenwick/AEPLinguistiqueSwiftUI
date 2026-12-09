@@ -24,10 +24,10 @@ struct GamesListView: View {
                 VStack(spacing: 22) {
                     // Top Header: Title, Streak & Level Badge
                     HStack(spacing: 10) {
-                        Text("Salle de Jeux")
-                            .font(.title)
-                            .fontWeight(.bold)
-                            .foregroundStyle(.navy100)
+//                        Text("Salle de Jeux")
+//                            .font(.title)
+//                            .fontWeight(.bold)
+//                            .foregroundStyle(.navy100)
                         
                         Spacer()
                         
@@ -44,7 +44,7 @@ struct GamesListView: View {
                         .padding(.horizontal, 10)
                         .padding(.vertical, 6)
                         .background(.white, in: Capsule())
-                        .shadow(color: .black.opacity(0.05), radius: 4, x: 0, y: 2)
+                        .shadow(color: .violet50.opacity(0.3), radius: 3, x: 0, y: 4)
                         
                         Text("Niveau \(viewModel.level)")
                             .font(.caption)
@@ -53,6 +53,7 @@ struct GamesListView: View {
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
                             .background(.jade100, in: Capsule())
+                            .shadow(color: .violet50.opacity(0.3), radius: 3, x: 0, y: 4)
                     }
                     .padding(.top, 8)
                     
@@ -64,7 +65,7 @@ struct GamesListView: View {
                             }
                             .buttonStyle(.plain)
                         }
-                    }
+                    }.shadow(color: .violet50.opacity(0.3), radius: 3, x: 0, y: 4)
                     
                     Spacer()
                     
@@ -88,7 +89,6 @@ struct GamesListView: View {
                                     .fontWeight(.medium)
                                     .foregroundStyle(.white.opacity(0.9))
                             }
-                            
                             Spacer()
                         }
                         .padding(.horizontal, 20)
@@ -99,6 +99,7 @@ struct GamesListView: View {
                     }
                     .padding(.bottom, 12)
                 }
+                .navigationTitle("Salle de jeux")
                 .padding(.horizontal, 20)
             }
             .alert("Tournoi hebdomadaire", isPresented: $viewModel.showTournamentAlert) {
@@ -133,6 +134,9 @@ struct GamesListView: View {
         }
     }
 }
+
+
+
 
 #Preview {
     @Previewable @State var previewUserProfile: UserProfile = UserProfile()
